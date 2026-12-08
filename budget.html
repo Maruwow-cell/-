@@ -769,6 +769,134 @@
   const ALL_CATS = [...EXPENSE_CATS, ...INCOME_CATS];
   const catMap = Object.fromEntries(ALL_CATS.map(c => [c.id, c]));
 
+  /* ── 카드 승인 문자 자동 인식 ─────────────────────────────────────── */
+  const SMS_CAT_RULES = [
+    { id: 'cafe', words: ['카페', '커피', '스타벅스', '메가커피', '메가엠지씨', '메가mgc', '컴포즈', '투썸', '이디야', '빽다방', '파스쿠찌', '할리스', '폴바셋', '던킨', '크리스피', '베스킨', '배스킨', '설빙', '공차', '요거트', '아이스크림', '디저트', '제과', '베이커리', '파리바게뜨', '뚜레쥬르', '샌드위치', '와플', '도넛', '마카롱', '빵집', '브런치'] },
+    { id: 'care', words: ['병원', '의원', '약국', '한의원', '치과', '안과', '내과', '소아과', '산부인과', '정형', '클리닉', '요양', '간병', '재활', '물리치료', '검진', '의료', '보건소', '한약', '약사'] },
+    { id: 'edu', words: ['학원', '태권도', '수영', '영어', '수학', '논술', '피아노', '미술', '독서', '코딩', '로봇', '교재', '문구', '학습', '교육', '방과후', '과외', '도서', '서점', '교보문고', '영풍문고', '에듀', '클래스', '발레', '합창', '바이올린', '체육', '어린이집', '유치원'] },
+    { id: 'car', words: ['주유', '주유소', '칼텍스', 'sk에너지', '에쓰오일', 's-oil', '오일뱅크', '쉘', '충전', '테슬라', '슈퍼차저', '수퍼차저', '하이패스', '주차', '세차', '정비', '카센터', '타이어', '자동차', '렌트', '통행료', '톨게이트', '전기차', '블루멤버스'] },
+    { id: 'food', words: ['식당', '음식', '배달', '치킨', '피자', '국밥', '김밥', '분식', '떡볶이', '마트', '편의점', 'gs25', 'cu', '세븐일레븐', '이마트', '홈플러스', '롯데마트', '하나로마트', '농협유통', '정육', '축산', '수산', '청과', '식자재', '반찬', '고기', '삼겹', '갈비', '횟집', '초밥', '뷔페', '김치', '두부', '과일', '채소', '농산', '식품', '백반', '한식', '중식', '일식', '양식', '국수', '냉면', '버거', '맥도날드', '롯데리아', '버거킹', '서브웨이', '맘스터치', 'kfc', '족발', '보쌈', '곱창', '찜닭', '닭갈비', '순대', '샐러드', '도시락', '노브랜드', '코스트코', '트레이더스', '컬리', '키친', '브런치'] },
+    { id: 'life', words: ['쿠팡', '네이버', '무신사', '다이소', '올리브영', '생활', '세제', '화장품', '의류', '신발', '가구', '가전', '택배', '통신', 'skt', 'kt', 'lg유플러스', '넷플릭스', '유튜브', '구독', '관리비', '전기', '가스', '수도', '아파트', '청소', '펫', '반려', '잡화', '홈플러스온라인', '이케아'] }
+  ];
+
+  function smsSeoulToday() {
+    try {
+      const parts = {};
+      const fmt = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit'
+      });
+      for (const p of fmt.formatToParts(new Date())) parts[p.type] = p.value;
+      if (parts.year && parts.month && parts.day) return parts.year + '-' + parts.month + '-' + parts.day;
+    } catch (_) {}
+    const d = new Date(Date.now() + 9 * 3600 * 1000);
+    return d.getUTCFullYear() + '-' + String(d.getUTCMonth() + 1).padStart(2, '0') + '-' + String(d.getUTCDate()).padStart(2, '0');
+  }
+
+  function smsPickCategory(src) {
+    const s = String(src || '').toLowerCase().replace(/\s+/g, '');
+    for (const rule of SMS_CAT_RULES) {
+      for (const w of rule.words) {
+        if (s.indexOf(w.toLowerCase().replace(/\s+/g, '')) !== -1) return rule.id;
+      }
+    }
+    return 'etc';
+  }
+
+  /* 카드 승인 문자를 { type, amount, category, memo, date } 로 바꿉니다.
+     승인취소·거절·한도초과·인증번호 같은 문자는 지출이 아니므로 null. */
+  function parseCardSms(rawText) {
+    if (typeof rawText !== 'string') return null;
+    const text = rawText.replace(/\u00a0/g, ' ').replace(/[\r\n\t]+/g, ' ').replace(/\s+/g, ' ').trim();
+    if (!text) return null;
+
+    /* 지출이 아닌 문자 (취소·거절·한도초과·인증) */
+    if (/승인\s*취소|취소\s*승인|결제\s*취소|매입\s*취소|취소|거절|한도\s*초과|한도초과|잔액\s*부족|인증\s*번호|인증번호|비밀번호|승인\s*실패|결제\s*실패/.test(text)) return null;
+
+    /* 카드 승인·결제 문자가 아니면 무시 */
+    if (!/승인|결제|출금/.test(text)) return null;
+
+    /* ── 금액 (누적·잔액·포인트·할인·한도 뒤 숫자는 제외) ── */
+    let amount = null;
+    const amtRe = /([0-9][0-9,]{1,12})\s*원/g;
+    let m;
+    while ((m = amtRe.exec(text)) !== null) {
+      const before = text.slice(Math.max(0, m.index - 14), m.index);
+      if (/누적|잔액|포인트|할인|한도|적립|잔여|사용가능|누계|합계|캐시백/.test(before)) continue;
+      const v = Number(m[1].replace(/,/g, ''));
+      if (!isFinite(v) || v <= 0) continue;
+      amount = v;
+      break;
+    }
+    if (amount === null) {
+      const alt = text.match(/(?:승인|결제|출금)\D{0,14}([0-9][0-9,]{2,})/);
+      if (alt) {
+        const v = Number(alt[1].replace(/,/g, ''));
+        if (isFinite(v) && v > 0) amount = v;
+      }
+    }
+    if (amount === null) return null;
+
+    /* ── 날짜 (있으면 YYYY-MM-DD, 없으면 서울 기준 오늘) ── */
+    let date = null;
+    const today = smsSeoulToday();
+    let dm = text.match(/(20\d{2})\s*[-./년]\s*(\d{1,2})\s*[-./월]\s*(\d{1,2})\s*일?/);
+    if (dm) {
+      const y = Number(dm[1]), mo = Number(dm[2]), da = Number(dm[3]);
+      if (mo >= 1 && mo <= 12 && da >= 1 && da <= 31) {
+        date = y + '-' + String(mo).padStart(2, '0') + '-' + String(da).padStart(2, '0');
+      }
+    }
+    if (!date) {
+      dm = text.match(/(?:^|[^0-9])(\d{1,2})\s*[./월]\s*(\d{1,2})\s*일?(?![0-9])/);
+      if (dm) {
+        const mo = Number(dm[1]), da = Number(dm[2]);
+        if (mo >= 1 && mo <= 12 && da >= 1 && da <= 31) {
+          date = today.slice(0, 4) + '-' + String(mo).padStart(2, '0') + '-' + String(da).padStart(2, '0');
+        }
+      }
+    }
+    if (!date) date = today;
+
+    /* ── 가맹점명 ── */
+    let memo = text;
+    memo = memo.replace(/[[(][^\])]{0,14}[\])]/g, ' ');                 /* [Web발신] (주) 등 */
+    memo = memo.replace(/web\s*발신|국제발신|광고/g, ' ');
+    memo = memo.replace(/[㈜㈔]/g, ' ');
+    memo = memo.replace(/https?:\/\/\S+/g, ' ');
+    memo = memo.replace(/\d{2,4}-\d{3,4}-\d{4}/g, ' ');
+    memo = memo.replace(/\b\d{3,4}-\d{3,4}\b/g, ' ');
+    memo = memo.replace(/[0-9][0-9,]*\s*원/g, ' ');
+    memo = memo.replace(/20\d{2}\s*[-./년]\s*\d{1,2}\s*[-./월]\s*\d{1,2}\s*일?/g, ' ');
+    memo = memo.replace(/\d{1,2}\s*[./월]\s*\d{1,2}\s*일?/g, ' ');
+    memo = memo.replace(/\d{1,2}\s*:\s*\d{2}(\s*:\s*\d{2})?/g, ' ');
+    memo = memo.replace(/누적\s*[0-9,]*\s*원?/g, ' ');
+    memo = memo.replace(/잔액\s*[0-9,]*\s*원?/g, ' ');
+    memo = memo.replace(/포인트\s*[0-9,]*\s*(원|p|점|pt)?/gi, ' ');
+    memo = memo.replace(/할인\s*[0-9,]*\s*원?/g, ' ');
+    memo = memo.replace(/\d+\s*개월/g, ' ');
+    memo = memo.replace(/(신한|삼성|현대|KB국민|국민|롯데|하나|우리|NH농협|농협|BC|토스뱅크|토스|카카오뱅크|카카오|IBK기업|기업|SC제일|씨티|광주|전북|제주|수협|새마을|우체국)\s*(카드|체크카드|체크|신용카드)\s*\(?\d{0,4}\)?/gi, ' ');
+    memo = memo.replace(/(신한|삼성|현대|KB국민|국민|롯데|하나|우리|NH농협|농협|BC|토스뱅크|토스|카카오뱅크|카카오|IBK기업|기업|SC제일|씨티|광주|전북|제주|수협|새마을|우체국)\s*\(\s*\d{2,4}\s*\)/gi, ' ');
+    memo = memo.replace(/일시불|할부|승인|결제|취소|출금|가맹점|승인번호|전표|체크|신용|카드/g, ' ');
+    memo = memo.replace(/[가-힣]{1,3}\s*\*+\s*[가-힣]{0,3}/g, ' ');      /* 홍*동 */
+    memo = memo.replace(/\*+/g, ' ');
+    memo = memo.replace(/적립|사용가능|승인금액|문의|고객센터/g, ' ');
+    memo = memo.replace(/고객님|귀하|님/g, ' ');
+    memo = memo.replace(/[,;:|·•]+/g, ' ');
+    memo = memo.replace(/\s+/g, ' ').trim();
+    memo = memo.replace(/^[-–—:.\s]+/, '').replace(/[-–—:.\s]+$/, '');
+    if (memo.length > 40) memo = memo.slice(0, 40).trim();
+    if (!memo || memo.length < 2) memo = '카드 승인';
+
+    return {
+      type: 'expense',
+      amount: Math.round(amount),
+      category: smsPickCategory(memo + ' ' + text),
+      memo: memo,
+      date: date
+    };
+  }
+  /* ── 카드 승인 문자 자동 인식 끝 ─────────────────────────────────── */
+
   const pad = n => String(n).padStart(2, '0');
   const todayStr = () => {
     const d = new Date();
@@ -869,7 +997,7 @@
     return SYNC_BASE + '/tx/' + encodeURIComponent(id) + '.json';
   }
 
-  function pushTx(id) {
+  function pushTx(id, onDone) {
     if (!SYNC_OK) return;
     const raw = localStorage.getItem('tx:' + id);
     if (!raw) return;
@@ -898,11 +1026,12 @@
       syncPending = Math.max(0, syncPending - 1);
       retryWait['tx:' + id] = 0;
       settle();
+      if (typeof onDone === 'function') { try { onDone(); } catch (_) {} }
     }).catch(function () {
       syncPending = Math.max(0, syncPending - 1);
       setStatus('offline');
       retryWait['tx:' + id] = Math.min(20000, (retryWait['tx:' + id] || 2000) * 2);
-      retryLater(function () { pushTx(id); }, 'tx:' + id, retryWait['tx:' + id]);
+      retryLater(function () { pushTx(id, onDone); }, 'tx:' + id, retryWait['tx:' + id]);
     });
     settle();
   }
@@ -1042,6 +1171,120 @@
     return changed;
   }
 
+  /* ── 승인 문자 큐(pendingSms) 처리 ───────────────────────────────
+     아이폰 단축어가 승인 문자를 아래 칸에 넣어 두면, 보드가 확인해서
+     지출 내역으로 옮기고 그 칸을 비웁니다.
+       …/lily-budget-v1/pendingSms/{키}.json  ← { raw: "문자 내용" } 또는 "문자 내용"
+     기기·탭이 여러 개여도 'sms-{키}' 한 건만 생깁니다.
+     ─────────────────────────────────────────────────────────── */
+  function clearPendingSms(key) {
+    if (!SYNC_OK) return;
+    fbFetch(SYNC_BASE + '/pendingSms/' + encodeURIComponent(key) + '.json', {
+      method: 'DELETE', cache: 'no-store'
+    }).catch(function () {
+      retryLater(function () { clearPendingSms(key); }, 'sms:' + key, 6000);
+    });
+  }
+
+  function showSmsToast(msg) {
+    try {
+      let el = document.getElementById('smsToast');
+      if (!el) {
+        el = document.createElement('div');
+        el.id = 'smsToast';
+        el.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));'
+          + 'max-width:88%;background:var(--accent);color:#fff;padding:10px 16px;border-radius:999px;'
+          + 'font-size:13.5px;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.25);z-index:60;'
+          + 'opacity:0;transition:opacity .25s ease;pointer-events:none;text-align:center;';
+        document.body.appendChild(el);
+      }
+      el.textContent = msg;
+      el.style.opacity = '1';
+      clearTimeout(el._hideTimer);
+      el._hideTimer = setTimeout(function () { el.style.opacity = '0'; }, 4000);
+    } catch (_) {}
+  }
+
+  function addSmsTx(id, parsed) {
+    const now = Date.now();
+    const payload = {
+      type: 'expense',
+      amount: parsed.amount,
+      category: parsed.category,
+      memo: parsed.memo,
+      date: parsed.date,
+      createdAt: now,
+      at: now
+    };
+    try { localStorage.setItem('tx:' + id, JSON.stringify(payload)); } catch (_) {}
+    if (deleted[id]) { delete deleted[id]; saveDeleted(); }
+    return payload;
+  }
+
+  function processPendingSms(root) {
+    if (!root || typeof root !== 'object') return;
+    const q = root.pendingSms;
+    if (!q || typeof q !== 'object') return;
+    const remoteTx = (root.tx && typeof root.tx === 'object') ? root.tx : {};
+    let added = 0;
+    let lastParsed = null;
+    for (const key of Object.keys(q)) {
+      if (!key) continue;
+      const item = q[key];
+      let raw = '';
+      if (typeof item === 'string') raw = item;
+      else if (item && typeof item === 'object') {
+        if (typeof item.raw === 'string') raw = item.raw;
+        else if (typeof item.text === 'string') raw = item.text;
+      }
+      const id = 'sms-' + key;
+      const parsed = raw ? parseCardSms(raw) : null;
+      /* 취소·거절·인증 문자이거나 이미 넣은 건: 큐에서만 비웁니다 */
+      if (!parsed || deleted[id] || localStorage.getItem('tx:' + id)
+          || (remoteTx[id] && !remoteTx[id]._del)) {
+        clearPendingSms(key);
+        continue;
+      }
+      addSmsTx(id, parsed);
+      added++;
+      lastParsed = parsed;
+      pushTx(id, function () { clearPendingSms(key); });
+    }
+    if (added) {
+      render();
+      showSmsToast('승인 문자로 ' + added + '건 자동 입력했어요'
+        + (lastParsed ? ' · ' + lastParsed.memo + ' ' + fmt(lastParsed.amount) : ''));
+    }
+  }
+
+  /* ?sms=문자내용 — 단축어가 주소로 넘겨줄 때 (한 번 처리하고 주소에서 지움) */
+  function smsHash(s) {
+    let h = 5381;
+    for (let i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0;
+    return h.toString(36);
+  }
+
+  function importSmsParam() {
+    let raw = null;
+    try { raw = new URLSearchParams(location.search).get('sms'); } catch (_) { return; }
+    if (!raw) return;
+    try {
+      const u = new URL(location.href);
+      u.searchParams.delete('sms');
+      history.replaceState(null, '', u.pathname + (u.search || '') + (u.hash || ''));
+    } catch (_) {}
+    const parsed = parseCardSms(raw);
+    if (!parsed) return;
+    const id = 'sms-u-' + smsHash(raw.trim());
+    if (deleted[id] || localStorage.getItem('tx:' + id)) return;
+    addSmsTx(id, parsed);
+    pushTx(id);
+    const parts = parsed.date.split('-').map(Number);
+    if (parts[0] && parts[1]) { curYear = parts[0]; curMonth = parts[1]; }
+    render();
+    showSmsToast('승인 문자로 자동 입력했어요 · ' + parsed.memo + ' ' + fmt(parsed.amount));
+  }
+
   function pullAll() {
     if (!SYNC_OK) return;
     if (!syncReady) setStatus('connecting');
@@ -1051,6 +1294,7 @@
     }).then(function (root) {
       syncReady = true;
       const changed = applyRemote(root);
+      processPendingSms(root);
       if (changed) render();
       settle();
     }).catch(function () {
@@ -1383,6 +1627,7 @@
     render();
   });
 
+  importSmsParam();
   render();
   startSync();
 })();
