@@ -594,6 +594,7 @@
     color: var(--text-muted);
     padding: 0 4px;
     margin: -6px 0 8px;
+    cursor: pointer;
   }
   .sync-line[hidden] { display: none; }
   .sync-dot {
@@ -822,12 +823,26 @@
 
   const SYNC_LABEL = {
     connecting: '연결 중…',
-    working: '동기화 중…',
+    working: '저장 중…',
     live: '실시간 동기화 중',
     polling: '동기화 중…',
     offline: '오프라인 · 이 기기에 저장됨',
     local: '이 기기에 저장됨'
   };
+
+  /* 응답이 없는 때(지하철·약한 신호)에 화면이 멈춰 보이지 않도록 12초에서 끊습니다 */
+  function fbFetch(url, opts, ms) {
+    const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+    if (ctrl) opts.signal = ctrl.signal;
+    const timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, ms || 12000);
+    return fetch(url, opts).then(function (res) {
+      clearTimeout(timer);
+      return res;
+    }, function (err) {
+      clearTimeout(timer);
+      throw err;
+    });
+  }
 
   function setStatus(state) {
     const line = document.getElementById('syncLine');
@@ -871,7 +886,7 @@
       at: t.at || Date.now()
     };
     syncPending++;
-    fetch(txApiPath(id), {
+    fbFetch(txApiPath(id), {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body),
@@ -895,7 +910,7 @@
   function deleteRemote(id) {
     if (!SYNC_OK) return;
     syncPending++;
-    fetch(txApiPath(id), { method: 'DELETE', cache: 'no-store' }).then(function (res) {
+    fbFetch(txApiPath(id), { method: 'DELETE', cache: 'no-store' }).then(function (res) {
       if (!res.ok && res.status !== 404) throw new Error('HTTP ' + res.status);
       syncPending = Math.max(0, syncPending - 1);
       retryWait['del:' + id] = 0;
@@ -919,7 +934,7 @@
     if (!SYNC_OK) return;
     budgetDirty = true;
     syncPending++;
-    fetch(SYNC_BASE + '/budget.json', {
+    fbFetch(SYNC_BASE + '/budget.json', {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(getBudget()),
@@ -1005,7 +1020,7 @@
   function pullAll() {
     if (!SYNC_OK) return;
     if (!syncReady) setStatus('connecting');
-    fetch(SYNC_URL, { cache: 'no-store' }).then(function (res) {
+    fbFetch(SYNC_URL, { cache: 'no-store' }).then(function (res) {
       if (!res.ok) throw new Error('HTTP ' + res.status);
       return res.json();
     }).then(function (root) {
@@ -1047,6 +1062,8 @@
   function startSync() {
     if (!SYNC_OK) { setStatus('local'); return; }
     setStatus('connecting');
+    const line = document.getElementById('syncLine');
+    if (line) line.addEventListener('click', function () { pullAll(); });
     pullAll();
     openStream();
     setInterval(function () {
