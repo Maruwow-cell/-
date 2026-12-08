@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="릴리네 가계부">
+<meta name="application-name" content="릴리네 가계부">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FAF7F2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161513" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" sizes="180x180" href="budget-icon.png">
+<link rel="icon" type="image/png" sizes="180x180" href="budget-icon.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='6' fill='%231B6B4A'/%3E%3Crect x='6' y='7' width='16' height='4' rx='2' fill='%23FAF7F2'/%3E%3Ccircle cx='9.5' cy='15.5' r='1.6' fill='%23F4C95D'/%3E%3Crect x='13' y='14.3' width='8.5' height='2.4' rx='1.2' fill='%23FAF7F2' opacity='0.85'/%3E%3Ccircle cx='9.5' cy='20' r='1.6' fill='%23F4C95D'/%3E%3Crect x='13' y='18.8' width='6.5' height='2.4' rx='1.2' fill='%23FAF7F2' opacity='0.85'/%3E%3C/svg%3E">
+<title>릴리네 가계부</title>
+<style>
+  :root {
+    --bg: #FAF7F2;
+    --surface: #FFFFFF;
+    --surface-2: #F2EDE4;
+    --border: #E5DEC9;
+    --text: #1F1D1A;
+    --text-muted: #767066;
+    --income: #1B6B4A;
+    --income-soft: #E6F4EC;
+    --expense: #D1493B;
+    --expense-soft: #FCECE9;
+    --accent: #2C5F4B;
+    --accent-text: #FFFFFF;
+    --warn: #D9822B;
+    --shadow: 0 2px 10px rgba(31, 29, 26, 0.05);
+    --radius: 16px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161513;
+      --surface: #211F1C;
+      --surface-2: #2B2824;
+      --border: #38342E;
+      --text: #F2EFE9;
+      --text-muted: #A19A8E;
+      --income: #4CC38A;
+      --income-soft: rgba(76, 195, 138, 0.14);
+      --expense: #F07163;
+      --expense-soft: rgba(240, 113, 99, 0.14);
+      --accent: #3C8A6A;
+      --accent-text: #FFFFFF;
+      --warn: #F0A34E;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    }
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 15px;
+    line-height: 1.45;
+    overflow-x: hidden;
+  }
+
+  .num {
+    font-family: 'JetBrains Mono', 'Pretendard', monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .app {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 16px 16px calc(92px + env(safe-area-inset-bottom));
+  }
+
+  /* Header */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .brand h1 {
+    margin: 0;
+    font-family: 'Jua', 'Pretendard', sans-serif;
+    font-size: 22px;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+  .month-nav {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 4px 6px;
+    box-shadow: var(--shadow);
+  }
+  .month-nav button {
+    border: none;
+    background: transparent;
+    color: var(--text);
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 15px;
+    display: grid;
+    place-items: center;
+  }
+  .month-nav button:active { background: var(--surface-2); }
+  .month-label {
+    font-weight: 700;
+    font-size: 14px;
+    padding: 0 4px;
+    white-space: nowrap;
+  }
+
+  /* Layout grid on wide screens */
+  .layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 760px) {
+    .layout {
+      grid-template-columns: 360px 1fr;
+      align-items: start;
+    }
+    .left-col {
+      position: sticky;
+      top: 16px;
+    }
+  }
+  .left-col, .right-col { min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+  }
+
+  /* Summary Card */
+  .summary-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .stat-box {
+    background: var(--surface-2);
+    border-radius: 12px;
+    padding: 10px 12px;
+    min-width: 0;
+  }
+  .stat-box .label {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 2px;
+  }
+  .stat-box .val {
+    font-size: 17px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .stat-box.expense .val { color: var(--expense); }
+  .stat-box.income .val { color: var(--income); }
+
+  .balance-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border);
+    margin-bottom: 12px;
+  }
+  .balance-row .label { font-size: 13px; color: var(--text-muted); }
+  .balance-row .val { font-size: 19px; font-weight: 800; }
+
+  /* Budget progress */
+  .budget-box {
+    background: var(--surface-2);
+    border-radius: 12px;
+    padding: 10px 12px;
+  }
+  .budget-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    margin-bottom: 6px;
+    gap: 8px;
+  }
+  .budget-edit-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 2px 8px;
+    font-size: 11px;
+    cursor: pointer;
+  }
+  .progress-track {
+    height: 8px;
+    background: var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 999px;
+    transition: width 0.25s ease;
+  }
+  .progress-fill.warn { background: var(--warn); }
+  .progress-fill.over { background: var(--expense); }
+  .budget-sub {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 5px;
+  }
+
+  .budget-editor {
+    display: none;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .budget-editor.open { display: flex; }
+  .budget-editor input {
+    flex: 1;
+    min-width: 0;
+    padding: 7px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--text);
+    font-size: 14px;
+  }
+  .budget-editor button {
+    border: none;
+    background: var(--accent);
+    color: var(--accent-text);
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  /* Category Breakdown */
+  .section-title {
+    font-size: 14px;
+    font-weight: 700;
+    margin: 0 0 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .cat-bars { display: flex; flex-direction: column; gap: 8px; }
+  .cat-bar-row { display: flex; flex-direction: column; gap: 3px; }
+  .cat-bar-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+  }
+  .cat-bar-track {
+    height: 7px;
+    background: var(--surface-2);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .cat-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+  }
+
+  /* Filter & Actions */
+  .toolbar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .filter-pills {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    min-width: 0;
+    padding-bottom: 2px;
+  }
+  .pill {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .pill.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-text);
+  }
+  .search-input {
+    width: 100%;
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 14px;
+  }
+
+  /* Ledger List */
+  .day-group { margin-bottom: 14px; }
+  .day-group:last-child { margin-bottom: 0; }
+  .day-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+    padding: 0 2px 6px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 6px;
+  }
+  .tx-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 4px;
+    border-bottom: 1px solid var(--surface-2);
+  }
+  .tx-item:last-child { border-bottom: none; }
+  .tx-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    font-size: 17px;
+    flex-shrink: 0;
+    background: var(--surface-2);
+  }
+  .tx-main { flex: 1; min-width: 0; }
+  .tx-title {
+    font-weight: 600;
+    font-size: 14px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .tx-sub { font-size: 12px; color: var(--text-muted); }
+  .tx-right { text-align: right; flex-shrink: 0; }
+  .tx-amt { font-weight: 700; font-size: 15px; }
+  .tx-amt.expense { color: var(--expense); }
+  .tx-amt.income { color: var(--income); }
+  .tx-actions { margin-top: 2px; }
+  .tx-del-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 11px;
+    cursor: pointer;
+    padding: 2px 4px;
+  }
+  .tx-del-confirm {
+    display: inline-flex;
+    gap: 4px;
+  }
+  .tx-del-confirm button {
+    border: none;
+    border-radius: 6px;
+    padding: 2px 7px;
+    font-size: 11px;
+    cursor: pointer;
+  }
+  .btn-cancel { background: var(--surface-2); color: var(--text); }
+  .btn-confirm-del { background: var(--expense); color: #fff; }
+
+  .empty-state {
+    text-align: center;
+    padding: 28px 12px;
+    color: var(--text-muted);
+    font-size: 14px;
+  }
+
+  /* Bottom Utility Links */
+  .footer-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 4px;
+  }
+  .action-link {
+    flex: 1;
+    min-width: 140px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    text-decoration: none;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 10px 12px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  /* Floating Add Button */
+  .fab {
+    position: fixed;
+    right: 18px;
+    bottom: calc(18px + env(safe-area-inset-bottom));
+    background: var(--accent);
+    color: var(--accent-text);
+    border: none;
+    border-radius: 999px;
+    height: 52px;
+    padding: 0 20px;
+    font-size: 15px;
+    font-weight: 700;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    z-index: 20;
+  }
+
+  /* Modal Sheet */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 50;
+  }
+  .modal-backdrop.open { display: flex; }
+  @media (min-width: 600px) {
+    .modal-backdrop { align-items: center; padding: 16px; }
+  }
+  .sheet {
+    width: 100%;
+    max-width: 460px;
+    background: var(--surface);
+    border-radius: 22px 22px 0 0;
+    padding: 18px 18px calc(22px + env(safe-area-inset-bottom));
+    max-height: 92vh;
+    overflow-y: auto;
+  }
+  @media (min-width: 600px) {
+    .sheet { border-radius: 20px; padding-bottom: 20px; }
+  }
+  .sheet-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+  .sheet-head h2 { margin: 0; font-size: 18px; }
+  .close-btn {
+    border: none;
+    background: var(--surface-2);
+    color: var(--text);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-size: 16px;
+    cursor: pointer;
+  }
+
+  .type-toggle {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: var(--surface-2);
+    border-radius: 12px;
+    padding: 4px;
+    margin-bottom: 12px;
+  }
+  .type-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    padding: 8px;
+    border-radius: 9px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .type-btn.active.expense { background: var(--expense); color: #fff; }
+  .type-btn.active.income { background: var(--income); color: #fff; }
+
+  .field { margin-bottom: 12px; }
+  .field label {
+    display: block;
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+    margin-bottom: 5px;
+  }
+  .field input[type="number"],
+  .field input[type="text"],
+  .field input[type="date"] {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 16px;
+  }
+  .quick-amts {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 6px;
+  }
+  .quick-amt {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .cat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+  .cat-chip {
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    border-radius: 10px;
+    padding: 8px 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+  }
+  .cat-chip.active {
+    border-color: var(--accent);
+    background: var(--income-soft);
+    color: var(--income);
+  }
+  .submit-btn {
+    width: 100%;
+    border: none;
+    background: var(--accent);
+    color: var(--accent-text);
+    padding: 13px;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 4px;
+  }
+
+  /* Sync status line */
+  .sync-line {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 5px;
+    font-size: 11.5px;
+    color: var(--text-muted);
+    padding: 0 4px;
+    margin: -6px 0 8px;
+  }
+  .sync-line[hidden] { display: none; }
+  .sync-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--text-muted);
+    flex-shrink: 0;
+  }
+  .sync-line[data-state="live"] .sync-dot { background: var(--income); }
+  .sync-line[data-state="polling"] .sync-dot,
+  .sync-line[data-state="working"] .sync-dot,
+  .sync-line[data-state="connecting"] .sync-dot { background: var(--warn); }
+  .sync-line[data-state="offline"] .sync-dot { background: var(--expense); }
+
+  .home-tip {
+    margin: 2px 0 0;
+    font-size: 11.5px;
+    line-height: 1.5;
+    color: var(--text-muted);
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+        <rect x="2" y="3" width="24" height="22" rx="6" fill="#1B6B4A"/>
+        <rect x="6" y="7" width="16" height="4" rx="2" fill="#FAF7F2"/>
+        <circle cx="9.5" cy="15.5" r="1.6" fill="#F4C95D"/>
+        <rect x="13" y="14.3" width="8.5" height="2.4" rx="1.2" fill="#FAF7F2" opacity="0.85"/>
+        <circle cx="9.5" cy="20" r="1.6" fill="#F4C95D"/>
+        <rect x="13" y="18.8" width="6.5" height="2.4" rx="1.2" fill="#FAF7F2" opacity="0.85"/>
+      </svg>
+      <h1>릴리네 가계부</h1>
+    </div>
+    <div class="month-nav">
+      <button type="button" id="prevMonth" aria-label="이전 달">‹</button>
+      <span class="month-label" id="monthLabel"></span>
+      <button type="button" id="nextMonth" aria-label="다음 달">›</button>
+    </div>
+  </header>
+
+  <div class="sync-line" id="syncLine" hidden>
+    <span class="sync-dot"></span><span id="syncText"></span>
+  </div>
+
+  <div class="layout">
+    <div class="left-col">
+      <section class="card">
+        <div class="summary-grid">
+          <div class="stat-box expense">
+            <div class="label">이번 달 지출</div>
+            <div class="val num" id="totalExpense">0원</div>
+          </div>
+          <div class="stat-box income">
+            <div class="label">이번 달 수입</div>
+            <div class="val num" id="totalIncome">0원</div>
+          </div>
+        </div>
+        <div class="balance-row">
+          <span class="label">수입 − 지출</span>
+          <span class="val num" id="netBalance">0원</span>
+        </div>
+
+        <div class="budget-box">
+          <div class="budget-head">
+            <span>월 예산 <strong class="num" id="budgetAmountText">2,000,000원</strong></span>
+            <button type="button" class="budget-edit-btn" id="toggleBudgetEdit">예산 설정</button>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="budgetBar" style="width:0%"></div>
+          </div>
+          <div class="budget-sub">
+            <span id="budgetPercent">0% 사용</span>
+            <span class="num" id="budgetRemain">남은 예산 2,000,000원</span>
+          </div>
+          <div class="budget-editor" id="budgetEditor">
+            <input type="number" id="budgetInput" step="10000" min="0" placeholder="월 예산 (원)">
+            <button type="button" id="saveBudgetBtn">저장</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="section-title">카테고리별 지출</h2>
+        <div class="cat-bars" id="catBars"></div>
+      </section>
+
+      <div class="footer-actions">
+        <a class="action-link" id="exportCsv" href="#" download="가계부.csv">📥 엑셀(CSV) 저장</a>
+      </div>
+      <p class="home-tip">홈 화면에 추가하면 앱처럼 전체 화면으로 열려요 (사파리 공유 → 홈 화면에 추가)</p>
+    </div>
+
+    <div class="right-col">
+      <section class="card">
+        <div class="toolbar" style="margin-bottom:10px;">
+          <div class="filter-pills" id="filterPills">
+            <button type="button" class="pill active" data-filter="all">전체</button>
+            <button type="button" class="pill" data-filter="expense">지출</button>
+            <button type="button" class="pill" data-filter="income">수입</button>
+          </div>
+        </div>
+        <input type="text" class="search-input" id="searchInput" placeholder="내용이나 카테고리 검색 (예: 학원비, 커피)">
+      </section>
+
+      <section class="card" id="ledgerList"></section>
+    </div>
+  </div>
+</div>
+
+<button type="button" class="fab" id="openAddBtn">＋ 내역 추가</button>
+
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="내역 추가">
+    <div class="sheet-head">
+      <h2>내역 추가</h2>
+      <button type="button" class="close-btn" id="closeModalBtn">✕</button>
+    </div>
+    <div class="type-toggle">
+      <button type="button" class="type-btn active expense" data-type="expense">지출</button>
+      <button type="button" class="type-btn income" data-type="income">수입</button>
+    </div>
+    <div class="field">
+      <label for="amtInput">금액 (원)</label>
+      <input type="number" id="amtInput" inputmode="numeric" placeholder="예: 15000">
+      <div class="quick-amts">
+        <button type="button" class="quick-amt" data-add="1000">+1천</button>
+        <button type="button" class="quick-amt" data-add="5000">+5천</button>
+        <button type="button" class="quick-amt" data-add="10000">+1만</button>
+        <button type="button" class="quick-amt" data-add="50000">+5만</button>
+        <button type="button" class="quick-amt" data-add="100000">+10만</button>
+        <button type="button" class="quick-amt" data-clear="1">초기화</button>
+      </div>
+    </div>
+    <div class="field">
+      <label>카테고리</label>
+      <div class="cat-grid" id="catGrid"></div>
+    </div>
+    <div class="field">
+      <label for="memoInput">메모</label>
+      <input type="text" id="memoInput" placeholder="예: 장보기, 용우 수영 학원비, 커피">
+    </div>
+    <div class="field">
+      <label for="dateInput">날짜</label>
+      <input type="date" id="dateInput">
+    </div>
+    <button type="button" class="submit-btn" id="saveTxBtn">저장하기</button>
+  </div>
+</div>
+
+<script>
+(() => {
+  const EXPENSE_CATS = [
+    { id: 'food', name: '식비·장보기', icon: '🛒', color: '#E07A5F' },
+    { id: 'cafe', name: '카페·간식', icon: '☕', color: '#D99B26' },
+    { id: 'edu', name: '용우·학원비', icon: '🎒', color: '#3D85C6' },
+    { id: 'care', name: '어머님·병원', icon: '🏥', color: '#9C6ADE' },
+    { id: 'car', name: '차량·충전', icon: '🚗', color: '#2B9EB3' },
+    { id: 'life', name: '생활·쇼핑', icon: '🧺', color: '#6D8B74' },
+    { id: 'etc', name: '기타 지출', icon: '📝', color: '#8C857B' }
+  ];
+  const INCOME_CATS = [
+    { id: 'salary', name: '급여', icon: '💼', color: '#1B6B4A' },
+    { id: 'extra', name: '부수입·용돈', icon: '🎁', color: '#3C8A6A' },
+    { id: 'inc_etc', name: '기타 수입', icon: '✨', color: '#6D8B74' }
+  ];
+
+  const ALL_CATS = [...EXPENSE_CATS, ...INCOME_CATS];
+  const catMap = Object.fromEntries(ALL_CATS.map(c => [c.id, c]));
+
+  const pad = n => String(n).padStart(2, '0');
+  const todayStr = () => {
+    const d = new Date();
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  };
+  const fmt = n => Math.abs(n).toLocaleString('ko-KR') + '원';
+
+  let curYear = Number(sessionStorage.getItem('ledger_y')) || new Date().getFullYear();
+  let curMonth = Number(sessionStorage.getItem('ledger_m')) || (new Date().getMonth() + 1);
+  let curFilter = 'all';
+  let formType = 'expense';
+  let formCat = 'food';
+  let confirmDeleteKey = null;
+
+  /* ══ 기기 간 동기화 (Firebase Realtime Database) ══════════════════
+     https://yongwoo-board-default-rtdb.firebaseio.com/lily-budget-v1
+       · budget : 월 예산 (숫자 하나)
+       · tx     : 내역 { id: { type, amount, category, memo, date, createdAt, at } }
+     가족 대시보드(yongwoo-family-board-v1) · 간병 보드(mom-care-v1)와는
+     완전히 다른 칸만 씁니다 — 그 두 칸은 건드리지 않습니다.
+     인터넷이 없으면 이 기기(localStorage)에 먼저 저장했다가, 연결되면 올립니다.
+     ═══════════════════════════════════════════════════════════════ */
+  const FB_ROOT = 'https://yongwoo-board-default-rtdb.firebaseio.com';
+  let NODE = 'lily-budget-v1';
+  try {
+    /* 동기화 시험용: 이 주소만 허용 (실제 가계부에는 영향 없음) */
+    if (new URLSearchParams(location.search).get('sync') === 'lily-budget-v1-itest') NODE = 'lily-budget-v1-itest';
+  } catch (_) {}
+  const SYNC_BASE = FB_ROOT + '/' + NODE;
+  const SYNC_URL = SYNC_BASE + '.json';
+  const SYNC_OK = typeof fetch === 'function' && typeof EventSource === 'function'
+    && (location.protocol === 'https:' || location.protocol === 'http:');
+
+  const DEL_KEY = 'tx-del';
+  let deleted = {};
+  try {
+    const rawDel = JSON.parse(localStorage.getItem(DEL_KEY) || '{}');
+    if (rawDel && typeof rawDel === 'object' && !Array.isArray(rawDel)) deleted = rawDel;
+  } catch (_) {}
+  function saveDeleted() {
+    try { localStorage.setItem(DEL_KEY, JSON.stringify(deleted)); } catch (_) {}
+  }
+
+  let syncReady = false;
+  let syncPending = 0;
+  let streamOpen = false;
+  let stream = null;
+  let pullTimer = null;
+  let budgetDirty = false;
+  const retryTimers = {};
+  const retryWait = {};
+
+  const SYNC_LABEL = {
+    connecting: '연결 중…',
+    working: '동기화 중…',
+    live: '실시간 동기화 중',
+    polling: '동기화 중…',
+    offline: '오프라인 · 이 기기에 저장됨',
+    local: '이 기기에 저장됨'
+  };
+
+  function setStatus(state) {
+    const line = document.getElementById('syncLine');
+    const text = document.getElementById('syncText');
+    if (!line || !text) return;
+    line.hidden = false;
+    line.setAttribute('data-state', state);
+    text.textContent = SYNC_LABEL[state] || state;
+  }
+  function settle() {
+    if (!SYNC_OK) return;
+    if (syncPending > 0) { setStatus('working'); return; }
+    if (streamOpen) { setStatus('live'); return; }
+    setStatus(syncReady ? 'polling' : 'connecting');
+  }
+  function retryLater(fn, key, delay) {
+    if (retryTimers[key]) clearTimeout(retryTimers[key]);
+    retryTimers[key] = setTimeout(function () {
+      retryTimers[key] = null;
+      fn();
+    }, delay);
+  }
+  function txApiPath(id) {
+    return SYNC_BASE + '/tx/' + encodeURIComponent(id) + '.json';
+  }
+
+  function pushTx(id) {
+    if (!SYNC_OK) return;
+    const raw = localStorage.getItem('tx:' + id);
+    if (!raw) return;
+    let t = null;
+    try { t = JSON.parse(raw); } catch (_) { return; }
+    if (!t || typeof t.amount !== 'number' || !t.date) return;
+    const body = {
+      type: t.type === 'income' ? 'income' : 'expense',
+      amount: t.amount,
+      category: t.category || 'etc',
+      memo: t.memo || '',
+      date: t.date,
+      createdAt: t.createdAt || Date.now(),
+      at: t.at || Date.now()
+    };
+    syncPending++;
+    fetch(txApiPath(id), {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+      cache: 'no-store'
+    }).then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    }).then(function () {
+      syncPending = Math.max(0, syncPending - 1);
+      retryWait['tx:' + id] = 0;
+      settle();
+    }).catch(function () {
+      syncPending = Math.max(0, syncPending - 1);
+      setStatus('offline');
+      retryWait['tx:' + id] = Math.min(20000, (retryWait['tx:' + id] || 2000) * 2);
+      retryLater(function () { pushTx(id); }, 'tx:' + id, retryWait['tx:' + id]);
+    });
+    settle();
+  }
+
+  function deleteRemote(id) {
+    if (!SYNC_OK) return;
+    syncPending++;
+    fetch(txApiPath(id), { method: 'DELETE', cache: 'no-store' }).then(function (res) {
+      if (!res.ok && res.status !== 404) throw new Error('HTTP ' + res.status);
+      syncPending = Math.max(0, syncPending - 1);
+      retryWait['del:' + id] = 0;
+      settle();
+    }).catch(function () {
+      syncPending = Math.max(0, syncPending - 1);
+      setStatus('offline');
+      retryWait['del:' + id] = Math.min(20000, (retryWait['del:' + id] || 2000) * 2);
+      retryLater(function () { deleteRemote(id); }, 'del:' + id, retryWait['del:' + id]);
+    });
+    settle();
+  }
+
+  function markDeleted(id) {
+    deleted[id] = Date.now();
+    saveDeleted();
+    deleteRemote(id);
+  }
+
+  function pushBudget() {
+    if (!SYNC_OK) return;
+    budgetDirty = true;
+    syncPending++;
+    fetch(SYNC_BASE + '/budget.json', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(getBudget()),
+      cache: 'no-store'
+    }).then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    }).then(function () {
+      syncPending = Math.max(0, syncPending - 1);
+      budgetDirty = false;
+      settle();
+    }).catch(function () {
+      syncPending = Math.max(0, syncPending - 1);
+      setStatus('offline');
+      retryLater(pushBudget, 'budget', 6000);
+    });
+    settle();
+  }
+
+  function cleanRemoteTx(r) {
+    return {
+      type: r.type === 'income' ? 'income' : 'expense',
+      amount: Math.round(Number(r.amount) || 0),
+      category: typeof r.category === 'string' ? r.category : 'etc',
+      memo: typeof r.memo === 'string' ? r.memo : '',
+      date: r.date,
+      createdAt: Number(r.createdAt) || Number(r.at) || Date.now(),
+      at: Number(r.at) || Date.now()
+    };
+  }
+
+  function applyRemote(root) {
+    if (!root || typeof root !== 'object' || Array.isArray(root)) root = {};
+    let changed = false;
+
+    /* 월 예산 */
+    if (typeof root.budget === 'number') {
+      if (!budgetDirty && getBudget() !== root.budget) {
+        try { localStorage.setItem('budget:monthly', String(root.budget)); } catch (_) {}
+        changed = true;
+      }
+    } else if (!budgetDirty) {
+      pushBudget();   /* 처음 한 번은 이 기기의 예산을 올려 둡니다 */
+    }
+
+    const remoteTx = (root.tx && typeof root.tx === 'object') ? root.tx : {};
+    const localList = loadAllTx();
+    const localById = {};
+    for (const t of localList) localById[t.id] = t;
+
+    /* 서버 → 이 기기 */
+    for (const id of Object.keys(remoteTx)) {
+      const r = remoteTx[id];
+      if (!r || typeof r !== 'object' || typeof r.amount !== 'number' || !r.date) continue;
+      const tomb = Number(deleted[id] || 0);
+      if (tomb && Number(r.at || 0) <= tomb) { deleteRemote(id); continue; }
+      const l = localById[id];
+      if (!l) {
+        try { localStorage.setItem('tx:' + id, JSON.stringify(cleanRemoteTx(r))); } catch (_) {}
+        changed = true;
+      } else if (Number(r.at || 0) > Number(l.at || 0)) {
+        try { localStorage.setItem('tx:' + id, JSON.stringify(cleanRemoteTx(r))); } catch (_) {}
+        changed = true;
+      } else if (Number(l.at || 0) > Number(r.at || 0)) {
+        pushTx(id);   /* 이 기기 것이 더 새것 → 올립니다 */
+      }
+    }
+
+    /* 이 기기 → 서버 */
+    for (const id of Object.keys(localById)) {
+      if (Object.prototype.hasOwnProperty.call(remoteTx, id)) continue;
+      const tomb = Number(deleted[id] || 0);
+      if (tomb && tomb >= Number(localById[id].at || 0)) {
+        try { localStorage.removeItem('tx:' + id); } catch (_) {}
+        changed = true;
+        continue;
+      }
+      pushTx(id);
+    }
+    return changed;
+  }
+
+  function pullAll() {
+    if (!SYNC_OK) return;
+    if (!syncReady) setStatus('connecting');
+    fetch(SYNC_URL, { cache: 'no-store' }).then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    }).then(function (root) {
+      syncReady = true;
+      const changed = applyRemote(root);
+      if (changed) render();
+      settle();
+    }).catch(function () {
+      setStatus('offline');
+    });
+  }
+
+  function schedulePull() {
+    if (pullTimer) clearTimeout(pullTimer);
+    pullTimer = setTimeout(function () { pullTimer = null; pullAll(); }, 700);
+  }
+
+  function openStream() {
+    if (!SYNC_OK || stream) return;
+    try {
+      stream = new EventSource(SYNC_URL);
+    } catch (_) {
+      stream = null;
+      return;
+    }
+    stream.addEventListener('open', function () {
+      streamOpen = true;
+      settle();
+      pullAll();
+    });
+    stream.addEventListener('put', schedulePull);
+    stream.addEventListener('patch', schedulePull);
+    stream.addEventListener('error', function () {
+      streamOpen = false;
+      settle();
+    });
+  }
+
+  function startSync() {
+    if (!SYNC_OK) { setStatus('local'); return; }
+    setStatus('connecting');
+    pullAll();
+    openStream();
+    setInterval(function () {
+      if (document.hidden) return;
+      if (!syncReady || !streamOpen) pullAll();
+    }, 30000);
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) return;
+      pullAll();
+      openStream();
+    });
+    window.addEventListener('online', function () {
+      pullAll();
+      openStream();
+    });
+  }
+
+  function loadAllTx() {
+    const list = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith('tx:')) {
+        try {
+          const v = JSON.parse(localStorage.getItem(k));
+          if (v && v.date && typeof v.amount === 'number') {
+            list.push({ key: k, id: k.slice(3), ...v });
+          }
+        } catch (_) {}
+      }
+    }
+    list.sort((a, b) => (b.date.localeCompare(a.date)) || ((b.createdAt || 0) - (a.createdAt || 0)));
+    return list;
+  }
+
+  function getBudget() {
+    const raw = localStorage.getItem('budget:monthly');
+    const n = Number(raw);
+    return (!raw || isNaN(n) || n < 0) ? 2000000 : n;
+  }
+
+  function render() {
+    sessionStorage.setItem('ledger_y', String(curYear));
+    sessionStorage.setItem('ledger_m', String(curMonth));
+    const ym = `${curYear}-${pad(curMonth)}`;
+    document.getElementById('monthLabel').textContent = `${curYear}년 ${curMonth}월`;
+
+    const all = loadAllTx();
+    const monthTx = all.filter(t => t.date.startsWith(ym));
+
+    let exp = 0, inc = 0;
+    const catTotals = {};
+    for (const t of monthTx) {
+      if (t.type === 'income') inc += t.amount;
+      else {
+        exp += t.amount;
+        catTotals[t.category] = (catTotals[t.category] || 0) + t.amount;
+      }
+    }
+
+    document.getElementById('totalExpense').textContent = fmt(exp);
+    document.getElementById('totalIncome').textContent = fmt(inc);
+    const net = inc - exp;
+    const netEl = document.getElementById('netBalance');
+    netEl.textContent = (net < 0 ? '-' : net > 0 ? '+' : '') + fmt(net);
+    netEl.style.color = net < 0 ? 'var(--expense)' : net > 0 ? 'var(--income)' : 'var(--text)';
+
+    const budget = getBudget();
+    document.getElementById('budgetAmountText').textContent = fmt(budget);
+    const pct = budget > 0 ? Math.round((exp / budget) * 100) : 0;
+    const bar = document.getElementById('budgetBar');
+    bar.style.width = Math.min(pct, 100) + '%';
+    bar.className = 'progress-fill' + (pct >= 100 ? ' over' : pct >= 80 ? ' warn' : '');
+    document.getElementById('budgetPercent').textContent = `${pct}% 사용`;
+    const remain = budget - exp;
+    document.getElementById('budgetRemain').textContent =
+      remain >= 0 ? `남은 예산 ${fmt(remain)}` : `예산 ${fmt(remain)} 초과`;
+
+    // Category bars
+    const catBarsEl = document.getElementById('catBars');
+    const sortedCats = Object.entries(catTotals).sort((a, b) => b[1] - a[1]);
+    if (sortedCats.length === 0) {
+      catBarsEl.innerHTML = '<div class="empty-state" style="padding:14px 4px;">이번 달 지출 내역이 아직 없어요.</div>';
+    } else {
+      catBarsEl.innerHTML = sortedCats.map(([cid, val]) => {
+        const c = catMap[cid] || { name: '기타', icon: '📝', color: '#8C857B' };
+        const p = exp > 0 ? Math.round((val / exp) * 100) : 0;
+        return `
+          <div class="cat-bar-row">
+            <div class="cat-bar-top">
+              <span>${c.icon} ${c.name} <small style="color:var(--text-muted)">(${p}%)</small></span>
+              <strong class="num">${fmt(val)}</strong>
+            </div>
+            <div class="cat-bar-track">
+              <div class="cat-bar-fill" style="width:${p}%;background:${c.color}"></div>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    // Filtered list
+    const q = document.getElementById('searchInput').value.trim().toLowerCase();
+    const filtered = monthTx.filter(t => {
+      if (curFilter !== 'all' && t.type !== curFilter) return false;
+      if (q) {
+        const cname = (catMap[t.category]?.name || '').toLowerCase();
+        const memo = (t.memo || '').toLowerCase();
+        if (!cname.includes(q) && !memo.includes(q)) return false;
+      }
+      return true;
+    });
+
+    const listEl = document.getElementById('ledgerList');
+    if (filtered.length === 0) {
+      listEl.innerHTML = '<div class="empty-state">표시할 내역이 없어요.<br>오른쪽 아래 <strong>+ 내역 추가</strong>를 눌러 첫 기록을 남겨 보세요.</div>';
+    } else {
+      const groups = {};
+      for (const t of filtered) {
+        (groups[t.date] = groups[t.date] || []).push(t);
+      }
+      const weekdays = ['일', '월', '화', '수', '목', '금', '토'];
+      listEl.innerHTML = Object.entries(groups).map(([date, items]) => {
+        const d = new Date(date + 'T00:00:00');
+        const label = `${d.getMonth() + 1}월 ${d.getDate()}일 (${weekdays[d.getDay()]})`;
+        const daySum = items.reduce((acc, it) => acc + (it.type === 'income' ? it.amount : -it.amount), 0);
+        const daySumText = (daySum > 0 ? '+' : daySum < 0 ? '-' : '') + fmt(daySum);
+        const rows = items.map(it => {
+          const c = catMap[it.category] || { name: '기타', icon: '📝' };
+          const sign = it.type === 'income' ? '+' : '-';
+          const delUi = confirmDeleteKey === it.key
+            ? `<span class="tx-del-confirm"><button type="button" class="btn-cancel" data-cancel-del="1">취소</button><button type="button" class="btn-confirm-del" data-do-del="${it.key}">삭제</button></span>`
+            : `<button type="button" class="tx-del-btn" data-ask-del="${it.key}">삭제</button>`;
+          return `
+            <div class="tx-item">
+              <div class="tx-icon">${c.icon}</div>
+              <div class="tx-main">
+                <div class="tx-title">${escapeHtml(it.memo || c.name)}</div>
+                <div class="tx-sub">${c.name}</div>
+              </div>
+              <div class="tx-right">
+                <div class="tx-amt num ${it.type}">${sign}${fmt(it.amount)}</div>
+                <div class="tx-actions">${delUi}</div>
+              </div>
+            </div>`;
+        }).join('');
+        return `<div class="day-group"><div class="day-header"><span>${label}</span><span class="num">${daySumText}</span></div>${rows}</div>`;
+      }).join('');
+    }
+
+    // Update CSV export blob
+    const csvRows = [['날짜', '구분', '카테고리', '메모', '금액']];
+    for (const t of monthTx) {
+      const c = catMap[t.category]?.name || t.category;
+      csvRows.push([t.date, t.type === 'income' ? '수입' : '지출', c, (t.memo || '').replace(/"/g, '""'), t.amount]);
+    }
+    const csvText = '\uFEFF' + csvRows.map(r => r.map(x => `"${x}"`).join(',')).join('\n');
+    const blob = new Blob([csvText], { type: 'text/csv;charset=utf-8;' });
+    const exportLink = document.getElementById('exportCsv');
+    if (exportLink.dataset.url) URL.revokeObjectURL(exportLink.dataset.url);
+    const url = URL.createObjectURL(blob);
+    exportLink.href = url;
+    exportLink.download = `릴리네_가계부_${ym}.csv`;
+    exportLink.dataset.url = url;
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+  }
+
+  function renderCatGrid() {
+    const cats = formType === 'income' ? INCOME_CATS : EXPENSE_CATS;
+    if (!cats.some(c => c.id === formCat)) formCat = cats[0].id;
+    document.getElementById('catGrid').innerHTML = cats.map(c =>
+      `<button type="button" class="cat-chip ${c.id === formCat ? 'active' : ''}" data-cat="${c.id}">${c.icon} ${c.name}</button>`
+    ).join('');
+  }
+
+  // Month nav
+  document.getElementById('prevMonth').addEventListener('click', () => {
+    curMonth--;
+    if (curMonth < 1) { curMonth = 12; curYear--; }
+    render();
+  });
+  document.getElementById('nextMonth').addEventListener('click', () => {
+    curMonth++;
+    if (curMonth > 12) { curMonth = 1; curYear++; }
+    render();
+  });
+
+  // Budget edit
+  document.getElementById('toggleBudgetEdit').addEventListener('click', () => {
+    const ed = document.getElementById('budgetEditor');
+    ed.classList.toggle('open');
+    if (ed.classList.contains('open')) {
+      document.getElementById('budgetInput').value = getBudget();
+    }
+  });
+  document.getElementById('saveBudgetBtn').addEventListener('click', () => {
+    const v = Number(document.getElementById('budgetInput').value);
+    if (!isNaN(v) && v >= 0) {
+      localStorage.setItem('budget:monthly', String(Math.round(v)));
+      pushBudget();
+      document.getElementById('budgetEditor').classList.remove('open');
+      render();
+    }
+  });
+
+  // Filters & Search
+  document.getElementById('filterPills').addEventListener('click', e => {
+    const btn = e.target.closest('.pill');
+    if (!btn) return;
+    curFilter = btn.dataset.filter;
+    document.querySelectorAll('.pill').forEach(p => p.classList.toggle('active', p === btn));
+    render();
+  });
+  document.getElementById('searchInput').addEventListener('input', render);
+
+  // Delete inline confirmation
+  document.getElementById('ledgerList').addEventListener('click', e => {
+    const ask = e.target.closest('[data-ask-del]');
+    if (ask) { confirmDeleteKey = ask.dataset.askDel; render(); return; }
+    if (e.target.closest('[data-cancel-del]')) { confirmDeleteKey = null; render(); return; }
+    const doDel = e.target.closest('[data-do-del]');
+    if (doDel) {
+      const delId = doDel.dataset.doDel;
+      localStorage.removeItem(delId);
+      markDeleted(delId.slice(3));
+      confirmDeleteKey = null;
+      render();
+    }
+  });
+
+  // Modal open/close
+  const backdrop = document.getElementById('modalBackdrop');
+  document.getElementById('openAddBtn').addEventListener('click', () => {
+    document.getElementById('amtInput').value = '';
+    document.getElementById('memoInput').value = '';
+    document.getElementById('dateInput').value = todayStr();
+    renderCatGrid();
+    backdrop.classList.add('open');
+  });
+  document.getElementById('closeModalBtn').addEventListener('click', () => backdrop.classList.remove('open'));
+  backdrop.addEventListener('click', e => { if (e.target === backdrop) backdrop.classList.remove('open'); });
+
+  document.querySelector('.type-toggle').addEventListener('click', e => {
+    const btn = e.target.closest('.type-btn');
+    if (!btn) return;
+    formType = btn.dataset.type;
+    document.querySelectorAll('.type-btn').forEach(b => b.classList.toggle('active', b === btn));
+    renderCatGrid();
+  });
+
+  document.querySelector('.quick-amts').addEventListener('click', e => {
+    const btn = e.target.closest('.quick-amt');
+    if (!btn) return;
+    const inp = document.getElementById('amtInput');
+    if (btn.dataset.clear) { inp.value = ''; return; }
+    const cur = Number(inp.value) || 0;
+    inp.value = cur + Number(btn.dataset.add);
+  });
+
+  document.getElementById('catGrid').addEventListener('click', e => {
+    const chip = e.target.closest('.cat-chip');
+    if (!chip) return;
+    formCat = chip.dataset.cat;
+    renderCatGrid();
+  });
+
+  document.getElementById('saveTxBtn').addEventListener('click', () => {
+    const amt = Math.round(Number(document.getElementById('amtInput').value));
+    if (!amt || amt <= 0) {
+      document.getElementById('amtInput').focus();
+      return;
+    }
+    const date = document.getElementById('dateInput').value || todayStr();
+    const memo = document.getElementById('memoInput').value.trim();
+    const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    const payload = {
+      type: formType,
+      amount: amt,
+      category: formCat,
+      memo,
+      date,
+      createdAt: Date.now(),
+      at: Date.now()
+    };
+    localStorage.setItem('tx:' + id, JSON.stringify(payload));
+    if (deleted[id]) { delete deleted[id]; saveDeleted(); }
+    pushTx(id);
+    const [y, m] = date.split('-').map(Number);
+    if (y && m) { curYear = y; curMonth = m; }
+    backdrop.classList.remove('open');
+    render();
+  });
+
+  render();
+  startSync();
+})();
+</script>
+</body>
+</html>
