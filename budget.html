@@ -907,11 +907,21 @@
     settle();
   }
 
-  function deleteRemote(id) {
+  /* 삭제는 통째로 지우지 않고 "지움 표시"({ _del: 1, at })를 남깁니다.
+     그래야 다른 기기(아이폰·아이패드)가 들고 있던 옛 내역을 다시 올려 되살리는 일이 없습니다. */
+  function writeTombstone(id) {
     if (!SYNC_OK) return;
+    const body = { _del: 1, at: deleted[id] || Date.now() };
     syncPending++;
-    fbFetch(txApiPath(id), { method: 'DELETE', cache: 'no-store' }).then(function (res) {
-      if (!res.ok && res.status !== 404) throw new Error('HTTP ' + res.status);
+    fbFetch(txApiPath(id), {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+      cache: 'no-store'
+    }).then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    }).then(function () {
       syncPending = Math.max(0, syncPending - 1);
       retryWait['del:' + id] = 0;
       settle();
@@ -919,7 +929,7 @@
       syncPending = Math.max(0, syncPending - 1);
       setStatus('offline');
       retryWait['del:' + id] = Math.min(20000, (retryWait['del:' + id] || 2000) * 2);
-      retryLater(function () { deleteRemote(id); }, 'del:' + id, retryWait['del:' + id]);
+      retryLater(function () { writeTombstone(id); }, 'del:' + id, retryWait['del:' + id]);
     });
     settle();
   }
@@ -927,7 +937,7 @@
   function markDeleted(id) {
     deleted[id] = Date.now();
     saveDeleted();
-    deleteRemote(id);
+    writeTombstone(id);
   }
 
   function pushBudget() {
@@ -988,10 +998,24 @@
     /* 서버 → 이 기기 */
     for (const id of Object.keys(remoteTx)) {
       const r = remoteTx[id];
-      if (!r || typeof r !== 'object' || typeof r.amount !== 'number' || !r.date) continue;
-      const tomb = Number(deleted[id] || 0);
-      if (tomb && Number(r.at || 0) <= tomb) { deleteRemote(id); continue; }
+      if (!r || typeof r !== 'object') continue;
       const l = localById[id];
+
+      /* 다른 기기에서 지운 내역 */
+      if (r._del) {
+        const tombAt = Number(r.at || 0);
+        if (l && Number(l.at || 0) > tombAt) { pushTx(id); continue; }   /* 지운 뒤에 다시 고친 것 */
+        if (l) {
+          try { localStorage.removeItem('tx:' + id); } catch (_) {}
+          changed = true;
+        }
+        if (tombAt > Number(deleted[id] || 0)) { deleted[id] = tombAt; saveDeleted(); }
+        continue;
+      }
+
+      if (typeof r.amount !== 'number' || !r.date) continue;
+      const tomb = Number(deleted[id] || 0);
+      if (tomb && Number(r.at || 0) <= tomb) { writeTombstone(id); continue; }
       if (!l) {
         try { localStorage.setItem('tx:' + id, JSON.stringify(cleanRemoteTx(r))); } catch (_) {}
         changed = true;
@@ -1010,6 +1034,7 @@
       if (tomb && tomb >= Number(localById[id].at || 0)) {
         try { localStorage.removeItem('tx:' + id); } catch (_) {}
         changed = true;
+        writeTombstone(id);   /* 다른 기기가 되살리지 않게 지움 표시를 남깁니다 */
         continue;
       }
       pushTx(id);
