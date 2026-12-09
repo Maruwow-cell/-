@@ -3320,13 +3320,15 @@
     }
   }
 
-  function writeJSON(key, value, unitHint) {
+  /* quiet: 이 기기에만 저장하고 '바뀐 칸'으로는 알리지 않습니다.
+     기기마다 스스로 하는 자동 정리(지난 날짜 지우기 등)에 씁니다. */
+  function writeJSON(key, value, unitHint, quiet) {
     try {
       window.localStorage.setItem(key, JSON.stringify(value));
     } catch (err) {
       /* 저장이 막힌 환경(사생활 보호 모드 등)에서는 화면에서만 동작합니다. */
     }
-    noteLocalWrite(key, unitHint);
+    if (!quiet) noteLocalWrite(key, unitHint);
   }
 
   /* ═══════════════════════════════════════════════════════
@@ -3515,6 +3517,68 @@
     return out;
   }
 
+  /* 마지막으로 원격과 맞춰 둔 목록 (아직 모르면 null) */
+  function lastSeenItems(unit) {
+    var raw = syncSeen[unit];
+    if (typeof raw !== 'string' || raw.charAt(0) !== '[') return null;
+    try {
+      var list = JSON.parse(raw);
+      return Array.isArray(list) ? list : null;
+    } catch (err) {
+      return null;
+    }
+  }
+
+  function indexByItemKey(items) {
+    var map = {};
+    (items || []).forEach(function (item) {
+      var id = itemKey(item);
+      if (map[id] === undefined) map[id] = item;
+    });
+    return map;
+  }
+
+  /* 기준(마지막으로 맞춰 둔 목록) · 이 기기 목록 · 원격 목록을 세 갈래로 맞춥니다.
+     · 지운 것은 지운 대로 둡니다 — 이 기기에서 지운 것도, 다른 기기에서 지운 것도 되살리지 않습니다.
+     · 이 기기에서만 더한 것은 잃지 않습니다.
+     기준을 모르면(이번에 처음 켠 기기 등) 예전처럼 둘을 합칩니다. */
+  function mergeListThreeWay(unit, remoteItems, localItems) {
+    var baseItems = lastSeenItems(unit);
+    if (!baseItems) return mergeIdLists(remoteItems, localItems);
+
+    var base = indexByItemKey(baseItems);
+    var local = indexByItemKey(localItems);
+    var remote = indexByItemKey(remoteItems);
+    var out = [];
+    var seen = {};
+    var i, id;
+
+    function add(item) {
+      var key = itemKey(item);
+      if (seen[key]) return;
+      seen[key] = true;
+      out.push(item);
+    }
+
+    /* 원격 목록이 뼈대입니다. 이 기기에서 지운 것은 빼고, 이 기기에서 고친 것은 이 기기 것. */
+    for (i = 0; i < remoteItems.length; i++) {
+      id = itemKey(remoteItems[i]);
+      if (base[id] !== undefined && local[id] === undefined) continue;
+      if (base[id] !== undefined && local[id] !== undefined && !sameJSON(local[id], base[id])) {
+        add(local[id]);
+      } else {
+        add(remoteItems[i]);
+      }
+    }
+    /* 이 기기에서만 더한 것. 다른 기기에서 지운 것은 되살리지 않습니다. */
+    for (i = 0; i < localItems.length; i++) {
+      id = itemKey(localItems[i]);
+      if (base[id] !== undefined && remote[id] === undefined) continue;
+      add(localItems[i]);
+    }
+    return out;
+  }
+
   function hasContent(unit) {
     if (unit === 'dadStatus') return isValidStatus(state.dadStatus.value);
     if (unit === 'momAuto') return isMonthKey(state.momAuto.month);
@@ -3681,7 +3745,8 @@
       return true;
     }
     if (unit === 'offDays') {
-      var offDays = normalizeOffDays(listItems(payload));
+      /* 원격에 지난 날짜가 남아 있어도 받지 않습니다 (기기마다 스스로 정리하는 몫). */
+      var offDays = pruneOffDayKeys(normalizeOffDays(listItems(payload)));
       if (sameJSON(state.offDays, offDays)) return false;
       state.offDays = offDays;
       writeJSON(STORE_KEYS.offDays, state.offDays);
@@ -3745,8 +3810,10 @@
     }
     var local = unitValue(unit);
     if (!local) return remoteValue;
+    var merged = mergeListThreeWay(unit, listItems(remoteValue), listItems(local));
+    if (unit === 'offDays') merged = pruneOffDayKeys(merged);
     return {
-      items: mergeIdLists(listItems(remoteValue), listItems(local)),
+      items: merged,
       at: Date.now()
     };
   }
@@ -4852,16 +4919,28 @@
   }
 
   /* ── 아빠 휴무일 ────────────────────────────────────── */
+
+  /* 오늘 이후(오늘 포함) 날짜인지 */
+  function futureDayKey(key) {
+    var d = parseLocal(key);
+    if (!d) return false;
+    return startOfDay(d).getTime() >= startOfDay(new Date()).getTime();
+  }
+
+  /* 지난 날짜는 휴무일이 아닙니다 (받은 목록에도 이 규칙을 그대로 씁니다). */
+  function pruneOffDayKeys(list) {
+    return (list || []).filter(futureDayKey);
+  }
+
+  /* 지난 휴무일은 기기마다 스스로 정리합니다.
+     이 정리는 '바뀐 칸'으로 올리지 않습니다(quiet) — 올려 두면 원격 값을 받을 때
+     합치기가 일어나, 다른 기기에서 지운 날짜가 서버로 되살아납니다. */
   function pruneOffDays() {
-    var today = startOfDay(new Date()).getTime();
-    var kept = state.offDays.filter(function (key) {
-      var d = parseLocal(key);
-      return d && startOfDay(d).getTime() >= today;
-    });
-    if (kept.length !== state.offDays.length) {
-      state.offDays = kept;
-      writeJSON(STORE_KEYS.offDays, state.offDays);
-    }
+    var kept = pruneOffDayKeys(state.offDays);
+    if (kept.length === state.offDays.length) return false;
+    state.offDays = kept;
+    writeJSON(STORE_KEYS.offDays, state.offDays, null, true);
+    return true;
   }
 
   function ddayLabel(diff) {
