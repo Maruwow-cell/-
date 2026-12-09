@@ -3826,12 +3826,19 @@
       SYNC_UNITS.forEach(function (unit) {
         var value = nodeAt(root, unit);
         if (value === undefined) return;
+        var fromServer = value;
         if (dirty && dirty[unit]) {
           value = mergeDirtyUnit(unit, value);
           if (value === null) return;           /* 이 기기 값을 그대로 두고 나중에 올림 */
         }
         if (applyUnit(unit, value)) changed = true;
-        rememberUnit(unit);
+        if (fromServer && typeof fromServer === 'object' && Array.isArray(fromServer.items)) {
+          /* 다음 합치기의 기준은 '서버에서 받은 그대로'입니다. 합친 값을 기준으로 삼으면
+             그 값을 올리지 못한 사이 다음 번에 지운 것이 도로 살아납니다. */
+          syncSeen[unit] = JSON.stringify(fromServer.items);
+        } else {
+          rememberUnit(unit);
+        }
       });
     } finally {
       syncApplying--;
