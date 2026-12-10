@@ -731,7 +731,7 @@
   .card.todo[data-who] .card-head { padding-right: 92px; }
 
   /* 단계별 진화: 1단계 아기 → 2단계 성장 → 3단계 완전 진화 (+ 3일 연속 슈퍼) */
-  /* 이번 주 달성 일수(0~7일)만큼 파츠가 붙은 크림소다 — 한 장씩만 보입니다 */
+  /* 이번 주 달성 일수(0~7일)만큼 반짝이가 붙은 버디 — 한 장씩만 보입니다 */
   .buddy-svg use.s0,
   .buddy-svg use.s1,
   .buddy-svg use.s2,
@@ -2153,7 +2153,7 @@
 </head>
 <body>
 
-<!-- ══ 버디 캐릭터 (클래식 포켓몬 느낌, 인라인 SVG 심볼) ══════════ -->
+<!-- ══ 버디 캐릭터 (치이카와 친구들, 투명 PNG + 인라인 SVG 심볼) ══════════ -->
 <svg class="svg-defs" aria-hidden="true" focusable="false">
   <defs>
     <linearGradient id="rainbow-aura" x1="0" y1="0" x2="1" y2="1">
@@ -2163,550 +2163,250 @@
       <stop offset="1" stop-color="#ffb3c7"/>
     </linearGradient>
 
-    <!-- 🍧 크림소다 버디 — 이번 주(월~일) 달성 일수 0~7일에 따라 파츠가 붙습니다
-         0일 컵+아이스크림 · 1~3일 하얀 점 · 4일 왼쪽 눈 · 5일 양쪽 눈 · 6일 입 · 7일 체리+반짝이 -->
-    <symbol id="soda-green-0" viewBox="0 -39 120 155">
-      <ellipse cx="60" cy="113" rx="23" ry="4.6" fill="#e7ddc8" opacity=".75"/>
-      <path d="M43.0 107.5 C46.0 103.0 74.0 103.0 77.0 107.5 C74.0 112.0 46.0 112.0 43.0 107.5 Z" fill="#fdfaf2" stroke="#ddd0b8" stroke-width="1.5" stroke-linejoin="round"/>
-      <path d="M54.0 99.0 h12.0 v10.0 h-12.0 z" fill="#fdfaf2" stroke="#ddd0b8" stroke-width="1.3" stroke-linejoin="round"/>
-      <path d="M34.5 56 C34.5 80 44 100 60 100 C76 100 85.5 80 85.5 56 Z" fill="#74c47f" stroke="#4b8f5c" stroke-width="1.8" stroke-linejoin="round"/>
-      <path d="M45 62 C43 72 45 82 49 90" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".3"/>
-      <ellipse cx="60" cy="32.0" rx="25.5" ry="19.0" fill="#fffdf6" stroke="#e7d9bf" stroke-width="1.6"/>
-      <ellipse cx="52.0" cy="25.5" rx="10.0" ry="5.4" fill="#fff" opacity=".85"/>
-      <rect x="31.0" y="47.5" width="58.0" height="11.0" rx="5.5" fill="#93d79b" stroke="#4b8f5c" stroke-width="1.7"/>
-      <path d="M34.0 49.9 h50.0" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".45"/>
+    <!-- 🐭 치이카와 친구들 버디 — 이번 주(월~일) 달성 일수 0~7일 만큼 머리 위 반짝이가 붙고,
+         7일이면 왕관과 무지개 오라가 함께 뜹니다. 그림은 assets/buddy-*.png (투명 PNG) -->
+    <!-- 우사기 · usagi -->
+    <symbol id="buddy-usagi-0" viewBox="0 0 120 155">
+      <ellipse cx="60" cy="150" rx="25" ry="4" fill="#e7ddc8" opacity=".55"/>
+      <image href="assets/buddy-usagi.png" xlink:href="assets/buddy-usagi.png" x="0" y="0" width="120" height="155"/>
+    </symbol>
+    <symbol id="buddy-usagi-1" viewBox="0 0 120 155">
+      <ellipse cx="60" cy="150" rx="25" ry="4" fill="#e7ddc8" opacity=".55"/>
+      <image href="assets/buddy-usagi.png" xlink:href="assets/buddy-usagi.png" x="0" y="0" width="120" height="155"/>
+      <path d="M13 24.4L14.38 27.62L17.6 29L14.38 30.38L13 33.6L11.62 30.38L8.4 29L11.62 27.62Z" fill="#ffcf4d" opacity=".95"/>
+    </symbol>
+    <symbol id="buddy-usagi-2" viewBox="0 0 120 155">
+      <ellipse cx="60" cy="150" rx="25" ry="4" fill="#e7ddc8" opacity=".55"/>
+      <image href="assets/buddy-usagi.png" xlink:href="assets/buddy-usagi.png" x="0" y="0" width="120" height="155"/>
+      <path d="M13 24.4L14.38 27.62L17.6 29L14.38 30.38L13 33.6L11.62 30.38L8.4 29L11.62 27.62Z" fill="#ffcf4d" opacity=".95"/>
+      <path d="M107 24.4L108.38 27.62L111.6 29L108.38 30.38L107 33.6L105.62 30.38L102.4 29L105.62 27.62Z" fill="#ffcf4d" opacity=".95"/>
+    </symbol>
+    <symbol id="buddy-usagi-3" viewBox="0 0 120 155">
+      <ellipse cx="60" cy="150" rx="25" ry="4" fill="#e7ddc8" opacity=".55"/>
+      <image href="assets/buddy-usagi.png" xlink:href="assets/buddy-usagi.png" x="0" y="0" width="120" height="155"/>
+      <path d="M13 24.4L14.38 27.62L17.6 29L14.38 30.38L13 33.6L11.62 30.38L8.4 29L11.62 27.62Z" fill="#ffcf4d" opacity=".95"/>
+      <path d="M107 24.4L108.38 27.62L111.6 29L108.38 30.38L107 33.6L105.62 30.38L102.4 29L105.62 27.62Z" fill="#ffcf4d" opacity=".95"/>
+      <path d="M27 12.8L28.26 15.74L31.2 17L28.26 18.26L27 21.2L25.74 18.26L22.8 17L25.74 15.74Z" fill="#ffcf4d" opacity=".95"/>
+    </symbol>
+    <symbol id="buddy-usagi-4" viewBox="0 0 120 155">
+      <ellipse cx="60" cy="150" rx="25" ry="4" fill="#e7ddc8" opacity=".55"/>
+      <image href="assets/buddy-usagi.png" xlink:href="assets/buddy-usagi.png" x="0" y="0" width="120" height="155"/>
+      <path d="M13 24.4L14.38 27.62L17.6 29L14.38 30.38L13 33.6L11.62 30.38L8.4 29L11.62 27.62Z" fill="#ffcf4d" opacity=".95"/>
+      <path d="M107 24.4L108.38 27.62L111.6 29L108.38 30.38L107 33.6L105.62 30.38L102.4 29L105.62 27.62Z" fill="#ffcf4d" opacity=".95"/>
+      <path d="M27 12.8L28.26 15.74L31.2 17L28.26 18.26L27 21.2L25.74 18.26L22.8 17L25.74 15.74Z" fill="#ffcf4d" opacity=".95"/>
+      <path d="M93 12.8L94.26 15.74L97.2 17L94.26 18.26L93 21.2L91.74 18.26L88.8 17L91.74 15.74Z" fill="#ffcf4d" opacity=".95"/>
+    </symbol>
+    <symbol id="buddy-usagi-5" viewBox="0 0 120 155">
+      <ellipse cx="60" cy="150" rx="25" ry="4" fill="#e7ddc8" opacity=".55"/>
+      <image href="assets/buddy-usagi.png" xlink:href="assets/buddy-usagi.png" x="0" y="0" width="120" height="155"/>
+      <path d="M13 24.4L14.38 27.62L17.6 29L14.38 30.38L13 33.6L11.62 30.38L8.4 29L11.62 27.62Z" fill="#ffcf4d" opacity=".95"/>
+      <path d="M107 24.4L108.38 27.62L111.6 29L108.38 30.38L107 33.6L105.62 30.38L102.4 29L105.62 27.62Z" fill="#ffcf4d" opacity=".95"/>
+      <path d="M27 12.8L28.26 15.74L31.2 17L28.26 18.26L27 21.2L25.74 18.26L22.8 17L25.74 15.74Z" fill="#ffcf4d" opacity=".95"/>
+      <path d="M93 12.8L94.26 15.74L97.2 17L94.26 18.26L93 21.2L91.74 18.26L88.8 17L91.74 15.74Z" fill="#ffcf4d" opacity=".95"/>
+      <path d="M60 3.8L61.56 7.44L65.2 9L61.56 10.56L60 14.2L58.44 10.56L54.8 9L58.44 7.44Z" fill="#ffcf4d" opacity=".95"/>
+    </symbol>
+    <symbol id="buddy-usagi-6" viewBox="0 0 120 155">
+      <ellipse cx="60" cy="150" rx="25" ry="4" fill="#e7ddc8" opacity=".55"/>
+      <image href="assets/buddy-usagi.png" xlink:href="assets/buddy-usagi.png" x="0" y="0" width="120" height="155"/>
+      <path d="M13 24.4L14.38 27.62L17.6 29L14.38 30.38L13 33.6L11.62 30.38L8.4 29L11.62 27.62Z" fill="#ffcf4d" opacity=".95"/>
+      <path d="M107 24.4L108.38 27.62L111.6 29L108.38 30.38L107 33.6L105.62 30.38L102.4 29L105.62 27.62Z" fill="#ffcf4d" opacity=".95"/>
+      <path d="M27 12.8L28.26 15.74L31.2 17L28.26 18.26L27 21.2L25.74 18.26L22.8 17L25.74 15.74Z" fill="#ffcf4d" opacity=".95"/>
+      <path d="M93 12.8L94.26 15.74L97.2 17L94.26 18.26L93 21.2L91.74 18.26L88.8 17L91.74 15.74Z" fill="#ffcf4d" opacity=".95"/>
+      <path d="M60 3.8L61.56 7.44L65.2 9L61.56 10.56L60 14.2L58.44 10.56L54.8 9L58.44 7.44Z" fill="#ffcf4d" opacity=".95"/>
+      <path d="M44 23.8L44.96 26.04L47.2 27L44.96 27.96L44 30.2L43.04 27.96L40.8 27L43.04 26.04Z" fill="#ffcf4d" opacity=".95"/>
+      <path d="M76 23.8L76.96 26.04L79.2 27L76.96 27.96L76 30.2L75.04 27.96L72.8 27L75.04 26.04Z" fill="#ffcf4d" opacity=".95"/>
+    </symbol>
+    <symbol id="buddy-usagi-7" viewBox="0 0 120 155">
+      <ellipse cx="60" cy="150" rx="25" ry="4" fill="#e7ddc8" opacity=".55"/>
+      <image href="assets/buddy-usagi.png" xlink:href="assets/buddy-usagi.png" x="0" y="0" width="120" height="155"/>
+      <path d="M45 31V19l7 5 8-10 8 10 7-5v12z" fill="#ffc93c" stroke="#e0a11e" stroke-width="1.3" stroke-linejoin="round"/><circle cx="51" cy="27.5" r="1.4" fill="#fff4c2"/><circle cx="60" cy="26" r="1.5" fill="#fff4c2"/><circle cx="69" cy="27.5" r="1.4" fill="#fff4c2"/>
+      <path d="M13 24.4L14.38 27.62L17.6 29L14.38 30.38L13 33.6L11.62 30.38L8.4 29L11.62 27.62Z" fill="#ffcf4d" opacity=".95"/>
+      <path d="M107 24.4L108.38 27.62L111.6 29L108.38 30.38L107 33.6L105.62 30.38L102.4 29L105.62 27.62Z" fill="#ffcf4d" opacity=".95"/>
+      <path d="M27 12.8L28.26 15.74L31.2 17L28.26 18.26L27 21.2L25.74 18.26L22.8 17L25.74 15.74Z" fill="#ffcf4d" opacity=".95"/>
+      <path d="M93 12.8L94.26 15.74L97.2 17L94.26 18.26L93 21.2L91.74 18.26L88.8 17L91.74 15.74Z" fill="#ffcf4d" opacity=".95"/>
     </symbol>
 
-    <symbol id="soda-green-1" viewBox="0 -39 120 155">
-      <ellipse cx="60" cy="113" rx="23" ry="4.6" fill="#e7ddc8" opacity=".75"/>
-      <path d="M43.0 107.5 C46.0 103.0 74.0 103.0 77.0 107.5 C74.0 112.0 46.0 112.0 43.0 107.5 Z" fill="#fdfaf2" stroke="#ddd0b8" stroke-width="1.5" stroke-linejoin="round"/>
-      <path d="M54.0 99.0 h12.0 v10.0 h-12.0 z" fill="#fdfaf2" stroke="#ddd0b8" stroke-width="1.3" stroke-linejoin="round"/>
-      <path d="M34.5 56 C34.5 80 44 100 60 100 C76 100 85.5 80 85.5 56 Z" fill="#74c47f" stroke="#4b8f5c" stroke-width="1.8" stroke-linejoin="round"/>
-      <path d="M45 62 C43 72 45 82 49 90" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".3"/>
-      <circle cx="70.0" cy="82.0" r="4.6" fill="#fff" opacity=".95"/>
-      <ellipse cx="60" cy="32.0" rx="25.5" ry="19.0" fill="#fffdf6" stroke="#e7d9bf" stroke-width="1.6"/>
-      <ellipse cx="52.0" cy="25.5" rx="10.0" ry="5.4" fill="#fff" opacity=".85"/>
-      <rect x="31.0" y="47.5" width="58.0" height="11.0" rx="5.5" fill="#93d79b" stroke="#4b8f5c" stroke-width="1.7"/>
-      <path d="M34.0 49.9 h50.0" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".45"/>
+    <!-- 치이카와 · chiikawa -->
+    <symbol id="buddy-chiikawa-0" viewBox="0 0 120 155">
+      <ellipse cx="60" cy="150" rx="25" ry="4" fill="#e7ddc8" opacity=".55"/>
+      <image href="assets/buddy-chiikawa.png" xlink:href="assets/buddy-chiikawa.png" x="0" y="0" width="120" height="155"/>
+    </symbol>
+    <symbol id="buddy-chiikawa-1" viewBox="0 0 120 155">
+      <ellipse cx="60" cy="150" rx="25" ry="4" fill="#e7ddc8" opacity=".55"/>
+      <image href="assets/buddy-chiikawa.png" xlink:href="assets/buddy-chiikawa.png" x="0" y="0" width="120" height="155"/>
+      <path d="M13 24.4L14.38 27.62L17.6 29L14.38 30.38L13 33.6L11.62 30.38L8.4 29L11.62 27.62Z" fill="#ffcf4d" opacity=".95"/>
+    </symbol>
+    <symbol id="buddy-chiikawa-2" viewBox="0 0 120 155">
+      <ellipse cx="60" cy="150" rx="25" ry="4" fill="#e7ddc8" opacity=".55"/>
+      <image href="assets/buddy-chiikawa.png" xlink:href="assets/buddy-chiikawa.png" x="0" y="0" width="120" height="155"/>
+      <path d="M13 24.4L14.38 27.62L17.6 29L14.38 30.38L13 33.6L11.62 30.38L8.4 29L11.62 27.62Z" fill="#ffcf4d" opacity=".95"/>
+      <path d="M107 24.4L108.38 27.62L111.6 29L108.38 30.38L107 33.6L105.62 30.38L102.4 29L105.62 27.62Z" fill="#ffcf4d" opacity=".95"/>
+    </symbol>
+    <symbol id="buddy-chiikawa-3" viewBox="0 0 120 155">
+      <ellipse cx="60" cy="150" rx="25" ry="4" fill="#e7ddc8" opacity=".55"/>
+      <image href="assets/buddy-chiikawa.png" xlink:href="assets/buddy-chiikawa.png" x="0" y="0" width="120" height="155"/>
+      <path d="M13 24.4L14.38 27.62L17.6 29L14.38 30.38L13 33.6L11.62 30.38L8.4 29L11.62 27.62Z" fill="#ffcf4d" opacity=".95"/>
+      <path d="M107 24.4L108.38 27.62L111.6 29L108.38 30.38L107 33.6L105.62 30.38L102.4 29L105.62 27.62Z" fill="#ffcf4d" opacity=".95"/>
+      <path d="M27 12.8L28.26 15.74L31.2 17L28.26 18.26L27 21.2L25.74 18.26L22.8 17L25.74 15.74Z" fill="#ffcf4d" opacity=".95"/>
+    </symbol>
+    <symbol id="buddy-chiikawa-4" viewBox="0 0 120 155">
+      <ellipse cx="60" cy="150" rx="25" ry="4" fill="#e7ddc8" opacity=".55"/>
+      <image href="assets/buddy-chiikawa.png" xlink:href="assets/buddy-chiikawa.png" x="0" y="0" width="120" height="155"/>
+      <path d="M13 24.4L14.38 27.62L17.6 29L14.38 30.38L13 33.6L11.62 30.38L8.4 29L11.62 27.62Z" fill="#ffcf4d" opacity=".95"/>
+      <path d="M107 24.4L108.38 27.62L111.6 29L108.38 30.38L107 33.6L105.62 30.38L102.4 29L105.62 27.62Z" fill="#ffcf4d" opacity=".95"/>
+      <path d="M27 12.8L28.26 15.74L31.2 17L28.26 18.26L27 21.2L25.74 18.26L22.8 17L25.74 15.74Z" fill="#ffcf4d" opacity=".95"/>
+      <path d="M93 12.8L94.26 15.74L97.2 17L94.26 18.26L93 21.2L91.74 18.26L88.8 17L91.74 15.74Z" fill="#ffcf4d" opacity=".95"/>
+    </symbol>
+    <symbol id="buddy-chiikawa-5" viewBox="0 0 120 155">
+      <ellipse cx="60" cy="150" rx="25" ry="4" fill="#e7ddc8" opacity=".55"/>
+      <image href="assets/buddy-chiikawa.png" xlink:href="assets/buddy-chiikawa.png" x="0" y="0" width="120" height="155"/>
+      <path d="M13 24.4L14.38 27.62L17.6 29L14.38 30.38L13 33.6L11.62 30.38L8.4 29L11.62 27.62Z" fill="#ffcf4d" opacity=".95"/>
+      <path d="M107 24.4L108.38 27.62L111.6 29L108.38 30.38L107 33.6L105.62 30.38L102.4 29L105.62 27.62Z" fill="#ffcf4d" opacity=".95"/>
+      <path d="M27 12.8L28.26 15.74L31.2 17L28.26 18.26L27 21.2L25.74 18.26L22.8 17L25.74 15.74Z" fill="#ffcf4d" opacity=".95"/>
+      <path d="M93 12.8L94.26 15.74L97.2 17L94.26 18.26L93 21.2L91.74 18.26L88.8 17L91.74 15.74Z" fill="#ffcf4d" opacity=".95"/>
+      <path d="M60 3.8L61.56 7.44L65.2 9L61.56 10.56L60 14.2L58.44 10.56L54.8 9L58.44 7.44Z" fill="#ffcf4d" opacity=".95"/>
+    </symbol>
+    <symbol id="buddy-chiikawa-6" viewBox="0 0 120 155">
+      <ellipse cx="60" cy="150" rx="25" ry="4" fill="#e7ddc8" opacity=".55"/>
+      <image href="assets/buddy-chiikawa.png" xlink:href="assets/buddy-chiikawa.png" x="0" y="0" width="120" height="155"/>
+      <path d="M13 24.4L14.38 27.62L17.6 29L14.38 30.38L13 33.6L11.62 30.38L8.4 29L11.62 27.62Z" fill="#ffcf4d" opacity=".95"/>
+      <path d="M107 24.4L108.38 27.62L111.6 29L108.38 30.38L107 33.6L105.62 30.38L102.4 29L105.62 27.62Z" fill="#ffcf4d" opacity=".95"/>
+      <path d="M27 12.8L28.26 15.74L31.2 17L28.26 18.26L27 21.2L25.74 18.26L22.8 17L25.74 15.74Z" fill="#ffcf4d" opacity=".95"/>
+      <path d="M93 12.8L94.26 15.74L97.2 17L94.26 18.26L93 21.2L91.74 18.26L88.8 17L91.74 15.74Z" fill="#ffcf4d" opacity=".95"/>
+      <path d="M60 3.8L61.56 7.44L65.2 9L61.56 10.56L60 14.2L58.44 10.56L54.8 9L58.44 7.44Z" fill="#ffcf4d" opacity=".95"/>
+      <path d="M44 23.8L44.96 26.04L47.2 27L44.96 27.96L44 30.2L43.04 27.96L40.8 27L43.04 26.04Z" fill="#ffcf4d" opacity=".95"/>
+      <path d="M76 23.8L76.96 26.04L79.2 27L76.96 27.96L76 30.2L75.04 27.96L72.8 27L75.04 26.04Z" fill="#ffcf4d" opacity=".95"/>
+    </symbol>
+    <symbol id="buddy-chiikawa-7" viewBox="0 0 120 155">
+      <ellipse cx="60" cy="150" rx="25" ry="4" fill="#e7ddc8" opacity=".55"/>
+      <image href="assets/buddy-chiikawa.png" xlink:href="assets/buddy-chiikawa.png" x="0" y="0" width="120" height="155"/>
+      <path d="M45 31V19l7 5 8-10 8 10 7-5v12z" fill="#ffc93c" stroke="#e0a11e" stroke-width="1.3" stroke-linejoin="round"/><circle cx="51" cy="27.5" r="1.4" fill="#fff4c2"/><circle cx="60" cy="26" r="1.5" fill="#fff4c2"/><circle cx="69" cy="27.5" r="1.4" fill="#fff4c2"/>
+      <path d="M13 24.4L14.38 27.62L17.6 29L14.38 30.38L13 33.6L11.62 30.38L8.4 29L11.62 27.62Z" fill="#ffcf4d" opacity=".95"/>
+      <path d="M107 24.4L108.38 27.62L111.6 29L108.38 30.38L107 33.6L105.62 30.38L102.4 29L105.62 27.62Z" fill="#ffcf4d" opacity=".95"/>
+      <path d="M27 12.8L28.26 15.74L31.2 17L28.26 18.26L27 21.2L25.74 18.26L22.8 17L25.74 15.74Z" fill="#ffcf4d" opacity=".95"/>
+      <path d="M93 12.8L94.26 15.74L97.2 17L94.26 18.26L93 21.2L91.74 18.26L88.8 17L91.74 15.74Z" fill="#ffcf4d" opacity=".95"/>
     </symbol>
 
-    <symbol id="soda-green-2" viewBox="0 -39 120 155">
-      <ellipse cx="60" cy="113" rx="23" ry="4.6" fill="#e7ddc8" opacity=".75"/>
-      <path d="M43.0 107.5 C46.0 103.0 74.0 103.0 77.0 107.5 C74.0 112.0 46.0 112.0 43.0 107.5 Z" fill="#fdfaf2" stroke="#ddd0b8" stroke-width="1.5" stroke-linejoin="round"/>
-      <path d="M54.0 99.0 h12.0 v10.0 h-12.0 z" fill="#fdfaf2" stroke="#ddd0b8" stroke-width="1.3" stroke-linejoin="round"/>
-      <path d="M34.5 56 C34.5 80 44 100 60 100 C76 100 85.5 80 85.5 56 Z" fill="#74c47f" stroke="#4b8f5c" stroke-width="1.8" stroke-linejoin="round"/>
-      <path d="M45 62 C43 72 45 82 49 90" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".3"/>
-      <circle cx="70.0" cy="82.0" r="4.6" fill="#fff" opacity=".95"/>
-      <circle cx="78.5" cy="73.5" r="3.4" fill="#fff" opacity=".95"/>
-      <ellipse cx="60" cy="32.0" rx="25.5" ry="19.0" fill="#fffdf6" stroke="#e7d9bf" stroke-width="1.6"/>
-      <ellipse cx="52.0" cy="25.5" rx="10.0" ry="5.4" fill="#fff" opacity=".85"/>
-      <rect x="31.0" y="47.5" width="58.0" height="11.0" rx="5.5" fill="#93d79b" stroke="#4b8f5c" stroke-width="1.7"/>
-      <path d="M34.0 49.9 h50.0" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".45"/>
+    <!-- 핑크 후드 · mom-pink -->
+    <symbol id="buddy-pink-0" viewBox="0 0 120 155">
+      <ellipse cx="60" cy="150" rx="25" ry="4" fill="#e7ddc8" opacity=".55"/>
+      <image href="assets/buddy-mom-pink.png" xlink:href="assets/buddy-mom-pink.png" x="0" y="0" width="120" height="155"/>
+    </symbol>
+    <symbol id="buddy-pink-1" viewBox="0 0 120 155">
+      <ellipse cx="60" cy="150" rx="25" ry="4" fill="#e7ddc8" opacity=".55"/>
+      <image href="assets/buddy-mom-pink.png" xlink:href="assets/buddy-mom-pink.png" x="0" y="0" width="120" height="155"/>
+      <path d="M13 24.4L14.38 27.62L17.6 29L14.38 30.38L13 33.6L11.62 30.38L8.4 29L11.62 27.62Z" fill="#ffcf4d" opacity=".95"/>
+    </symbol>
+    <symbol id="buddy-pink-2" viewBox="0 0 120 155">
+      <ellipse cx="60" cy="150" rx="25" ry="4" fill="#e7ddc8" opacity=".55"/>
+      <image href="assets/buddy-mom-pink.png" xlink:href="assets/buddy-mom-pink.png" x="0" y="0" width="120" height="155"/>
+      <path d="M13 24.4L14.38 27.62L17.6 29L14.38 30.38L13 33.6L11.62 30.38L8.4 29L11.62 27.62Z" fill="#ffcf4d" opacity=".95"/>
+      <path d="M107 24.4L108.38 27.62L111.6 29L108.38 30.38L107 33.6L105.62 30.38L102.4 29L105.62 27.62Z" fill="#ffcf4d" opacity=".95"/>
+    </symbol>
+    <symbol id="buddy-pink-3" viewBox="0 0 120 155">
+      <ellipse cx="60" cy="150" rx="25" ry="4" fill="#e7ddc8" opacity=".55"/>
+      <image href="assets/buddy-mom-pink.png" xlink:href="assets/buddy-mom-pink.png" x="0" y="0" width="120" height="155"/>
+      <path d="M13 24.4L14.38 27.62L17.6 29L14.38 30.38L13 33.6L11.62 30.38L8.4 29L11.62 27.62Z" fill="#ffcf4d" opacity=".95"/>
+      <path d="M107 24.4L108.38 27.62L111.6 29L108.38 30.38L107 33.6L105.62 30.38L102.4 29L105.62 27.62Z" fill="#ffcf4d" opacity=".95"/>
+      <path d="M27 12.8L28.26 15.74L31.2 17L28.26 18.26L27 21.2L25.74 18.26L22.8 17L25.74 15.74Z" fill="#ffcf4d" opacity=".95"/>
+    </symbol>
+    <symbol id="buddy-pink-4" viewBox="0 0 120 155">
+      <ellipse cx="60" cy="150" rx="25" ry="4" fill="#e7ddc8" opacity=".55"/>
+      <image href="assets/buddy-mom-pink.png" xlink:href="assets/buddy-mom-pink.png" x="0" y="0" width="120" height="155"/>
+      <path d="M13 24.4L14.38 27.62L17.6 29L14.38 30.38L13 33.6L11.62 30.38L8.4 29L11.62 27.62Z" fill="#ffcf4d" opacity=".95"/>
+      <path d="M107 24.4L108.38 27.62L111.6 29L108.38 30.38L107 33.6L105.62 30.38L102.4 29L105.62 27.62Z" fill="#ffcf4d" opacity=".95"/>
+      <path d="M27 12.8L28.26 15.74L31.2 17L28.26 18.26L27 21.2L25.74 18.26L22.8 17L25.74 15.74Z" fill="#ffcf4d" opacity=".95"/>
+      <path d="M93 12.8L94.26 15.74L97.2 17L94.26 18.26L93 21.2L91.74 18.26L88.8 17L91.74 15.74Z" fill="#ffcf4d" opacity=".95"/>
+    </symbol>
+    <symbol id="buddy-pink-5" viewBox="0 0 120 155">
+      <ellipse cx="60" cy="150" rx="25" ry="4" fill="#e7ddc8" opacity=".55"/>
+      <image href="assets/buddy-mom-pink.png" xlink:href="assets/buddy-mom-pink.png" x="0" y="0" width="120" height="155"/>
+      <path d="M13 24.4L14.38 27.62L17.6 29L14.38 30.38L13 33.6L11.62 30.38L8.4 29L11.62 27.62Z" fill="#ffcf4d" opacity=".95"/>
+      <path d="M107 24.4L108.38 27.62L111.6 29L108.38 30.38L107 33.6L105.62 30.38L102.4 29L105.62 27.62Z" fill="#ffcf4d" opacity=".95"/>
+      <path d="M27 12.8L28.26 15.74L31.2 17L28.26 18.26L27 21.2L25.74 18.26L22.8 17L25.74 15.74Z" fill="#ffcf4d" opacity=".95"/>
+      <path d="M93 12.8L94.26 15.74L97.2 17L94.26 18.26L93 21.2L91.74 18.26L88.8 17L91.74 15.74Z" fill="#ffcf4d" opacity=".95"/>
+      <path d="M60 3.8L61.56 7.44L65.2 9L61.56 10.56L60 14.2L58.44 10.56L54.8 9L58.44 7.44Z" fill="#ffcf4d" opacity=".95"/>
+    </symbol>
+    <symbol id="buddy-pink-6" viewBox="0 0 120 155">
+      <ellipse cx="60" cy="150" rx="25" ry="4" fill="#e7ddc8" opacity=".55"/>
+      <image href="assets/buddy-mom-pink.png" xlink:href="assets/buddy-mom-pink.png" x="0" y="0" width="120" height="155"/>
+      <path d="M13 24.4L14.38 27.62L17.6 29L14.38 30.38L13 33.6L11.62 30.38L8.4 29L11.62 27.62Z" fill="#ffcf4d" opacity=".95"/>
+      <path d="M107 24.4L108.38 27.62L111.6 29L108.38 30.38L107 33.6L105.62 30.38L102.4 29L105.62 27.62Z" fill="#ffcf4d" opacity=".95"/>
+      <path d="M27 12.8L28.26 15.74L31.2 17L28.26 18.26L27 21.2L25.74 18.26L22.8 17L25.74 15.74Z" fill="#ffcf4d" opacity=".95"/>
+      <path d="M93 12.8L94.26 15.74L97.2 17L94.26 18.26L93 21.2L91.74 18.26L88.8 17L91.74 15.74Z" fill="#ffcf4d" opacity=".95"/>
+      <path d="M60 3.8L61.56 7.44L65.2 9L61.56 10.56L60 14.2L58.44 10.56L54.8 9L58.44 7.44Z" fill="#ffcf4d" opacity=".95"/>
+      <path d="M44 23.8L44.96 26.04L47.2 27L44.96 27.96L44 30.2L43.04 27.96L40.8 27L43.04 26.04Z" fill="#ffcf4d" opacity=".95"/>
+      <path d="M76 23.8L76.96 26.04L79.2 27L76.96 27.96L76 30.2L75.04 27.96L72.8 27L75.04 26.04Z" fill="#ffcf4d" opacity=".95"/>
+    </symbol>
+    <symbol id="buddy-pink-7" viewBox="0 0 120 155">
+      <ellipse cx="60" cy="150" rx="25" ry="4" fill="#e7ddc8" opacity=".55"/>
+      <image href="assets/buddy-mom-pink.png" xlink:href="assets/buddy-mom-pink.png" x="0" y="0" width="120" height="155"/>
+      <path d="M45 31V19l7 5 8-10 8 10 7-5v12z" fill="#ffc93c" stroke="#e0a11e" stroke-width="1.3" stroke-linejoin="round"/><circle cx="51" cy="27.5" r="1.4" fill="#fff4c2"/><circle cx="60" cy="26" r="1.5" fill="#fff4c2"/><circle cx="69" cy="27.5" r="1.4" fill="#fff4c2"/>
+      <path d="M13 24.4L14.38 27.62L17.6 29L14.38 30.38L13 33.6L11.62 30.38L8.4 29L11.62 27.62Z" fill="#ffcf4d" opacity=".95"/>
+      <path d="M107 24.4L108.38 27.62L111.6 29L108.38 30.38L107 33.6L105.62 30.38L102.4 29L105.62 27.62Z" fill="#ffcf4d" opacity=".95"/>
+      <path d="M27 12.8L28.26 15.74L31.2 17L28.26 18.26L27 21.2L25.74 18.26L22.8 17L25.74 15.74Z" fill="#ffcf4d" opacity=".95"/>
+      <path d="M93 12.8L94.26 15.74L97.2 17L94.26 18.26L93 21.2L91.74 18.26L88.8 17L91.74 15.74Z" fill="#ffcf4d" opacity=".95"/>
     </symbol>
 
-    <symbol id="soda-green-3" viewBox="0 -39 120 155">
-      <ellipse cx="60" cy="113" rx="23" ry="4.6" fill="#e7ddc8" opacity=".75"/>
-      <path d="M43.0 107.5 C46.0 103.0 74.0 103.0 77.0 107.5 C74.0 112.0 46.0 112.0 43.0 107.5 Z" fill="#fdfaf2" stroke="#ddd0b8" stroke-width="1.5" stroke-linejoin="round"/>
-      <path d="M54.0 99.0 h12.0 v10.0 h-12.0 z" fill="#fdfaf2" stroke="#ddd0b8" stroke-width="1.3" stroke-linejoin="round"/>
-      <path d="M34.5 56 C34.5 80 44 100 60 100 C76 100 85.5 80 85.5 56 Z" fill="#74c47f" stroke="#4b8f5c" stroke-width="1.8" stroke-linejoin="round"/>
-      <path d="M45 62 C43 72 45 82 49 90" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".3"/>
-      <circle cx="70.0" cy="82.0" r="4.6" fill="#fff" opacity=".95"/>
-      <circle cx="78.5" cy="73.5" r="3.4" fill="#fff" opacity=".95"/>
-      <circle cx="64.5" cy="92.0" r="2.6" fill="#fff" opacity=".95"/>
-      <ellipse cx="60" cy="32.0" rx="25.5" ry="19.0" fill="#fffdf6" stroke="#e7d9bf" stroke-width="1.6"/>
-      <ellipse cx="52.0" cy="25.5" rx="10.0" ry="5.4" fill="#fff" opacity=".85"/>
-      <rect x="31.0" y="47.5" width="58.0" height="11.0" rx="5.5" fill="#93d79b" stroke="#4b8f5c" stroke-width="1.7"/>
-      <path d="M34.0 49.9 h50.0" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".45"/>
+    <!-- 정장 하치와레 · hachware -->
+    <symbol id="buddy-hachware-0" viewBox="0 0 120 155">
+      <ellipse cx="60" cy="150" rx="25" ry="4" fill="#e7ddc8" opacity=".55"/>
+      <image href="assets/buddy-hachware.png" xlink:href="assets/buddy-hachware.png" x="0" y="0" width="120" height="155"/>
     </symbol>
-
-    <symbol id="soda-green-4" viewBox="0 -39 120 155">
-      <ellipse cx="60" cy="113" rx="23" ry="4.6" fill="#e7ddc8" opacity=".75"/>
-      <path d="M43.0 107.5 C46.0 103.0 74.0 103.0 77.0 107.5 C74.0 112.0 46.0 112.0 43.0 107.5 Z" fill="#fdfaf2" stroke="#ddd0b8" stroke-width="1.5" stroke-linejoin="round"/>
-      <path d="M54.0 99.0 h12.0 v10.0 h-12.0 z" fill="#fdfaf2" stroke="#ddd0b8" stroke-width="1.3" stroke-linejoin="round"/>
-      <path d="M34.5 56 C34.5 80 44 100 60 100 C76 100 85.5 80 85.5 56 Z" fill="#74c47f" stroke="#4b8f5c" stroke-width="1.8" stroke-linejoin="round"/>
-      <path d="M45 62 C43 72 45 82 49 90" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".3"/>
-      <circle cx="70.0" cy="82.0" r="4.6" fill="#fff" opacity=".95"/>
-      <circle cx="78.5" cy="73.5" r="3.4" fill="#fff" opacity=".95"/>
-      <circle cx="64.5" cy="92.0" r="2.6" fill="#fff" opacity=".95"/>
-      <ellipse cx="60" cy="32.0" rx="25.5" ry="19.0" fill="#fffdf6" stroke="#e7d9bf" stroke-width="1.6"/>
-      <ellipse cx="52.0" cy="25.5" rx="10.0" ry="5.4" fill="#fff" opacity=".85"/>
-      <rect x="31.0" y="47.5" width="58.0" height="11.0" rx="5.5" fill="#93d79b" stroke="#4b8f5c" stroke-width="1.7"/>
-      <path d="M34.0 49.9 h50.0" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".45"/>
-      <circle cx="50.4" cy="30.5" r="3.1" fill="#4a3226"/>
-      <circle cx="51.3" cy="29.4" r="1.1" fill="#fff" opacity=".9"/>
+    <symbol id="buddy-hachware-1" viewBox="0 0 120 155">
+      <ellipse cx="60" cy="150" rx="25" ry="4" fill="#e7ddc8" opacity=".55"/>
+      <image href="assets/buddy-hachware.png" xlink:href="assets/buddy-hachware.png" x="0" y="0" width="120" height="155"/>
+      <path d="M13 24.4L14.38 27.62L17.6 29L14.38 30.38L13 33.6L11.62 30.38L8.4 29L11.62 27.62Z" fill="#ffcf4d" opacity=".95"/>
     </symbol>
-
-    <symbol id="soda-green-5" viewBox="0 -39 120 155">
-      <ellipse cx="60" cy="113" rx="23" ry="4.6" fill="#e7ddc8" opacity=".75"/>
-      <path d="M43.0 107.5 C46.0 103.0 74.0 103.0 77.0 107.5 C74.0 112.0 46.0 112.0 43.0 107.5 Z" fill="#fdfaf2" stroke="#ddd0b8" stroke-width="1.5" stroke-linejoin="round"/>
-      <path d="M54.0 99.0 h12.0 v10.0 h-12.0 z" fill="#fdfaf2" stroke="#ddd0b8" stroke-width="1.3" stroke-linejoin="round"/>
-      <path d="M34.5 56 C34.5 80 44 100 60 100 C76 100 85.5 80 85.5 56 Z" fill="#74c47f" stroke="#4b8f5c" stroke-width="1.8" stroke-linejoin="round"/>
-      <path d="M45 62 C43 72 45 82 49 90" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".3"/>
-      <circle cx="70.0" cy="82.0" r="4.6" fill="#fff" opacity=".95"/>
-      <circle cx="78.5" cy="73.5" r="3.4" fill="#fff" opacity=".95"/>
-      <circle cx="64.5" cy="92.0" r="2.6" fill="#fff" opacity=".95"/>
-      <ellipse cx="60" cy="32.0" rx="25.5" ry="19.0" fill="#fffdf6" stroke="#e7d9bf" stroke-width="1.6"/>
-      <ellipse cx="52.0" cy="25.5" rx="10.0" ry="5.4" fill="#fff" opacity=".85"/>
-      <rect x="31.0" y="47.5" width="58.0" height="11.0" rx="5.5" fill="#93d79b" stroke="#4b8f5c" stroke-width="1.7"/>
-      <path d="M34.0 49.9 h50.0" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".45"/>
-      <circle cx="50.4" cy="30.5" r="3.1" fill="#4a3226"/>
-      <circle cx="51.3" cy="29.4" r="1.1" fill="#fff" opacity=".9"/>
-      <circle cx="69.6" cy="30.5" r="3.1" fill="#4a3226"/>
-      <circle cx="70.5" cy="29.4" r="1.1" fill="#fff" opacity=".9"/>
+    <symbol id="buddy-hachware-2" viewBox="0 0 120 155">
+      <ellipse cx="60" cy="150" rx="25" ry="4" fill="#e7ddc8" opacity=".55"/>
+      <image href="assets/buddy-hachware.png" xlink:href="assets/buddy-hachware.png" x="0" y="0" width="120" height="155"/>
+      <path d="M13 24.4L14.38 27.62L17.6 29L14.38 30.38L13 33.6L11.62 30.38L8.4 29L11.62 27.62Z" fill="#ffcf4d" opacity=".95"/>
+      <path d="M107 24.4L108.38 27.62L111.6 29L108.38 30.38L107 33.6L105.62 30.38L102.4 29L105.62 27.62Z" fill="#ffcf4d" opacity=".95"/>
     </symbol>
-
-    <symbol id="soda-green-6" viewBox="0 -39 120 155">
-      <ellipse cx="60" cy="113" rx="23" ry="4.6" fill="#e7ddc8" opacity=".75"/>
-      <path d="M43.0 107.5 C46.0 103.0 74.0 103.0 77.0 107.5 C74.0 112.0 46.0 112.0 43.0 107.5 Z" fill="#fdfaf2" stroke="#ddd0b8" stroke-width="1.5" stroke-linejoin="round"/>
-      <path d="M54.0 99.0 h12.0 v10.0 h-12.0 z" fill="#fdfaf2" stroke="#ddd0b8" stroke-width="1.3" stroke-linejoin="round"/>
-      <path d="M34.5 56 C34.5 80 44 100 60 100 C76 100 85.5 80 85.5 56 Z" fill="#74c47f" stroke="#4b8f5c" stroke-width="1.8" stroke-linejoin="round"/>
-      <path d="M45 62 C43 72 45 82 49 90" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".3"/>
-      <circle cx="70.0" cy="82.0" r="4.6" fill="#fff" opacity=".95"/>
-      <circle cx="78.5" cy="73.5" r="3.4" fill="#fff" opacity=".95"/>
-      <circle cx="64.5" cy="92.0" r="2.6" fill="#fff" opacity=".95"/>
-      <ellipse cx="60" cy="32.0" rx="25.5" ry="19.0" fill="#fffdf6" stroke="#e7d9bf" stroke-width="1.6"/>
-      <ellipse cx="52.0" cy="25.5" rx="10.0" ry="5.4" fill="#fff" opacity=".85"/>
-      <rect x="31.0" y="47.5" width="58.0" height="11.0" rx="5.5" fill="#93d79b" stroke="#4b8f5c" stroke-width="1.7"/>
-      <path d="M34.0 49.9 h50.0" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".45"/>
-      <circle cx="50.4" cy="30.5" r="3.1" fill="#4a3226"/>
-      <circle cx="51.3" cy="29.4" r="1.1" fill="#fff" opacity=".9"/>
-      <circle cx="69.6" cy="30.5" r="3.1" fill="#4a3226"/>
-      <circle cx="70.5" cy="29.4" r="1.1" fill="#fff" opacity=".9"/>
-      <path d="M55.0 37.5 q5.0 4.4 10.0 0" fill="none" stroke="#6b4a34" stroke-width="1.9" stroke-linecap="round"/>
+    <symbol id="buddy-hachware-3" viewBox="0 0 120 155">
+      <ellipse cx="60" cy="150" rx="25" ry="4" fill="#e7ddc8" opacity=".55"/>
+      <image href="assets/buddy-hachware.png" xlink:href="assets/buddy-hachware.png" x="0" y="0" width="120" height="155"/>
+      <path d="M13 24.4L14.38 27.62L17.6 29L14.38 30.38L13 33.6L11.62 30.38L8.4 29L11.62 27.62Z" fill="#ffcf4d" opacity=".95"/>
+      <path d="M107 24.4L108.38 27.62L111.6 29L108.38 30.38L107 33.6L105.62 30.38L102.4 29L105.62 27.62Z" fill="#ffcf4d" opacity=".95"/>
+      <path d="M27 12.8L28.26 15.74L31.2 17L28.26 18.26L27 21.2L25.74 18.26L22.8 17L25.74 15.74Z" fill="#ffcf4d" opacity=".95"/>
     </symbol>
-
-    <symbol id="soda-green-7" viewBox="0 -39 120 155">
-      <ellipse cx="60" cy="113" rx="23" ry="4.6" fill="#e7ddc8" opacity=".75"/>
-      <path d="M43.0 107.5 C46.0 103.0 74.0 103.0 77.0 107.5 C74.0 112.0 46.0 112.0 43.0 107.5 Z" fill="#fdfaf2" stroke="#ddd0b8" stroke-width="1.5" stroke-linejoin="round"/>
-      <path d="M54.0 99.0 h12.0 v10.0 h-12.0 z" fill="#fdfaf2" stroke="#ddd0b8" stroke-width="1.3" stroke-linejoin="round"/>
-      <path d="M34.5 56 C34.5 80 44 100 60 100 C76 100 85.5 80 85.5 56 Z" fill="#74c47f" stroke="#4b8f5c" stroke-width="1.8" stroke-linejoin="round"/>
-      <path d="M45 62 C43 72 45 82 49 90" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".3"/>
-      <circle cx="70.0" cy="82.0" r="4.6" fill="#fff" opacity=".95"/>
-      <circle cx="78.5" cy="73.5" r="3.4" fill="#fff" opacity=".95"/>
-      <circle cx="64.5" cy="92.0" r="2.6" fill="#fff" opacity=".95"/>
-      <ellipse cx="60" cy="32.0" rx="25.5" ry="19.0" fill="#fffdf6" stroke="#e7d9bf" stroke-width="1.6"/>
-      <ellipse cx="52.0" cy="25.5" rx="10.0" ry="5.4" fill="#fff" opacity=".85"/>
-      <rect x="31.0" y="47.5" width="58.0" height="11.0" rx="5.5" fill="#93d79b" stroke="#4b8f5c" stroke-width="1.7"/>
-      <path d="M34.0 49.9 h50.0" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".45"/>
-      <circle cx="50.4" cy="30.5" r="3.1" fill="#4a3226"/>
-      <circle cx="51.3" cy="29.4" r="1.1" fill="#fff" opacity=".9"/>
-      <circle cx="69.6" cy="30.5" r="3.1" fill="#4a3226"/>
-      <circle cx="70.5" cy="29.4" r="1.1" fill="#fff" opacity=".9"/>
-      <path d="M55.0 37.5 q5.0 4.4 10.0 0" fill="none" stroke="#6b4a34" stroke-width="1.9" stroke-linecap="round"/>
-      <path d="M86.5 11 C86.5 -1 74 -7 64.5 -1" fill="none" stroke="#7c4128" stroke-width="2.3" stroke-linecap="round"/>
-      <circle cx="86.5" cy="18.5" r="7.6" fill="#dd2b2b" stroke="#a91f1f" stroke-width="1.2"/>
-      <circle cx="84.1" cy="15.8" r="2.2" fill="#fff" opacity=".45"/>
-      <path d="M16 38l1.5 4.4 4.4 1.5-4.4 1.5-1.5 4.4-1.5-4.4-4.4-1.5 4.4-1.5z" fill="#ffe9a8"/>
-      <path d="M104 60l1.3 3.8 3.8 1.3-3.8 1.3-1.3 3.8-1.3-3.8-3.8-1.3 3.8-1.3z" fill="#ffe9a8"/>
-      <path d="M22 84l1.0 3.0 3.0 1.0-3.0 1.0-1.0 3.0-1.0-3.0-3.0-1.0 3.0-1.0z" fill="#fff3c4"/>
+    <symbol id="buddy-hachware-4" viewBox="0 0 120 155">
+      <ellipse cx="60" cy="150" rx="25" ry="4" fill="#e7ddc8" opacity=".55"/>
+      <image href="assets/buddy-hachware.png" xlink:href="assets/buddy-hachware.png" x="0" y="0" width="120" height="155"/>
+      <path d="M13 24.4L14.38 27.62L17.6 29L14.38 30.38L13 33.6L11.62 30.38L8.4 29L11.62 27.62Z" fill="#ffcf4d" opacity=".95"/>
+      <path d="M107 24.4L108.38 27.62L111.6 29L108.38 30.38L107 33.6L105.62 30.38L102.4 29L105.62 27.62Z" fill="#ffcf4d" opacity=".95"/>
+      <path d="M27 12.8L28.26 15.74L31.2 17L28.26 18.26L27 21.2L25.74 18.26L22.8 17L25.74 15.74Z" fill="#ffcf4d" opacity=".95"/>
+      <path d="M93 12.8L94.26 15.74L97.2 17L94.26 18.26L93 21.2L91.74 18.26L88.8 17L91.74 15.74Z" fill="#ffcf4d" opacity=".95"/>
     </symbol>
-
-    <symbol id="soda-yellow-0" viewBox="0 -39 120 155">
-      <ellipse cx="60" cy="113" rx="23" ry="4.6" fill="#e7ddc8" opacity=".75"/>
-      <path d="M43.0 107.5 C46.0 103.0 74.0 103.0 77.0 107.5 C74.0 112.0 46.0 112.0 43.0 107.5 Z" fill="#fdfaf2" stroke="#ddd0b8" stroke-width="1.5" stroke-linejoin="round"/>
-      <path d="M54.0 99.0 h12.0 v10.0 h-12.0 z" fill="#fdfaf2" stroke="#ddd0b8" stroke-width="1.3" stroke-linejoin="round"/>
-      <path d="M34.5 56 C34.5 80 44 100 60 100 C76 100 85.5 80 85.5 56 Z" fill="#f7cd45" stroke="#cf9a16" stroke-width="1.8" stroke-linejoin="round"/>
-      <path d="M45 62 C43 72 45 82 49 90" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".3"/>
-      <ellipse cx="60" cy="32.0" rx="25.5" ry="19.0" fill="#fffdf6" stroke="#e7d9bf" stroke-width="1.6"/>
-      <ellipse cx="52.0" cy="25.5" rx="10.0" ry="5.4" fill="#fff" opacity=".85"/>
-      <rect x="31.0" y="47.5" width="58.0" height="11.0" rx="5.5" fill="#ffe07f" stroke="#cf9a16" stroke-width="1.7"/>
-      <path d="M34.0 49.9 h50.0" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".45"/>
+    <symbol id="buddy-hachware-5" viewBox="0 0 120 155">
+      <ellipse cx="60" cy="150" rx="25" ry="4" fill="#e7ddc8" opacity=".55"/>
+      <image href="assets/buddy-hachware.png" xlink:href="assets/buddy-hachware.png" x="0" y="0" width="120" height="155"/>
+      <path d="M13 24.4L14.38 27.62L17.6 29L14.38 30.38L13 33.6L11.62 30.38L8.4 29L11.62 27.62Z" fill="#ffcf4d" opacity=".95"/>
+      <path d="M107 24.4L108.38 27.62L111.6 29L108.38 30.38L107 33.6L105.62 30.38L102.4 29L105.62 27.62Z" fill="#ffcf4d" opacity=".95"/>
+      <path d="M27 12.8L28.26 15.74L31.2 17L28.26 18.26L27 21.2L25.74 18.26L22.8 17L25.74 15.74Z" fill="#ffcf4d" opacity=".95"/>
+      <path d="M93 12.8L94.26 15.74L97.2 17L94.26 18.26L93 21.2L91.74 18.26L88.8 17L91.74 15.74Z" fill="#ffcf4d" opacity=".95"/>
+      <path d="M60 3.8L61.56 7.44L65.2 9L61.56 10.56L60 14.2L58.44 10.56L54.8 9L58.44 7.44Z" fill="#ffcf4d" opacity=".95"/>
     </symbol>
-
-    <symbol id="soda-yellow-1" viewBox="0 -39 120 155">
-      <ellipse cx="60" cy="113" rx="23" ry="4.6" fill="#e7ddc8" opacity=".75"/>
-      <path d="M43.0 107.5 C46.0 103.0 74.0 103.0 77.0 107.5 C74.0 112.0 46.0 112.0 43.0 107.5 Z" fill="#fdfaf2" stroke="#ddd0b8" stroke-width="1.5" stroke-linejoin="round"/>
-      <path d="M54.0 99.0 h12.0 v10.0 h-12.0 z" fill="#fdfaf2" stroke="#ddd0b8" stroke-width="1.3" stroke-linejoin="round"/>
-      <path d="M34.5 56 C34.5 80 44 100 60 100 C76 100 85.5 80 85.5 56 Z" fill="#f7cd45" stroke="#cf9a16" stroke-width="1.8" stroke-linejoin="round"/>
-      <path d="M45 62 C43 72 45 82 49 90" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".3"/>
-      <circle cx="70.0" cy="82.0" r="4.6" fill="#fff" opacity=".95"/>
-      <ellipse cx="60" cy="32.0" rx="25.5" ry="19.0" fill="#fffdf6" stroke="#e7d9bf" stroke-width="1.6"/>
-      <ellipse cx="52.0" cy="25.5" rx="10.0" ry="5.4" fill="#fff" opacity=".85"/>
-      <rect x="31.0" y="47.5" width="58.0" height="11.0" rx="5.5" fill="#ffe07f" stroke="#cf9a16" stroke-width="1.7"/>
-      <path d="M34.0 49.9 h50.0" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".45"/>
+    <symbol id="buddy-hachware-6" viewBox="0 0 120 155">
+      <ellipse cx="60" cy="150" rx="25" ry="4" fill="#e7ddc8" opacity=".55"/>
+      <image href="assets/buddy-hachware.png" xlink:href="assets/buddy-hachware.png" x="0" y="0" width="120" height="155"/>
+      <path d="M13 24.4L14.38 27.62L17.6 29L14.38 30.38L13 33.6L11.62 30.38L8.4 29L11.62 27.62Z" fill="#ffcf4d" opacity=".95"/>
+      <path d="M107 24.4L108.38 27.62L111.6 29L108.38 30.38L107 33.6L105.62 30.38L102.4 29L105.62 27.62Z" fill="#ffcf4d" opacity=".95"/>
+      <path d="M27 12.8L28.26 15.74L31.2 17L28.26 18.26L27 21.2L25.74 18.26L22.8 17L25.74 15.74Z" fill="#ffcf4d" opacity=".95"/>
+      <path d="M93 12.8L94.26 15.74L97.2 17L94.26 18.26L93 21.2L91.74 18.26L88.8 17L91.74 15.74Z" fill="#ffcf4d" opacity=".95"/>
+      <path d="M60 3.8L61.56 7.44L65.2 9L61.56 10.56L60 14.2L58.44 10.56L54.8 9L58.44 7.44Z" fill="#ffcf4d" opacity=".95"/>
+      <path d="M44 23.8L44.96 26.04L47.2 27L44.96 27.96L44 30.2L43.04 27.96L40.8 27L43.04 26.04Z" fill="#ffcf4d" opacity=".95"/>
+      <path d="M76 23.8L76.96 26.04L79.2 27L76.96 27.96L76 30.2L75.04 27.96L72.8 27L75.04 26.04Z" fill="#ffcf4d" opacity=".95"/>
     </symbol>
-
-    <symbol id="soda-yellow-2" viewBox="0 -39 120 155">
-      <ellipse cx="60" cy="113" rx="23" ry="4.6" fill="#e7ddc8" opacity=".75"/>
-      <path d="M43.0 107.5 C46.0 103.0 74.0 103.0 77.0 107.5 C74.0 112.0 46.0 112.0 43.0 107.5 Z" fill="#fdfaf2" stroke="#ddd0b8" stroke-width="1.5" stroke-linejoin="round"/>
-      <path d="M54.0 99.0 h12.0 v10.0 h-12.0 z" fill="#fdfaf2" stroke="#ddd0b8" stroke-width="1.3" stroke-linejoin="round"/>
-      <path d="M34.5 56 C34.5 80 44 100 60 100 C76 100 85.5 80 85.5 56 Z" fill="#f7cd45" stroke="#cf9a16" stroke-width="1.8" stroke-linejoin="round"/>
-      <path d="M45 62 C43 72 45 82 49 90" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".3"/>
-      <circle cx="70.0" cy="82.0" r="4.6" fill="#fff" opacity=".95"/>
-      <circle cx="78.5" cy="73.5" r="3.4" fill="#fff" opacity=".95"/>
-      <ellipse cx="60" cy="32.0" rx="25.5" ry="19.0" fill="#fffdf6" stroke="#e7d9bf" stroke-width="1.6"/>
-      <ellipse cx="52.0" cy="25.5" rx="10.0" ry="5.4" fill="#fff" opacity=".85"/>
-      <rect x="31.0" y="47.5" width="58.0" height="11.0" rx="5.5" fill="#ffe07f" stroke="#cf9a16" stroke-width="1.7"/>
-      <path d="M34.0 49.9 h50.0" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".45"/>
-    </symbol>
-
-    <symbol id="soda-yellow-3" viewBox="0 -39 120 155">
-      <ellipse cx="60" cy="113" rx="23" ry="4.6" fill="#e7ddc8" opacity=".75"/>
-      <path d="M43.0 107.5 C46.0 103.0 74.0 103.0 77.0 107.5 C74.0 112.0 46.0 112.0 43.0 107.5 Z" fill="#fdfaf2" stroke="#ddd0b8" stroke-width="1.5" stroke-linejoin="round"/>
-      <path d="M54.0 99.0 h12.0 v10.0 h-12.0 z" fill="#fdfaf2" stroke="#ddd0b8" stroke-width="1.3" stroke-linejoin="round"/>
-      <path d="M34.5 56 C34.5 80 44 100 60 100 C76 100 85.5 80 85.5 56 Z" fill="#f7cd45" stroke="#cf9a16" stroke-width="1.8" stroke-linejoin="round"/>
-      <path d="M45 62 C43 72 45 82 49 90" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".3"/>
-      <circle cx="70.0" cy="82.0" r="4.6" fill="#fff" opacity=".95"/>
-      <circle cx="78.5" cy="73.5" r="3.4" fill="#fff" opacity=".95"/>
-      <circle cx="64.5" cy="92.0" r="2.6" fill="#fff" opacity=".95"/>
-      <ellipse cx="60" cy="32.0" rx="25.5" ry="19.0" fill="#fffdf6" stroke="#e7d9bf" stroke-width="1.6"/>
-      <ellipse cx="52.0" cy="25.5" rx="10.0" ry="5.4" fill="#fff" opacity=".85"/>
-      <rect x="31.0" y="47.5" width="58.0" height="11.0" rx="5.5" fill="#ffe07f" stroke="#cf9a16" stroke-width="1.7"/>
-      <path d="M34.0 49.9 h50.0" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".45"/>
-    </symbol>
-
-    <symbol id="soda-yellow-4" viewBox="0 -39 120 155">
-      <ellipse cx="60" cy="113" rx="23" ry="4.6" fill="#e7ddc8" opacity=".75"/>
-      <path d="M43.0 107.5 C46.0 103.0 74.0 103.0 77.0 107.5 C74.0 112.0 46.0 112.0 43.0 107.5 Z" fill="#fdfaf2" stroke="#ddd0b8" stroke-width="1.5" stroke-linejoin="round"/>
-      <path d="M54.0 99.0 h12.0 v10.0 h-12.0 z" fill="#fdfaf2" stroke="#ddd0b8" stroke-width="1.3" stroke-linejoin="round"/>
-      <path d="M34.5 56 C34.5 80 44 100 60 100 C76 100 85.5 80 85.5 56 Z" fill="#f7cd45" stroke="#cf9a16" stroke-width="1.8" stroke-linejoin="round"/>
-      <path d="M45 62 C43 72 45 82 49 90" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".3"/>
-      <circle cx="70.0" cy="82.0" r="4.6" fill="#fff" opacity=".95"/>
-      <circle cx="78.5" cy="73.5" r="3.4" fill="#fff" opacity=".95"/>
-      <circle cx="64.5" cy="92.0" r="2.6" fill="#fff" opacity=".95"/>
-      <ellipse cx="60" cy="32.0" rx="25.5" ry="19.0" fill="#fffdf6" stroke="#e7d9bf" stroke-width="1.6"/>
-      <ellipse cx="52.0" cy="25.5" rx="10.0" ry="5.4" fill="#fff" opacity=".85"/>
-      <rect x="31.0" y="47.5" width="58.0" height="11.0" rx="5.5" fill="#ffe07f" stroke="#cf9a16" stroke-width="1.7"/>
-      <path d="M34.0 49.9 h50.0" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".45"/>
-      <circle cx="50.4" cy="30.5" r="3.1" fill="#4a3226"/>
-      <circle cx="51.3" cy="29.4" r="1.1" fill="#fff" opacity=".9"/>
-    </symbol>
-
-    <symbol id="soda-yellow-5" viewBox="0 -39 120 155">
-      <ellipse cx="60" cy="113" rx="23" ry="4.6" fill="#e7ddc8" opacity=".75"/>
-      <path d="M43.0 107.5 C46.0 103.0 74.0 103.0 77.0 107.5 C74.0 112.0 46.0 112.0 43.0 107.5 Z" fill="#fdfaf2" stroke="#ddd0b8" stroke-width="1.5" stroke-linejoin="round"/>
-      <path d="M54.0 99.0 h12.0 v10.0 h-12.0 z" fill="#fdfaf2" stroke="#ddd0b8" stroke-width="1.3" stroke-linejoin="round"/>
-      <path d="M34.5 56 C34.5 80 44 100 60 100 C76 100 85.5 80 85.5 56 Z" fill="#f7cd45" stroke="#cf9a16" stroke-width="1.8" stroke-linejoin="round"/>
-      <path d="M45 62 C43 72 45 82 49 90" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".3"/>
-      <circle cx="70.0" cy="82.0" r="4.6" fill="#fff" opacity=".95"/>
-      <circle cx="78.5" cy="73.5" r="3.4" fill="#fff" opacity=".95"/>
-      <circle cx="64.5" cy="92.0" r="2.6" fill="#fff" opacity=".95"/>
-      <ellipse cx="60" cy="32.0" rx="25.5" ry="19.0" fill="#fffdf6" stroke="#e7d9bf" stroke-width="1.6"/>
-      <ellipse cx="52.0" cy="25.5" rx="10.0" ry="5.4" fill="#fff" opacity=".85"/>
-      <rect x="31.0" y="47.5" width="58.0" height="11.0" rx="5.5" fill="#ffe07f" stroke="#cf9a16" stroke-width="1.7"/>
-      <path d="M34.0 49.9 h50.0" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".45"/>
-      <circle cx="50.4" cy="30.5" r="3.1" fill="#4a3226"/>
-      <circle cx="51.3" cy="29.4" r="1.1" fill="#fff" opacity=".9"/>
-      <circle cx="69.6" cy="30.5" r="3.1" fill="#4a3226"/>
-      <circle cx="70.5" cy="29.4" r="1.1" fill="#fff" opacity=".9"/>
-    </symbol>
-
-    <symbol id="soda-yellow-6" viewBox="0 -39 120 155">
-      <ellipse cx="60" cy="113" rx="23" ry="4.6" fill="#e7ddc8" opacity=".75"/>
-      <path d="M43.0 107.5 C46.0 103.0 74.0 103.0 77.0 107.5 C74.0 112.0 46.0 112.0 43.0 107.5 Z" fill="#fdfaf2" stroke="#ddd0b8" stroke-width="1.5" stroke-linejoin="round"/>
-      <path d="M54.0 99.0 h12.0 v10.0 h-12.0 z" fill="#fdfaf2" stroke="#ddd0b8" stroke-width="1.3" stroke-linejoin="round"/>
-      <path d="M34.5 56 C34.5 80 44 100 60 100 C76 100 85.5 80 85.5 56 Z" fill="#f7cd45" stroke="#cf9a16" stroke-width="1.8" stroke-linejoin="round"/>
-      <path d="M45 62 C43 72 45 82 49 90" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".3"/>
-      <circle cx="70.0" cy="82.0" r="4.6" fill="#fff" opacity=".95"/>
-      <circle cx="78.5" cy="73.5" r="3.4" fill="#fff" opacity=".95"/>
-      <circle cx="64.5" cy="92.0" r="2.6" fill="#fff" opacity=".95"/>
-      <ellipse cx="60" cy="32.0" rx="25.5" ry="19.0" fill="#fffdf6" stroke="#e7d9bf" stroke-width="1.6"/>
-      <ellipse cx="52.0" cy="25.5" rx="10.0" ry="5.4" fill="#fff" opacity=".85"/>
-      <rect x="31.0" y="47.5" width="58.0" height="11.0" rx="5.5" fill="#ffe07f" stroke="#cf9a16" stroke-width="1.7"/>
-      <path d="M34.0 49.9 h50.0" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".45"/>
-      <circle cx="50.4" cy="30.5" r="3.1" fill="#4a3226"/>
-      <circle cx="51.3" cy="29.4" r="1.1" fill="#fff" opacity=".9"/>
-      <circle cx="69.6" cy="30.5" r="3.1" fill="#4a3226"/>
-      <circle cx="70.5" cy="29.4" r="1.1" fill="#fff" opacity=".9"/>
-      <path d="M55.0 37.5 q5.0 4.4 10.0 0" fill="none" stroke="#6b4a34" stroke-width="1.9" stroke-linecap="round"/>
-    </symbol>
-
-    <symbol id="soda-yellow-7" viewBox="0 -39 120 155">
-      <ellipse cx="60" cy="113" rx="23" ry="4.6" fill="#e7ddc8" opacity=".75"/>
-      <path d="M43.0 107.5 C46.0 103.0 74.0 103.0 77.0 107.5 C74.0 112.0 46.0 112.0 43.0 107.5 Z" fill="#fdfaf2" stroke="#ddd0b8" stroke-width="1.5" stroke-linejoin="round"/>
-      <path d="M54.0 99.0 h12.0 v10.0 h-12.0 z" fill="#fdfaf2" stroke="#ddd0b8" stroke-width="1.3" stroke-linejoin="round"/>
-      <path d="M34.5 56 C34.5 80 44 100 60 100 C76 100 85.5 80 85.5 56 Z" fill="#f7cd45" stroke="#cf9a16" stroke-width="1.8" stroke-linejoin="round"/>
-      <path d="M45 62 C43 72 45 82 49 90" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".3"/>
-      <circle cx="70.0" cy="82.0" r="4.6" fill="#fff" opacity=".95"/>
-      <circle cx="78.5" cy="73.5" r="3.4" fill="#fff" opacity=".95"/>
-      <circle cx="64.5" cy="92.0" r="2.6" fill="#fff" opacity=".95"/>
-      <ellipse cx="60" cy="32.0" rx="25.5" ry="19.0" fill="#fffdf6" stroke="#e7d9bf" stroke-width="1.6"/>
-      <ellipse cx="52.0" cy="25.5" rx="10.0" ry="5.4" fill="#fff" opacity=".85"/>
-      <rect x="31.0" y="47.5" width="58.0" height="11.0" rx="5.5" fill="#ffe07f" stroke="#cf9a16" stroke-width="1.7"/>
-      <path d="M34.0 49.9 h50.0" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".45"/>
-      <circle cx="50.4" cy="30.5" r="3.1" fill="#4a3226"/>
-      <circle cx="51.3" cy="29.4" r="1.1" fill="#fff" opacity=".9"/>
-      <circle cx="69.6" cy="30.5" r="3.1" fill="#4a3226"/>
-      <circle cx="70.5" cy="29.4" r="1.1" fill="#fff" opacity=".9"/>
-      <path d="M55.0 37.5 q5.0 4.4 10.0 0" fill="none" stroke="#6b4a34" stroke-width="1.9" stroke-linecap="round"/>
-      <path d="M86.5 11 C86.5 -1 74 -7 64.5 -1" fill="none" stroke="#7c4128" stroke-width="2.3" stroke-linecap="round"/>
-      <circle cx="86.5" cy="18.5" r="7.6" fill="#dd2b2b" stroke="#a91f1f" stroke-width="1.2"/>
-      <circle cx="84.1" cy="15.8" r="2.2" fill="#fff" opacity=".45"/>
-      <path d="M16 38l1.5 4.4 4.4 1.5-4.4 1.5-1.5 4.4-1.5-4.4-4.4-1.5 4.4-1.5z" fill="#ffe9a8"/>
-      <path d="M104 60l1.3 3.8 3.8 1.3-3.8 1.3-1.3 3.8-1.3-3.8-3.8-1.3 3.8-1.3z" fill="#ffe9a8"/>
-      <path d="M22 84l1.0 3.0 3.0 1.0-3.0 1.0-1.0 3.0-1.0-3.0-3.0-1.0 3.0-1.0z" fill="#fff3c4"/>
-    </symbol>
-
-    <symbol id="soda-pink-0" viewBox="0 -39 120 155">
-      <ellipse cx="60" cy="113" rx="23" ry="4.6" fill="#e7ddc8" opacity=".75"/>
-      <path d="M43.0 107.5 C46.0 103.0 74.0 103.0 77.0 107.5 C74.0 112.0 46.0 112.0 43.0 107.5 Z" fill="#fdfaf2" stroke="#ddd0b8" stroke-width="1.5" stroke-linejoin="round"/>
-      <path d="M54.0 99.0 h12.0 v10.0 h-12.0 z" fill="#fdfaf2" stroke="#ddd0b8" stroke-width="1.3" stroke-linejoin="round"/>
-      <path d="M34.5 56 C34.5 80 44 100 60 100 C76 100 85.5 80 85.5 56 Z" fill="#ee74ae" stroke="#c3477f" stroke-width="1.8" stroke-linejoin="round"/>
-      <path d="M45 62 C43 72 45 82 49 90" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".3"/>
-      <ellipse cx="60" cy="32.0" rx="25.5" ry="19.0" fill="#fffdf6" stroke="#e7d9bf" stroke-width="1.6"/>
-      <ellipse cx="52.0" cy="25.5" rx="10.0" ry="5.4" fill="#fff" opacity=".85"/>
-      <rect x="31.0" y="47.5" width="58.0" height="11.0" rx="5.5" fill="#ff9dc6" stroke="#c3477f" stroke-width="1.7"/>
-      <path d="M34.0 49.9 h50.0" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".45"/>
-    </symbol>
-
-    <symbol id="soda-pink-1" viewBox="0 -39 120 155">
-      <ellipse cx="60" cy="113" rx="23" ry="4.6" fill="#e7ddc8" opacity=".75"/>
-      <path d="M43.0 107.5 C46.0 103.0 74.0 103.0 77.0 107.5 C74.0 112.0 46.0 112.0 43.0 107.5 Z" fill="#fdfaf2" stroke="#ddd0b8" stroke-width="1.5" stroke-linejoin="round"/>
-      <path d="M54.0 99.0 h12.0 v10.0 h-12.0 z" fill="#fdfaf2" stroke="#ddd0b8" stroke-width="1.3" stroke-linejoin="round"/>
-      <path d="M34.5 56 C34.5 80 44 100 60 100 C76 100 85.5 80 85.5 56 Z" fill="#ee74ae" stroke="#c3477f" stroke-width="1.8" stroke-linejoin="round"/>
-      <path d="M45 62 C43 72 45 82 49 90" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".3"/>
-      <circle cx="70.0" cy="82.0" r="4.6" fill="#fff" opacity=".95"/>
-      <ellipse cx="60" cy="32.0" rx="25.5" ry="19.0" fill="#fffdf6" stroke="#e7d9bf" stroke-width="1.6"/>
-      <ellipse cx="52.0" cy="25.5" rx="10.0" ry="5.4" fill="#fff" opacity=".85"/>
-      <rect x="31.0" y="47.5" width="58.0" height="11.0" rx="5.5" fill="#ff9dc6" stroke="#c3477f" stroke-width="1.7"/>
-      <path d="M34.0 49.9 h50.0" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".45"/>
-    </symbol>
-
-    <symbol id="soda-pink-2" viewBox="0 -39 120 155">
-      <ellipse cx="60" cy="113" rx="23" ry="4.6" fill="#e7ddc8" opacity=".75"/>
-      <path d="M43.0 107.5 C46.0 103.0 74.0 103.0 77.0 107.5 C74.0 112.0 46.0 112.0 43.0 107.5 Z" fill="#fdfaf2" stroke="#ddd0b8" stroke-width="1.5" stroke-linejoin="round"/>
-      <path d="M54.0 99.0 h12.0 v10.0 h-12.0 z" fill="#fdfaf2" stroke="#ddd0b8" stroke-width="1.3" stroke-linejoin="round"/>
-      <path d="M34.5 56 C34.5 80 44 100 60 100 C76 100 85.5 80 85.5 56 Z" fill="#ee74ae" stroke="#c3477f" stroke-width="1.8" stroke-linejoin="round"/>
-      <path d="M45 62 C43 72 45 82 49 90" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".3"/>
-      <circle cx="70.0" cy="82.0" r="4.6" fill="#fff" opacity=".95"/>
-      <circle cx="78.5" cy="73.5" r="3.4" fill="#fff" opacity=".95"/>
-      <ellipse cx="60" cy="32.0" rx="25.5" ry="19.0" fill="#fffdf6" stroke="#e7d9bf" stroke-width="1.6"/>
-      <ellipse cx="52.0" cy="25.5" rx="10.0" ry="5.4" fill="#fff" opacity=".85"/>
-      <rect x="31.0" y="47.5" width="58.0" height="11.0" rx="5.5" fill="#ff9dc6" stroke="#c3477f" stroke-width="1.7"/>
-      <path d="M34.0 49.9 h50.0" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".45"/>
-    </symbol>
-
-    <symbol id="soda-pink-3" viewBox="0 -39 120 155">
-      <ellipse cx="60" cy="113" rx="23" ry="4.6" fill="#e7ddc8" opacity=".75"/>
-      <path d="M43.0 107.5 C46.0 103.0 74.0 103.0 77.0 107.5 C74.0 112.0 46.0 112.0 43.0 107.5 Z" fill="#fdfaf2" stroke="#ddd0b8" stroke-width="1.5" stroke-linejoin="round"/>
-      <path d="M54.0 99.0 h12.0 v10.0 h-12.0 z" fill="#fdfaf2" stroke="#ddd0b8" stroke-width="1.3" stroke-linejoin="round"/>
-      <path d="M34.5 56 C34.5 80 44 100 60 100 C76 100 85.5 80 85.5 56 Z" fill="#ee74ae" stroke="#c3477f" stroke-width="1.8" stroke-linejoin="round"/>
-      <path d="M45 62 C43 72 45 82 49 90" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".3"/>
-      <circle cx="70.0" cy="82.0" r="4.6" fill="#fff" opacity=".95"/>
-      <circle cx="78.5" cy="73.5" r="3.4" fill="#fff" opacity=".95"/>
-      <circle cx="64.5" cy="92.0" r="2.6" fill="#fff" opacity=".95"/>
-      <ellipse cx="60" cy="32.0" rx="25.5" ry="19.0" fill="#fffdf6" stroke="#e7d9bf" stroke-width="1.6"/>
-      <ellipse cx="52.0" cy="25.5" rx="10.0" ry="5.4" fill="#fff" opacity=".85"/>
-      <rect x="31.0" y="47.5" width="58.0" height="11.0" rx="5.5" fill="#ff9dc6" stroke="#c3477f" stroke-width="1.7"/>
-      <path d="M34.0 49.9 h50.0" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".45"/>
-    </symbol>
-
-    <symbol id="soda-pink-4" viewBox="0 -39 120 155">
-      <ellipse cx="60" cy="113" rx="23" ry="4.6" fill="#e7ddc8" opacity=".75"/>
-      <path d="M43.0 107.5 C46.0 103.0 74.0 103.0 77.0 107.5 C74.0 112.0 46.0 112.0 43.0 107.5 Z" fill="#fdfaf2" stroke="#ddd0b8" stroke-width="1.5" stroke-linejoin="round"/>
-      <path d="M54.0 99.0 h12.0 v10.0 h-12.0 z" fill="#fdfaf2" stroke="#ddd0b8" stroke-width="1.3" stroke-linejoin="round"/>
-      <path d="M34.5 56 C34.5 80 44 100 60 100 C76 100 85.5 80 85.5 56 Z" fill="#ee74ae" stroke="#c3477f" stroke-width="1.8" stroke-linejoin="round"/>
-      <path d="M45 62 C43 72 45 82 49 90" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".3"/>
-      <circle cx="70.0" cy="82.0" r="4.6" fill="#fff" opacity=".95"/>
-      <circle cx="78.5" cy="73.5" r="3.4" fill="#fff" opacity=".95"/>
-      <circle cx="64.5" cy="92.0" r="2.6" fill="#fff" opacity=".95"/>
-      <ellipse cx="60" cy="32.0" rx="25.5" ry="19.0" fill="#fffdf6" stroke="#e7d9bf" stroke-width="1.6"/>
-      <ellipse cx="52.0" cy="25.5" rx="10.0" ry="5.4" fill="#fff" opacity=".85"/>
-      <rect x="31.0" y="47.5" width="58.0" height="11.0" rx="5.5" fill="#ff9dc6" stroke="#c3477f" stroke-width="1.7"/>
-      <path d="M34.0 49.9 h50.0" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".45"/>
-      <circle cx="50.4" cy="30.5" r="3.1" fill="#4a3226"/>
-      <circle cx="51.3" cy="29.4" r="1.1" fill="#fff" opacity=".9"/>
-    </symbol>
-
-    <symbol id="soda-pink-5" viewBox="0 -39 120 155">
-      <ellipse cx="60" cy="113" rx="23" ry="4.6" fill="#e7ddc8" opacity=".75"/>
-      <path d="M43.0 107.5 C46.0 103.0 74.0 103.0 77.0 107.5 C74.0 112.0 46.0 112.0 43.0 107.5 Z" fill="#fdfaf2" stroke="#ddd0b8" stroke-width="1.5" stroke-linejoin="round"/>
-      <path d="M54.0 99.0 h12.0 v10.0 h-12.0 z" fill="#fdfaf2" stroke="#ddd0b8" stroke-width="1.3" stroke-linejoin="round"/>
-      <path d="M34.5 56 C34.5 80 44 100 60 100 C76 100 85.5 80 85.5 56 Z" fill="#ee74ae" stroke="#c3477f" stroke-width="1.8" stroke-linejoin="round"/>
-      <path d="M45 62 C43 72 45 82 49 90" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".3"/>
-      <circle cx="70.0" cy="82.0" r="4.6" fill="#fff" opacity=".95"/>
-      <circle cx="78.5" cy="73.5" r="3.4" fill="#fff" opacity=".95"/>
-      <circle cx="64.5" cy="92.0" r="2.6" fill="#fff" opacity=".95"/>
-      <ellipse cx="60" cy="32.0" rx="25.5" ry="19.0" fill="#fffdf6" stroke="#e7d9bf" stroke-width="1.6"/>
-      <ellipse cx="52.0" cy="25.5" rx="10.0" ry="5.4" fill="#fff" opacity=".85"/>
-      <rect x="31.0" y="47.5" width="58.0" height="11.0" rx="5.5" fill="#ff9dc6" stroke="#c3477f" stroke-width="1.7"/>
-      <path d="M34.0 49.9 h50.0" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".45"/>
-      <circle cx="50.4" cy="30.5" r="3.1" fill="#4a3226"/>
-      <circle cx="51.3" cy="29.4" r="1.1" fill="#fff" opacity=".9"/>
-      <circle cx="69.6" cy="30.5" r="3.1" fill="#4a3226"/>
-      <circle cx="70.5" cy="29.4" r="1.1" fill="#fff" opacity=".9"/>
-    </symbol>
-
-    <symbol id="soda-pink-6" viewBox="0 -39 120 155">
-      <ellipse cx="60" cy="113" rx="23" ry="4.6" fill="#e7ddc8" opacity=".75"/>
-      <path d="M43.0 107.5 C46.0 103.0 74.0 103.0 77.0 107.5 C74.0 112.0 46.0 112.0 43.0 107.5 Z" fill="#fdfaf2" stroke="#ddd0b8" stroke-width="1.5" stroke-linejoin="round"/>
-      <path d="M54.0 99.0 h12.0 v10.0 h-12.0 z" fill="#fdfaf2" stroke="#ddd0b8" stroke-width="1.3" stroke-linejoin="round"/>
-      <path d="M34.5 56 C34.5 80 44 100 60 100 C76 100 85.5 80 85.5 56 Z" fill="#ee74ae" stroke="#c3477f" stroke-width="1.8" stroke-linejoin="round"/>
-      <path d="M45 62 C43 72 45 82 49 90" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".3"/>
-      <circle cx="70.0" cy="82.0" r="4.6" fill="#fff" opacity=".95"/>
-      <circle cx="78.5" cy="73.5" r="3.4" fill="#fff" opacity=".95"/>
-      <circle cx="64.5" cy="92.0" r="2.6" fill="#fff" opacity=".95"/>
-      <ellipse cx="60" cy="32.0" rx="25.5" ry="19.0" fill="#fffdf6" stroke="#e7d9bf" stroke-width="1.6"/>
-      <ellipse cx="52.0" cy="25.5" rx="10.0" ry="5.4" fill="#fff" opacity=".85"/>
-      <rect x="31.0" y="47.5" width="58.0" height="11.0" rx="5.5" fill="#ff9dc6" stroke="#c3477f" stroke-width="1.7"/>
-      <path d="M34.0 49.9 h50.0" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".45"/>
-      <circle cx="50.4" cy="30.5" r="3.1" fill="#4a3226"/>
-      <circle cx="51.3" cy="29.4" r="1.1" fill="#fff" opacity=".9"/>
-      <circle cx="69.6" cy="30.5" r="3.1" fill="#4a3226"/>
-      <circle cx="70.5" cy="29.4" r="1.1" fill="#fff" opacity=".9"/>
-      <path d="M55.0 37.5 q5.0 4.4 10.0 0" fill="none" stroke="#6b4a34" stroke-width="1.9" stroke-linecap="round"/>
-    </symbol>
-
-    <symbol id="soda-pink-7" viewBox="0 -39 120 155">
-      <ellipse cx="60" cy="113" rx="23" ry="4.6" fill="#e7ddc8" opacity=".75"/>
-      <path d="M43.0 107.5 C46.0 103.0 74.0 103.0 77.0 107.5 C74.0 112.0 46.0 112.0 43.0 107.5 Z" fill="#fdfaf2" stroke="#ddd0b8" stroke-width="1.5" stroke-linejoin="round"/>
-      <path d="M54.0 99.0 h12.0 v10.0 h-12.0 z" fill="#fdfaf2" stroke="#ddd0b8" stroke-width="1.3" stroke-linejoin="round"/>
-      <path d="M34.5 56 C34.5 80 44 100 60 100 C76 100 85.5 80 85.5 56 Z" fill="#ee74ae" stroke="#c3477f" stroke-width="1.8" stroke-linejoin="round"/>
-      <path d="M45 62 C43 72 45 82 49 90" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".3"/>
-      <circle cx="70.0" cy="82.0" r="4.6" fill="#fff" opacity=".95"/>
-      <circle cx="78.5" cy="73.5" r="3.4" fill="#fff" opacity=".95"/>
-      <circle cx="64.5" cy="92.0" r="2.6" fill="#fff" opacity=".95"/>
-      <ellipse cx="60" cy="32.0" rx="25.5" ry="19.0" fill="#fffdf6" stroke="#e7d9bf" stroke-width="1.6"/>
-      <ellipse cx="52.0" cy="25.5" rx="10.0" ry="5.4" fill="#fff" opacity=".85"/>
-      <rect x="31.0" y="47.5" width="58.0" height="11.0" rx="5.5" fill="#ff9dc6" stroke="#c3477f" stroke-width="1.7"/>
-      <path d="M34.0 49.9 h50.0" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".45"/>
-      <circle cx="50.4" cy="30.5" r="3.1" fill="#4a3226"/>
-      <circle cx="51.3" cy="29.4" r="1.1" fill="#fff" opacity=".9"/>
-      <circle cx="69.6" cy="30.5" r="3.1" fill="#4a3226"/>
-      <circle cx="70.5" cy="29.4" r="1.1" fill="#fff" opacity=".9"/>
-      <path d="M55.0 37.5 q5.0 4.4 10.0 0" fill="none" stroke="#6b4a34" stroke-width="1.9" stroke-linecap="round"/>
-      <path d="M86.5 11 C86.5 -1 74 -7 64.5 -1" fill="none" stroke="#7c4128" stroke-width="2.3" stroke-linecap="round"/>
-      <circle cx="86.5" cy="18.5" r="7.6" fill="#dd2b2b" stroke="#a91f1f" stroke-width="1.2"/>
-      <circle cx="84.1" cy="15.8" r="2.2" fill="#fff" opacity=".45"/>
-      <path d="M16 38l1.5 4.4 4.4 1.5-4.4 1.5-1.5 4.4-1.5-4.4-4.4-1.5 4.4-1.5z" fill="#ffe9a8"/>
-      <path d="M104 60l1.3 3.8 3.8 1.3-3.8 1.3-1.3 3.8-1.3-3.8-3.8-1.3 3.8-1.3z" fill="#ffe9a8"/>
-      <path d="M22 84l1.0 3.0 3.0 1.0-3.0 1.0-1.0 3.0-1.0-3.0-3.0-1.0 3.0-1.0z" fill="#fff3c4"/>
-    </symbol>
-
-    <symbol id="soda-blue-0" viewBox="0 -39 120 155">
-      <ellipse cx="60" cy="113" rx="23" ry="4.6" fill="#e7ddc8" opacity=".75"/>
-      <path d="M43.0 107.5 C46.0 103.0 74.0 103.0 77.0 107.5 C74.0 112.0 46.0 112.0 43.0 107.5 Z" fill="#fdfaf2" stroke="#ddd0b8" stroke-width="1.5" stroke-linejoin="round"/>
-      <path d="M54.0 99.0 h12.0 v10.0 h-12.0 z" fill="#fdfaf2" stroke="#ddd0b8" stroke-width="1.3" stroke-linejoin="round"/>
-      <path d="M34.5 56 C34.5 80 44 100 60 100 C76 100 85.5 80 85.5 56 Z" fill="#3c7cc6" stroke="#265b98" stroke-width="1.8" stroke-linejoin="round"/>
-      <path d="M45 62 C43 72 45 82 49 90" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".3"/>
-      <ellipse cx="60" cy="32.0" rx="25.5" ry="19.0" fill="#fffdf6" stroke="#e7d9bf" stroke-width="1.6"/>
-      <ellipse cx="52.0" cy="25.5" rx="10.0" ry="5.4" fill="#fff" opacity=".85"/>
-      <rect x="31.0" y="47.5" width="58.0" height="11.0" rx="5.5" fill="#6aa2e2" stroke="#265b98" stroke-width="1.7"/>
-      <path d="M34.0 49.9 h50.0" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".45"/>
-    </symbol>
-
-    <symbol id="soda-blue-1" viewBox="0 -39 120 155">
-      <ellipse cx="60" cy="113" rx="23" ry="4.6" fill="#e7ddc8" opacity=".75"/>
-      <path d="M43.0 107.5 C46.0 103.0 74.0 103.0 77.0 107.5 C74.0 112.0 46.0 112.0 43.0 107.5 Z" fill="#fdfaf2" stroke="#ddd0b8" stroke-width="1.5" stroke-linejoin="round"/>
-      <path d="M54.0 99.0 h12.0 v10.0 h-12.0 z" fill="#fdfaf2" stroke="#ddd0b8" stroke-width="1.3" stroke-linejoin="round"/>
-      <path d="M34.5 56 C34.5 80 44 100 60 100 C76 100 85.5 80 85.5 56 Z" fill="#3c7cc6" stroke="#265b98" stroke-width="1.8" stroke-linejoin="round"/>
-      <path d="M45 62 C43 72 45 82 49 90" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".3"/>
-      <circle cx="70.0" cy="82.0" r="4.6" fill="#fff" opacity=".95"/>
-      <ellipse cx="60" cy="32.0" rx="25.5" ry="19.0" fill="#fffdf6" stroke="#e7d9bf" stroke-width="1.6"/>
-      <ellipse cx="52.0" cy="25.5" rx="10.0" ry="5.4" fill="#fff" opacity=".85"/>
-      <rect x="31.0" y="47.5" width="58.0" height="11.0" rx="5.5" fill="#6aa2e2" stroke="#265b98" stroke-width="1.7"/>
-      <path d="M34.0 49.9 h50.0" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".45"/>
-    </symbol>
-
-    <symbol id="soda-blue-2" viewBox="0 -39 120 155">
-      <ellipse cx="60" cy="113" rx="23" ry="4.6" fill="#e7ddc8" opacity=".75"/>
-      <path d="M43.0 107.5 C46.0 103.0 74.0 103.0 77.0 107.5 C74.0 112.0 46.0 112.0 43.0 107.5 Z" fill="#fdfaf2" stroke="#ddd0b8" stroke-width="1.5" stroke-linejoin="round"/>
-      <path d="M54.0 99.0 h12.0 v10.0 h-12.0 z" fill="#fdfaf2" stroke="#ddd0b8" stroke-width="1.3" stroke-linejoin="round"/>
-      <path d="M34.5 56 C34.5 80 44 100 60 100 C76 100 85.5 80 85.5 56 Z" fill="#3c7cc6" stroke="#265b98" stroke-width="1.8" stroke-linejoin="round"/>
-      <path d="M45 62 C43 72 45 82 49 90" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".3"/>
-      <circle cx="70.0" cy="82.0" r="4.6" fill="#fff" opacity=".95"/>
-      <circle cx="78.5" cy="73.5" r="3.4" fill="#fff" opacity=".95"/>
-      <ellipse cx="60" cy="32.0" rx="25.5" ry="19.0" fill="#fffdf6" stroke="#e7d9bf" stroke-width="1.6"/>
-      <ellipse cx="52.0" cy="25.5" rx="10.0" ry="5.4" fill="#fff" opacity=".85"/>
-      <rect x="31.0" y="47.5" width="58.0" height="11.0" rx="5.5" fill="#6aa2e2" stroke="#265b98" stroke-width="1.7"/>
-      <path d="M34.0 49.9 h50.0" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".45"/>
-    </symbol>
-
-    <symbol id="soda-blue-3" viewBox="0 -39 120 155">
-      <ellipse cx="60" cy="113" rx="23" ry="4.6" fill="#e7ddc8" opacity=".75"/>
-      <path d="M43.0 107.5 C46.0 103.0 74.0 103.0 77.0 107.5 C74.0 112.0 46.0 112.0 43.0 107.5 Z" fill="#fdfaf2" stroke="#ddd0b8" stroke-width="1.5" stroke-linejoin="round"/>
-      <path d="M54.0 99.0 h12.0 v10.0 h-12.0 z" fill="#fdfaf2" stroke="#ddd0b8" stroke-width="1.3" stroke-linejoin="round"/>
-      <path d="M34.5 56 C34.5 80 44 100 60 100 C76 100 85.5 80 85.5 56 Z" fill="#3c7cc6" stroke="#265b98" stroke-width="1.8" stroke-linejoin="round"/>
-      <path d="M45 62 C43 72 45 82 49 90" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".3"/>
-      <circle cx="70.0" cy="82.0" r="4.6" fill="#fff" opacity=".95"/>
-      <circle cx="78.5" cy="73.5" r="3.4" fill="#fff" opacity=".95"/>
-      <circle cx="64.5" cy="92.0" r="2.6" fill="#fff" opacity=".95"/>
-      <ellipse cx="60" cy="32.0" rx="25.5" ry="19.0" fill="#fffdf6" stroke="#e7d9bf" stroke-width="1.6"/>
-      <ellipse cx="52.0" cy="25.5" rx="10.0" ry="5.4" fill="#fff" opacity=".85"/>
-      <rect x="31.0" y="47.5" width="58.0" height="11.0" rx="5.5" fill="#6aa2e2" stroke="#265b98" stroke-width="1.7"/>
-      <path d="M34.0 49.9 h50.0" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".45"/>
-    </symbol>
-
-    <symbol id="soda-blue-4" viewBox="0 -39 120 155">
-      <ellipse cx="60" cy="113" rx="23" ry="4.6" fill="#e7ddc8" opacity=".75"/>
-      <path d="M43.0 107.5 C46.0 103.0 74.0 103.0 77.0 107.5 C74.0 112.0 46.0 112.0 43.0 107.5 Z" fill="#fdfaf2" stroke="#ddd0b8" stroke-width="1.5" stroke-linejoin="round"/>
-      <path d="M54.0 99.0 h12.0 v10.0 h-12.0 z" fill="#fdfaf2" stroke="#ddd0b8" stroke-width="1.3" stroke-linejoin="round"/>
-      <path d="M34.5 56 C34.5 80 44 100 60 100 C76 100 85.5 80 85.5 56 Z" fill="#3c7cc6" stroke="#265b98" stroke-width="1.8" stroke-linejoin="round"/>
-      <path d="M45 62 C43 72 45 82 49 90" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".3"/>
-      <circle cx="70.0" cy="82.0" r="4.6" fill="#fff" opacity=".95"/>
-      <circle cx="78.5" cy="73.5" r="3.4" fill="#fff" opacity=".95"/>
-      <circle cx="64.5" cy="92.0" r="2.6" fill="#fff" opacity=".95"/>
-      <ellipse cx="60" cy="32.0" rx="25.5" ry="19.0" fill="#fffdf6" stroke="#e7d9bf" stroke-width="1.6"/>
-      <ellipse cx="52.0" cy="25.5" rx="10.0" ry="5.4" fill="#fff" opacity=".85"/>
-      <rect x="31.0" y="47.5" width="58.0" height="11.0" rx="5.5" fill="#6aa2e2" stroke="#265b98" stroke-width="1.7"/>
-      <path d="M34.0 49.9 h50.0" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".45"/>
-      <circle cx="50.4" cy="30.5" r="3.1" fill="#4a3226"/>
-      <circle cx="51.3" cy="29.4" r="1.1" fill="#fff" opacity=".9"/>
-    </symbol>
-
-    <symbol id="soda-blue-5" viewBox="0 -39 120 155">
-      <ellipse cx="60" cy="113" rx="23" ry="4.6" fill="#e7ddc8" opacity=".75"/>
-      <path d="M43.0 107.5 C46.0 103.0 74.0 103.0 77.0 107.5 C74.0 112.0 46.0 112.0 43.0 107.5 Z" fill="#fdfaf2" stroke="#ddd0b8" stroke-width="1.5" stroke-linejoin="round"/>
-      <path d="M54.0 99.0 h12.0 v10.0 h-12.0 z" fill="#fdfaf2" stroke="#ddd0b8" stroke-width="1.3" stroke-linejoin="round"/>
-      <path d="M34.5 56 C34.5 80 44 100 60 100 C76 100 85.5 80 85.5 56 Z" fill="#3c7cc6" stroke="#265b98" stroke-width="1.8" stroke-linejoin="round"/>
-      <path d="M45 62 C43 72 45 82 49 90" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".3"/>
-      <circle cx="70.0" cy="82.0" r="4.6" fill="#fff" opacity=".95"/>
-      <circle cx="78.5" cy="73.5" r="3.4" fill="#fff" opacity=".95"/>
-      <circle cx="64.5" cy="92.0" r="2.6" fill="#fff" opacity=".95"/>
-      <ellipse cx="60" cy="32.0" rx="25.5" ry="19.0" fill="#fffdf6" stroke="#e7d9bf" stroke-width="1.6"/>
-      <ellipse cx="52.0" cy="25.5" rx="10.0" ry="5.4" fill="#fff" opacity=".85"/>
-      <rect x="31.0" y="47.5" width="58.0" height="11.0" rx="5.5" fill="#6aa2e2" stroke="#265b98" stroke-width="1.7"/>
-      <path d="M34.0 49.9 h50.0" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".45"/>
-      <circle cx="50.4" cy="30.5" r="3.1" fill="#4a3226"/>
-      <circle cx="51.3" cy="29.4" r="1.1" fill="#fff" opacity=".9"/>
-      <circle cx="69.6" cy="30.5" r="3.1" fill="#4a3226"/>
-      <circle cx="70.5" cy="29.4" r="1.1" fill="#fff" opacity=".9"/>
-    </symbol>
-
-    <symbol id="soda-blue-6" viewBox="0 -39 120 155">
-      <ellipse cx="60" cy="113" rx="23" ry="4.6" fill="#e7ddc8" opacity=".75"/>
-      <path d="M43.0 107.5 C46.0 103.0 74.0 103.0 77.0 107.5 C74.0 112.0 46.0 112.0 43.0 107.5 Z" fill="#fdfaf2" stroke="#ddd0b8" stroke-width="1.5" stroke-linejoin="round"/>
-      <path d="M54.0 99.0 h12.0 v10.0 h-12.0 z" fill="#fdfaf2" stroke="#ddd0b8" stroke-width="1.3" stroke-linejoin="round"/>
-      <path d="M34.5 56 C34.5 80 44 100 60 100 C76 100 85.5 80 85.5 56 Z" fill="#3c7cc6" stroke="#265b98" stroke-width="1.8" stroke-linejoin="round"/>
-      <path d="M45 62 C43 72 45 82 49 90" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".3"/>
-      <circle cx="70.0" cy="82.0" r="4.6" fill="#fff" opacity=".95"/>
-      <circle cx="78.5" cy="73.5" r="3.4" fill="#fff" opacity=".95"/>
-      <circle cx="64.5" cy="92.0" r="2.6" fill="#fff" opacity=".95"/>
-      <ellipse cx="60" cy="32.0" rx="25.5" ry="19.0" fill="#fffdf6" stroke="#e7d9bf" stroke-width="1.6"/>
-      <ellipse cx="52.0" cy="25.5" rx="10.0" ry="5.4" fill="#fff" opacity=".85"/>
-      <rect x="31.0" y="47.5" width="58.0" height="11.0" rx="5.5" fill="#6aa2e2" stroke="#265b98" stroke-width="1.7"/>
-      <path d="M34.0 49.9 h50.0" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".45"/>
-      <circle cx="50.4" cy="30.5" r="3.1" fill="#4a3226"/>
-      <circle cx="51.3" cy="29.4" r="1.1" fill="#fff" opacity=".9"/>
-      <circle cx="69.6" cy="30.5" r="3.1" fill="#4a3226"/>
-      <circle cx="70.5" cy="29.4" r="1.1" fill="#fff" opacity=".9"/>
-      <path d="M55.0 37.5 q5.0 4.4 10.0 0" fill="none" stroke="#6b4a34" stroke-width="1.9" stroke-linecap="round"/>
-    </symbol>
-
-    <symbol id="soda-blue-7" viewBox="0 -39 120 155">
-      <ellipse cx="60" cy="113" rx="23" ry="4.6" fill="#e7ddc8" opacity=".75"/>
-      <path d="M43.0 107.5 C46.0 103.0 74.0 103.0 77.0 107.5 C74.0 112.0 46.0 112.0 43.0 107.5 Z" fill="#fdfaf2" stroke="#ddd0b8" stroke-width="1.5" stroke-linejoin="round"/>
-      <path d="M54.0 99.0 h12.0 v10.0 h-12.0 z" fill="#fdfaf2" stroke="#ddd0b8" stroke-width="1.3" stroke-linejoin="round"/>
-      <path d="M34.5 56 C34.5 80 44 100 60 100 C76 100 85.5 80 85.5 56 Z" fill="#3c7cc6" stroke="#265b98" stroke-width="1.8" stroke-linejoin="round"/>
-      <path d="M45 62 C43 72 45 82 49 90" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".3"/>
-      <circle cx="70.0" cy="82.0" r="4.6" fill="#fff" opacity=".95"/>
-      <circle cx="78.5" cy="73.5" r="3.4" fill="#fff" opacity=".95"/>
-      <circle cx="64.5" cy="92.0" r="2.6" fill="#fff" opacity=".95"/>
-      <ellipse cx="60" cy="32.0" rx="25.5" ry="19.0" fill="#fffdf6" stroke="#e7d9bf" stroke-width="1.6"/>
-      <ellipse cx="52.0" cy="25.5" rx="10.0" ry="5.4" fill="#fff" opacity=".85"/>
-      <rect x="31.0" y="47.5" width="58.0" height="11.0" rx="5.5" fill="#6aa2e2" stroke="#265b98" stroke-width="1.7"/>
-      <path d="M34.0 49.9 h50.0" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".45"/>
-      <circle cx="50.4" cy="30.5" r="3.1" fill="#4a3226"/>
-      <circle cx="51.3" cy="29.4" r="1.1" fill="#fff" opacity=".9"/>
-      <circle cx="69.6" cy="30.5" r="3.1" fill="#4a3226"/>
-      <circle cx="70.5" cy="29.4" r="1.1" fill="#fff" opacity=".9"/>
-      <path d="M55.0 37.5 q5.0 4.4 10.0 0" fill="none" stroke="#6b4a34" stroke-width="1.9" stroke-linecap="round"/>
-      <path d="M86.5 11 C86.5 -1 74 -7 64.5 -1" fill="none" stroke="#7c4128" stroke-width="2.3" stroke-linecap="round"/>
-      <circle cx="86.5" cy="18.5" r="7.6" fill="#dd2b2b" stroke="#a91f1f" stroke-width="1.2"/>
-      <circle cx="84.1" cy="15.8" r="2.2" fill="#fff" opacity=".45"/>
-      <path d="M16 38l1.5 4.4 4.4 1.5-4.4 1.5-1.5 4.4-1.5-4.4-4.4-1.5 4.4-1.5z" fill="#ffe9a8"/>
-      <path d="M104 60l1.3 3.8 3.8 1.3-3.8 1.3-1.3 3.8-1.3-3.8-3.8-1.3 3.8-1.3z" fill="#ffe9a8"/>
-      <path d="M22 84l1.0 3.0 3.0 1.0-3.0 1.0-1.0 3.0-1.0-3.0-3.0-1.0 3.0-1.0z" fill="#fff3c4"/>
+    <symbol id="buddy-hachware-7" viewBox="0 0 120 155">
+      <ellipse cx="60" cy="150" rx="25" ry="4" fill="#e7ddc8" opacity=".55"/>
+      <image href="assets/buddy-hachware.png" xlink:href="assets/buddy-hachware.png" x="0" y="0" width="120" height="155"/>
+      <path d="M45 31V19l7 5 8-10 8 10 7-5v12z" fill="#ffc93c" stroke="#e0a11e" stroke-width="1.3" stroke-linejoin="round"/><circle cx="51" cy="27.5" r="1.4" fill="#fff4c2"/><circle cx="60" cy="26" r="1.5" fill="#fff4c2"/><circle cx="69" cy="27.5" r="1.4" fill="#fff4c2"/>
+      <path d="M13 24.4L14.38 27.62L17.6 29L14.38 30.38L13 33.6L11.62 30.38L8.4 29L11.62 27.62Z" fill="#ffcf4d" opacity=".95"/>
+      <path d="M107 24.4L108.38 27.62L111.6 29L108.38 30.38L107 33.6L105.62 30.38L102.4 29L105.62 27.62Z" fill="#ffcf4d" opacity=".95"/>
+      <path d="M27 12.8L28.26 15.74L31.2 17L28.26 18.26L27 21.2L25.74 18.26L22.8 17L25.74 15.74Z" fill="#ffcf4d" opacity=".95"/>
+      <path d="M93 12.8L94.26 15.74L97.2 17L94.26 18.26L93 21.2L91.74 18.26L88.8 17L91.74 15.74Z" fill="#ffcf4d" opacity=".95"/>
     </symbol>
 
     <!-- 👑 3일 연속 슈퍼 진화 겹침 (무지개 오라 + 스파클) -->
@@ -2803,9 +2503,9 @@
         <span class="qs" id="questCleared">🎉 0 / 4 클리어</span>
       </div>
       <div class="hero-buddies" aria-hidden="true">
-        <svg class="hb hb-mouse" viewBox="0 0 120 155"><use href="#soda-green-7"></use></svg>
-        <svg class="hb hb-seed" viewBox="0 0 120 155"><use href="#soda-pink-7"></use></svg>
-        <svg class="hb hb-fin" viewBox="0 0 120 155"><use href="#soda-blue-7"></use></svg>
+        <svg class="hb hb-mouse" viewBox="0 0 120 155"><use href="#buddy-usagi-7"></use></svg>
+        <svg class="hb hb-seed" viewBox="0 0 120 155"><use href="#buddy-pink-7"></use></svg>
+        <svg class="hb hb-fin" viewBox="0 0 120 155"><use href="#buddy-hachware-7"></use></svg>
       </div>
     </div>
   </header>
@@ -2838,14 +2538,14 @@
         <div class="buddy" id="buddy-yongwoo" aria-hidden="true">
           <svg class="buddy-svg" viewBox="0 0 120 155">
             <use class="super" href="#super-glow"></use>
-            <use class="form s0" href="#soda-green-0"></use>
-            <use class="form s1" href="#soda-green-1"></use>
-            <use class="form s2" href="#soda-green-2"></use>
-            <use class="form s3" href="#soda-green-3"></use>
-            <use class="form s4" href="#soda-green-4"></use>
-            <use class="form s5" href="#soda-green-5"></use>
-            <use class="form s6" href="#soda-green-6"></use>
-            <use class="form s7" href="#soda-green-7"></use>
+            <use class="form s0" href="#buddy-chiikawa-0"></use>
+            <use class="form s1" href="#buddy-chiikawa-1"></use>
+            <use class="form s2" href="#buddy-chiikawa-2"></use>
+            <use class="form s3" href="#buddy-chiikawa-3"></use>
+            <use class="form s4" href="#buddy-chiikawa-4"></use>
+            <use class="form s5" href="#buddy-chiikawa-5"></use>
+            <use class="form s6" href="#buddy-chiikawa-6"></use>
+            <use class="form s7" href="#buddy-chiikawa-7"></use>
           </svg>
         </div>
         <span class="quest-burst" id="questBurst-yongwoo" hidden aria-hidden="true"></span>
@@ -2896,14 +2596,14 @@
         <div class="buddy" id="buddy-mission" aria-hidden="true">
           <svg class="buddy-svg" viewBox="0 0 120 155">
             <use class="super" href="#super-glow"></use>
-            <use class="form s0" href="#soda-yellow-0"></use>
-            <use class="form s1" href="#soda-yellow-1"></use>
-            <use class="form s2" href="#soda-yellow-2"></use>
-            <use class="form s3" href="#soda-yellow-3"></use>
-            <use class="form s4" href="#soda-yellow-4"></use>
-            <use class="form s5" href="#soda-yellow-5"></use>
-            <use class="form s6" href="#soda-yellow-6"></use>
-            <use class="form s7" href="#soda-yellow-7"></use>
+            <use class="form s0" href="#buddy-usagi-0"></use>
+            <use class="form s1" href="#buddy-usagi-1"></use>
+            <use class="form s2" href="#buddy-usagi-2"></use>
+            <use class="form s3" href="#buddy-usagi-3"></use>
+            <use class="form s4" href="#buddy-usagi-4"></use>
+            <use class="form s5" href="#buddy-usagi-5"></use>
+            <use class="form s6" href="#buddy-usagi-6"></use>
+            <use class="form s7" href="#buddy-usagi-7"></use>
           </svg>
         </div>
         <span class="quest-burst" id="questBurst-mission" hidden aria-hidden="true"></span>
@@ -2993,14 +2693,14 @@
         <div class="buddy" id="buddy-mom" aria-hidden="true">
           <svg class="buddy-svg" viewBox="0 0 120 155">
             <use class="super" href="#super-glow"></use>
-            <use class="form s0" href="#soda-pink-0"></use>
-            <use class="form s1" href="#soda-pink-1"></use>
-            <use class="form s2" href="#soda-pink-2"></use>
-            <use class="form s3" href="#soda-pink-3"></use>
-            <use class="form s4" href="#soda-pink-4"></use>
-            <use class="form s5" href="#soda-pink-5"></use>
-            <use class="form s6" href="#soda-pink-6"></use>
-            <use class="form s7" href="#soda-pink-7"></use>
+            <use class="form s0" href="#buddy-pink-0"></use>
+            <use class="form s1" href="#buddy-pink-1"></use>
+            <use class="form s2" href="#buddy-pink-2"></use>
+            <use class="form s3" href="#buddy-pink-3"></use>
+            <use class="form s4" href="#buddy-pink-4"></use>
+            <use class="form s5" href="#buddy-pink-5"></use>
+            <use class="form s6" href="#buddy-pink-6"></use>
+            <use class="form s7" href="#buddy-pink-7"></use>
           </svg>
         </div>
         <span class="quest-burst" id="questBurst-mom" hidden aria-hidden="true"></span>
@@ -3098,14 +2798,14 @@
         <div class="buddy" id="buddy-dad" aria-hidden="true">
           <svg class="buddy-svg" viewBox="0 0 120 155">
             <use class="super" href="#super-glow"></use>
-            <use class="form s0" href="#soda-blue-0"></use>
-            <use class="form s1" href="#soda-blue-1"></use>
-            <use class="form s2" href="#soda-blue-2"></use>
-            <use class="form s3" href="#soda-blue-3"></use>
-            <use class="form s4" href="#soda-blue-4"></use>
-            <use class="form s5" href="#soda-blue-5"></use>
-            <use class="form s6" href="#soda-blue-6"></use>
-            <use class="form s7" href="#soda-blue-7"></use>
+            <use class="form s0" href="#buddy-hachware-0"></use>
+            <use class="form s1" href="#buddy-hachware-1"></use>
+            <use class="form s2" href="#buddy-hachware-2"></use>
+            <use class="form s3" href="#buddy-hachware-3"></use>
+            <use class="form s4" href="#buddy-hachware-4"></use>
+            <use class="form s5" href="#buddy-hachware-5"></use>
+            <use class="form s6" href="#buddy-hachware-6"></use>
+            <use class="form s7" href="#buddy-hachware-7"></use>
           </svg>
         </div>
         <span class="quest-burst" id="questBurst-dad" hidden aria-hidden="true"></span>
@@ -5792,7 +5492,7 @@
       }
     }
 
-    /* 이번 주 월~일 7칸 달성 점 — 캐릭터 파츠와 1:1로 맞춥니다 */
+    /* 이번 주 월~일 7칸 달성 점 — 버디 머리 위 반짝이(0~7개)와 1:1로 맞춥니다 */
     if (dots) {
       dots.textContent = '';
       dots.hidden = false;
