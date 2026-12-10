@@ -1,0 +1,2027 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="용우 영어일기장">
+<meta name="application-name" content="용우 영어일기장">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FFF9EC">
+<link rel="icon" type="image/png" sizes="512x512" href="assets/ebi-icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/ebi-icon.png">
+<title>용우의 영어 일기장</title>
+<style>
+  :root{
+    --paper:#FFF9EC;
+    --card:#FFFFFF;
+    --line:#F0E2C6;
+    --ink:#4A3625;
+    --ink-soft:#8A7761;
+    --yellow:#FFD98C;
+    --yellow-2:#FFF0CC;
+    --gold:#F5B85A;
+    --gold-deep:#DE8F3D;
+    --pink:#FFD3DC;
+    --pink-2:#FFEDF1;
+    --green:#A9DDB4;
+    --green-2:#E9F7EC;
+    --mint:#DFF1E4;
+    --blue:#DFE8FA;
+    --red:#C0392B;
+    --red-bg:#FDECEA;
+    --ok:#1E7A46;
+    --ok-bg:#E4F6EA;
+    --shadow:0 3px 0 rgba(74,54,37,.10), 0 12px 26px rgba(74,54,37,.08);
+    --radius:22px;
+    --eng:'Chalkboard SE','Comic Sans MS','Trebuchet MS',-apple-system,BlinkMacSystemFont,sans-serif;
+    --kr:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  .hide{display:none !important}
+  html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-family:var(--kr);font-size:16px;line-height:1.5;overflow-x:hidden}
+  body{
+    background-image:
+      radial-gradient(circle at 10% 6%, rgba(255,217,140,.50), transparent 44%),
+      radial-gradient(circle at 90% 2%, rgba(255,211,220,.38), transparent 40%),
+      radial-gradient(circle at 50% 101%, rgba(232,204,168,.38), transparent 58%);
+    background-attachment:fixed;
+    padding-bottom:calc(28px + env(safe-area-inset-bottom));
+  }
+  .sprite{position:absolute;width:0;height:0;overflow:hidden}
+  .ebi{display:block}
+  .wrap{max-width:1080px;margin:0 auto;padding:14px 14px 0}
+
+  /* ── header ── */
+  .top{display:flex;align-items:center;gap:12px;margin:4px 0 14px}
+  .top .mascot{width:66px;height:66px;flex:0 0 auto;border-radius:50%;background:linear-gradient(160deg,#FFF6E0,#FFE4B4);border:2.5px solid var(--ink);display:grid;place-items:center;overflow:hidden;box-shadow:var(--shadow);padding:5px}
+  .top .mascot img{width:100%;height:100%;object-fit:contain;display:block}
+  .top h1{font-size:clamp(20px,2.6vw,26px);margin:0;letter-spacing:-.4px}
+  .top .sub{margin:2px 0 0;font-size:13px;color:var(--ink-soft)}
+  .top .today{margin-left:auto;text-align:right;font-size:13px;color:var(--ink-soft);flex:0 0 auto}
+  .top .today b{display:block;font-size:16px;color:var(--ink)}
+
+  /* ── layout ── */
+  .grid{display:grid;grid-template-columns:1fr;gap:16px;align-items:start}
+  @media(min-width:960px){
+    .grid{grid-template-columns:minmax(0,1.02fr) minmax(0,1fr)}
+    .col-write{position:sticky;top:14px}
+  }
+
+  .card{background:var(--card);border:2.5px solid var(--ink);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin-bottom:16px}
+  .card h2{margin:0 0 10px;font-size:17px;display:flex;align-items:center;gap:7px}
+  .card h2 .em{font-size:19px}
+
+  /* ── write card ── */
+  .dayrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .dayrow label{font-size:13px;color:var(--ink-soft);font-weight:700}
+  .dayrow input[type=date]{
+    font-family:var(--kr);font-size:14px;padding:6px 9px;border:2px solid var(--line);
+    border-radius:12px;background:#FFFCF3;color:var(--ink)
+  }
+  .dayrow .wc{font-size:12px;color:var(--ink-soft);margin-left:auto}
+
+  .miczone{display:flex;align-items:center;gap:14px;margin:6px 0 12px}
+  .mic{
+    width:96px;height:96px;flex:0 0 auto;border-radius:50%;border:3px solid var(--ink);
+    background:linear-gradient(160deg,#FFE9BC,#FFC768);
+    display:grid;place-items:center;cursor:pointer;position:relative;
+    box-shadow:0 5px 0 rgba(74,54,37,.18);transition:transform .08s ease, box-shadow .08s ease;
+    line-height:1;
+  }
+  .mic:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(74,54,37,.18)}
+  .mic.rec{background:linear-gradient(160deg,#FFD3D9,#FF97A6);animation:pulse 1.25s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,151,166,.55)}70%{box-shadow:0 0 0 18px rgba(255,151,166,0)}100%{box-shadow:0 0 0 0 rgba(255,151,166,0)}}
+  .mic .micicon{font-size:40px;line-height:1;transform:translateY(-1px)}
+  .mic .badge{position:absolute;bottom:-8px;right:-9px;width:42px;height:42px;background:#FFFDF6;border:2.5px solid var(--ink);border-radius:50%;padding:2px;object-fit:contain;display:block}
+  .mictip{min-width:0}
+  .mictip b{display:block;font-size:16px}
+  .mictip p{margin:3px 0 0;font-size:13px;color:var(--ink-soft);line-height:1.45}
+
+  .paperwrap{position:relative}
+  textarea#ta{
+    width:100%;min-height:206px;resize:vertical;display:block;
+    font-family:var(--eng);font-size:19px;line-height:34px;color:var(--ink);
+    padding:6px 12px;border:2.5px solid var(--line);border-radius:16px;
+    background-color:#FFFEF9;
+    background-image:linear-gradient(#FFFEF9 33px, #EFE6CF 33px, #EFE6CF 34px, #FFFEF9 34px);
+    background-size:100% 34px;background-position:0 6px;
+    outline:none;caret-color:#E2657A;
+  }
+  textarea#ta:focus{border-color:#E3B84C;box-shadow:0 0 0 4px rgba(255,229,155,.45)}
+  textarea#ta::placeholder{color:#BEB4A4;font-family:var(--kr)}
+
+  .status{min-height:20px;font-size:13px;color:var(--ink-soft);margin:8px 2px 0;line-height:1.45}
+  .status.warn{color:#B4600F;background:#FFF4E2;border-radius:12px;padding:8px 10px;border:1.5px solid #F5D9AE}
+  .status.live{color:#B03A55}
+  .status.live b{color:#B03A55}
+
+  .btnrow{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+  button{font-family:var(--kr);cursor:pointer;border-radius:14px;border:2.5px solid var(--ink);background:#fff;color:var(--ink);font-size:15px;font-weight:800;padding:10px 15px;box-shadow:0 3px 0 rgba(59,50,42,.16);transition:transform .07s, box-shadow .07s}
+  button:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(59,50,42,.16)}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  .primary{background:linear-gradient(160deg,#FFE9A8,#FFD34E);font-size:17px;padding:12px 20px}
+  .ghost{background:#FFFCF3;color:var(--ink-soft);border-color:var(--line);font-weight:700;box-shadow:none}
+  .ghost:active{transform:none}
+  .sm{font-size:13px;padding:7px 11px;border-width:2px;border-radius:11px}
+
+  .hint{font-size:12.5px;color:var(--ink-soft);margin:12px 0 0;line-height:1.6}
+  .hint b{color:#8A6B12}
+  details.help{margin-top:10px;font-size:13px;color:var(--ink-soft)}
+  details.help summary{cursor:pointer;font-weight:800;color:#8A6B12}
+
+  /* ── result ── */
+  #result.hide{display:none}
+  .diffbox{border:2px dashed #E0D3B4;border-radius:16px;padding:11px 12px;background:#FFFDF4}
+  .difflbl{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;color:var(--ink-soft);margin:2px 0 5px}
+  .difflbl .dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+  .dot.red{background:#E4796B}
+  .dot.green{background:#4FB273}
+  .difftext{font-family:var(--eng);font-size:19.5px;line-height:1.62;word-break:break-word;margin-bottom:10px}
+  .difftext:last-child{margin-bottom:0}
+  .difftext.fixed{font-weight:700}
+  .wr{color:var(--red);background:var(--red-bg);text-decoration:line-through;text-decoration-thickness:2px;border-radius:4px;padding:0 2px}
+  .fx{color:var(--ok);background:var(--ok-bg);border-radius:4px;padding:0 3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+
+  .speakrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+  .speakrow .lbl{font-size:12.5px;color:var(--ink-soft);font-weight:800;margin-right:2px}
+
+  .tips{margin-top:14px;display:grid;gap:9px}
+  .tip{display:flex;gap:9px;background:#FFF8E4;border:2px solid #F0DFAE;border-radius:14px;padding:10px 12px}
+  .tip .ti{font-size:17px;line-height:1.3;flex:0 0 auto}
+  .tip p{margin:0;font-size:14px;line-height:1.5}
+  .tip .ex{display:inline-flex;gap:5px;align-items:center;flex-wrap:wrap;margin-top:5px;font-family:var(--eng);font-size:14.5px}
+  .tip .ex .a{color:var(--red);text-decoration:line-through}
+  .tip .ex .b{color:var(--ok);font-weight:800}
+  .tip .ex .arr{color:var(--ink-soft);font-size:12px}
+
+  /* ── comment ── */
+  .comment{margin-top:14px;border:2.5px solid var(--ink);border-radius:18px;padding:13px 14px;background:linear-gradient(160deg,#FFF6E2,#FFFDF7);position:relative}
+  .comment h3{margin:0 0 6px;font-size:16px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .comment h3 .av{width:32px;height:32px;flex:0 0 auto;border-radius:50%;background:#FFF0CC;border:2px solid var(--ink);padding:2px;object-fit:contain;display:block}
+  .comment h3 .who{font-size:11.5px;font-weight:800;color:#9A6B2A;background:#FFECC2;border-radius:999px;padding:2px 8px}
+  .cmt-intro{position:relative;margin:8px 0 11px;background:#fff;border:2px solid #F0DFAE;border-radius:14px 14px 14px 4px;padding:9px 12px;font-size:14px;line-height:1.55;color:#6B543C}
+  .cmt{border-radius:14px;padding:10px 12px;margin-bottom:9px}
+  .cmt:last-child{margin-bottom:0}
+  .cmt.good{background:var(--green-2);border:2px solid #B9E3C2}
+  .cmt.next{background:#EFF3FF;border:2px solid #C6D6F5}
+  .cmt .cmt-h{font-size:13.5px;font-weight:900;margin-bottom:4px}
+  .cmt.good .cmt-h{color:#237041}
+  .cmt.next .cmt-h{color:#3A5BA8}
+  .cmt ul{margin:0;padding-left:18px}
+  .cmt li{font-size:14.5px;line-height:1.55;margin:2px 0}
+
+  /* ── vocab ── */
+  .vocab{margin-top:14px;border:2.5px solid var(--ink);border-radius:18px;padding:12px 13px;background:linear-gradient(160deg,#FFF1CF,#FFFDF7)}
+  .vocab h3{margin:0 0 3px;font-size:16px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .vocab .vsub{margin:0 0 10px;font-size:12.5px;color:#9A6B2A;font-weight:700}
+  .vocabgrid{display:grid;gap:9px;grid-template-columns:1fr}
+  @media(min-width:540px){.vocabgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  .vcard{border:2px solid #EBD9AE;border-radius:14px;padding:10px 11px;background:#fff;display:flex;flex-direction:column;gap:4px;min-width:0}
+  .vcard.v2{background:#FFF7F9;border-color:#F6CFD8}
+  .vcard.v3{background:#F5FBF6;border-color:#C9E7CF}
+  .vcard .vtop{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+  .vcard .num{font-size:11px;font-weight:900;color:#B08A4A;background:#FFF0CC;border-radius:999px;width:18px;height:18px;display:grid;place-items:center;flex:0 0 auto}
+  .vcard .w{font-family:var(--eng);font-size:21px;font-weight:700;color:#8A4B12;line-height:1.2;word-break:break-word}
+  .vcard .note{font-size:11px;color:var(--ink-soft);margin:0}
+  .vcard .pos{font-size:10.5px;font-weight:800;color:#7A5A2A;background:#FFF3D6;border-radius:999px;padding:1px 7px;align-self:flex-start}
+  .vcard .ko{font-size:14.5px;font-weight:800;margin:1px 0 0}
+  .vcard .ex{font-family:var(--eng);font-size:12.5px;line-height:1.45;color:#6B543C;margin:0}
+  .vcard .exkr{font-family:var(--kr);font-size:11.5px;color:#A08D76;margin:0}
+  .vcard .mine{font-size:11.5px;color:#8A7761;background:#FFFAEC;border-left:3px solid #F0D9A6;padding:3px 7px;margin:2px 0 0;font-family:var(--eng);line-height:1.4;word-break:break-word}
+  .vcard .vbtns{display:flex;gap:6px;margin-top:auto;padding-top:4px}
+  .vbtn{font-size:12.5px;padding:5px 9px;border-width:2px;border-radius:10px;box-shadow:0 2px 0 rgba(74,54,37,.14)}
+
+  /* ── stars & save ── */
+  .saverow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:2px dashed #EADFC6}
+  .stars{display:flex;gap:3px}
+  .stars button{background:none;border:none;box-shadow:none;font-size:27px;padding:0 1px;line-height:1;filter:grayscale(1) opacity(.38);transition:transform .1s}
+  .stars button:active{transform:none}
+  .stars button.on{filter:none;transform:scale(1.08)}
+  .starlbl{font-size:13px;font-weight:800;color:var(--ink-soft)}
+  .save{margin-left:auto;background:linear-gradient(160deg,#BDEBC8,#7FD79A)}
+
+  /* ── list ── */
+  .entries{display:grid;grid-template-columns:minmax(0,1fr);gap:9px}
+  .entry{display:flex;align-items:center;gap:10px;border:2px solid var(--line);border-radius:15px;padding:9px 11px;background:#FFFDF6;min-width:0;overflow:hidden}
+  .entry .d{flex:0 0 auto;text-align:center;min-width:52px}
+  .entry .d b{display:block;font-size:15px}
+  .entry .d span{font-size:11.5px;color:var(--ink-soft)}
+  .entry .body{min-width:0;flex:1}
+  .entry .body p{margin:0;font-size:13.5px;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .entry .body .st{font-size:12px;letter-spacing:1px}
+  .entry .acts{display:flex;gap:5px;flex:0 0 auto}
+  .empty{font-size:14px;color:var(--ink-soft);padding:8px 2px;line-height:1.6}
+
+  .view.hide{display:none}
+  .tabs{position:sticky;top:0;z-index:30;display:flex;gap:6px;padding:8px 0 10px;margin:-4px 0 8px;background:rgba(255,249,236,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  .tab{flex:1;font-size:13.5px;padding:9px 5px;border-width:2px;border-radius:14px;background:#FFFDF6;box-shadow:none;color:var(--ink-soft);font-weight:800;white-space:nowrap}
+  .tab.on{background:linear-gradient(160deg,#FFE9BC,#FFC768);border-color:var(--ink);color:var(--ink);box-shadow:0 3px 0 rgba(74,54,37,.16)}
+
+  /* ── 출석 달력 ── */
+  .calstat{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 10px}
+  .pill{font-size:12.5px;font-weight:800;background:#FFF3D6;border:2px solid #F0DFAE;border-radius:999px;padding:3px 10px;color:#8A6220}
+  .pill.fire{background:#FFEFE6;border-color:#F8CDB6;color:#B4522B}
+  .calhead{display:flex;align-items:center;gap:7px;margin-bottom:9px}
+  .calhead .mtitle{font-size:17px;font-weight:900;margin-right:auto}
+  .calhead .navbtn{font-size:16px;padding:6px 12px;border-radius:12px;line-height:1}
+  .calwd{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:4px}
+  .calwd span{text-align:center;font-size:11.5px;font-weight:800;color:var(--ink-soft)}
+  .calwd span:first-child{color:#C0576B}
+  .calwd span:last-child{color:#4A73B8}
+  .calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+  .calcell{aspect-ratio:1/1;min-height:40px;border:2px solid var(--line);border-radius:12px;background:#FFFDF6;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13px;font-weight:800;cursor:pointer;position:relative;overflow:hidden}
+  .calcell.empty{border-color:transparent;background:transparent;cursor:default}
+  .calcell.has{background:#FFF3D6;border-color:#F0C97A}
+  .calcell.today{box-shadow:inset 0 0 0 2.5px #E2657A}
+  .calcell.sel{border-color:var(--ink);background:#FFE4A8}
+  .calcell .cn{line-height:1;font-size:12.5px;color:var(--ink-soft);position:absolute;top:3px;left:5px}
+  .calcell .stamp{font-size:17px;line-height:1;margin-top:5px}
+  .calcell .cnt{font-size:9.5px;font-weight:900;color:#B06A12;line-height:1}
+  .calhint{font-size:12.5px;color:var(--ink-soft);margin:10px 0 0;line-height:1.5}
+  .daydetail{margin:4px 0 12px}
+  .dayhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+  .dayhead b{font-size:15px}
+  .dayhead .empty-note{font-size:13.5px;color:var(--ink-soft)}
+
+  /* ── 단어장 ── */
+  .bookbar{background:#FFF3D6;border:2px solid #F0DFAE;border-radius:14px;padding:10px 12px;margin-bottom:12px}
+  .bookbar .btop{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:14px;font-weight:800}
+  .bookbar .btop b{font-size:19px;color:#B06A12}
+  .bar{height:9px;border-radius:999px;background:#F3E4C2;margin-top:7px;overflow:hidden}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,#9FD8A6,#5FBF7E);border-radius:999px;transition:width .3s}
+  .bgroup{margin:14px 0 6px;font-size:13.5px;font-weight:900;color:var(--ink-soft);display:flex;align-items:center;gap:6px}
+  .wordgrid{display:grid;gap:9px;grid-template-columns:1fr}
+  @media(min-width:560px){.wordgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(min-width:980px){.wordgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  .wcard{border:2px solid #EBD9AE;border-radius:14px;padding:10px 11px;background:#fff;display:flex;flex-direction:column;gap:4px;min-width:0}
+  .wcard.learned{background:#F3FBF4;border-color:#BFE3C8}
+  .wcard .wtop{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+  .wcard .w{font-family:var(--eng);font-size:20px;font-weight:700;color:#8A4B12;line-height:1.2;word-break:break-word}
+  .wcard.learned .w{color:#2E7A4C}
+  .wcard .note{font-size:11px;color:var(--ink-soft);margin:0}
+  .wcard .pos{font-size:10.5px;font-weight:800;color:#7A5A2A;background:#FFF3D6;border-radius:999px;padding:1px 7px;align-self:flex-start}
+  .wcard .ko{font-size:14px;font-weight:800;margin:0}
+  .wcard .ex{font-family:var(--eng);font-size:12.5px;line-height:1.45;color:#6B543C;margin:0}
+  .wcard .meta{font-size:11px;color:#A08D76;margin:0}
+  .wcard .wbtns{display:flex;gap:6px;margin-top:auto;padding-top:4px;flex-wrap:wrap}
+
+  .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;font-size:14px;font-weight:700;padding:11px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s, transform .2s;z-index:99;max-width:86vw;text-align:center}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .foot{text-align:center;font-size:12px;color:#B0A695;padding:6px 0 14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <div class="mascot" aria-hidden="true"><img src="assets/ebi-tempura.png" alt=""></div>
+    <div>
+      <h1>용우의 영어 일기장 ✏️</h1>
+      <p class="sub">새우튀김이랑 같이 — 영어로 말하면 받아 적고, 고쳐 주고, 들려줘요</p>
+    </div>
+    <div class="today"><b id="todayTxt">—</b><span id="todayDay">—</span></div>
+  </div>
+
+  <nav class="tabs" id="tabs">
+    <button class="tab on" data-view="write">✏️ 일기 쓰기</button>
+    <button class="tab" data-view="cal">📅 출석 달력</button>
+    <button class="tab" data-view="book">📚 내 단어장</button>
+  </nav>
+
+  <section class="view" id="view-write">
+  <div class="grid">
+    <!-- ══ 왼쪽: 쓰기 ══ -->
+    <div class="col-write">
+      <section class="card">
+        <h2><span class="em">🎤</span> 오늘 있었던 일을 영어로 말해 봐!</h2>
+
+        <div class="dayrow">
+          <label for="day">날짜</label>
+          <input type="date" id="day">
+          <span class="wc" id="wordCount">0 단어</span>
+        </div>
+
+        <div class="miczone">
+          <div class="mic" id="micBtn" role="button" tabindex="0" aria-label="마이크 켜기">
+            <span class="micicon">🎤</span>
+            <img class="badge" src="assets/ebi-tempura.png" alt="">
+          </div>
+          <div class="mictip">
+            <b id="micTitle">마이크를 눌러 봐!</b>
+            <p id="micSub">영어로 말하면 여기에 그대로 적혀요. 다 말했으면 다시 눌러서 멈춰요.</p>
+          </div>
+        </div>
+
+        <div class="paperwrap">
+          <textarea id="ta" lang="en" spellcheck="false" autocapitalize="sentences" autocomplete="off" placeholder="Yesterday I went to school and ... (마이크로 말해도 되고, 직접 써도 돼요)"></textarea>
+        </div>
+
+        <div class="status" id="status"></div>
+
+        <div class="btnrow">
+          <button class="primary" id="fixBtn">✨ 교정하기</button>
+          <button class="ghost" id="clearBtn">지우기</button>
+          <button class="ghost" id="sampleBtn">예시로 해보기</button>
+        </div>
+
+        <details class="help">
+          <summary>마이크가 안 될 때 (아이폰·아이패드)</summary>
+          <p style="margin:8px 0 0">
+            ① 사파리 주소창 왼쪽 <b>аА</b> 버튼 → 웹사이트 설정 → <b>마이크 «허용»</b><br>
+            ② 화면 위에 뜨는 <b>«마이크 사용 허용?»</b> 에서 «허용»을 눌러요.<br>
+            ③ 그래도 안 되면 키보드의 <b>🎙️ 받아쓰기</b> 버튼으로 말해서 적어도 똑같이 교정받을 수 있어요.<br>
+            ④ 조용한 곳에서 또박또박, 문장이 끝나면 잠깐 쉬어 주면 잘 잡혀요.
+          </p>
+        </details>
+      </section>
+    </div>
+
+    <!-- ══ 오른쪽: 결과 ══ -->
+    <div class="col-result">
+      <section class="card hide" id="result">
+        <h2><span class="em">✨</span> 첨삭 결과</h2>
+
+        <div class="diffbox">
+          <div class="difflbl"><span class="dot red"></span> 내가 쓴 글</div>
+          <div class="difftext" id="diffOrig"></div>
+          <div class="difflbl"><span class="dot green"></span> 이렇게 고쳤어요</div>
+          <div class="difftext fixed" id="diffFixed"></div>
+        </div>
+
+        <div class="speakrow">
+          <span class="lbl">🔊 듣기</span>
+          <button class="sm" id="spkSlow">🐢 느리게 0.8x</button>
+          <button class="sm" id="spkNorm">🔊 보통 1.0x</button>
+          <button class="sm ghost" id="spkStop">⏹ 멈춤</button>
+          <button class="sm ghost" id="copyBtn">📋 복사</button>
+        </div>
+
+        <div class="tips" id="tips"></div>
+
+        <div class="comment">
+          <h3>
+            <img class="av" src="assets/ebi-tempura.png" alt="" aria-hidden="true">
+            오늘의 일기 코멘트 <span class="who">새우튀김의 한마디</span>
+          </h3>
+          <p class="cmt-intro" id="cmtIntro"></p>
+          <div class="cmt good">
+            <div class="cmt-h">👍 잘한 점</div>
+            <ul id="cmtGood"></ul>
+          </div>
+          <div class="cmt next">
+            <div class="cmt-h">💡 다음엔 이렇게 해 볼까?</div>
+            <ul id="cmtNext"></ul>
+          </div>
+        </div>
+
+        <div class="vocab" id="vocabBox">
+          <h3>🍤 오늘 꼭 외울 주요 단어 3개</h3>
+          <p class="vsub" id="vocabSub">새우튀김이 오늘 일기에서 골라 봤어! 듣고 따라 읽어 봐~</p>
+          <div class="vocabgrid" id="vocabGrid"></div>
+        </div>
+
+        <div class="saverow">
+          <span class="starlbl">⭐ 오늘의 스티커</span>
+          <div class="stars" id="stars"></div>
+          <button class="save" id="saveBtn">💾 일기장에 저장</button>
+        </div>
+      </section>
+
+      <section class="card hide" id="placeholder">
+        <div style="display:flex;gap:13px;align-items:center">
+          <img src="assets/ebi-tempura.png" alt="" style="width:84px;height:84px;flex:0 0 auto;border-radius:50%;background:linear-gradient(160deg,#FFF6E0,#FFE4B4);border:2.5px solid var(--ink);padding:6px;box-sizing:border-box;object-fit:contain;display:block">
+          <div>
+            <h2 style="margin:0 0 4px"><span class="em">🌱</span> 이렇게 써 보자!</h2>
+            <p style="margin:0;font-size:14px;color:var(--ink-soft);line-height:1.6">
+              영어로 말하고 <b>✨ 교정하기</b>를 누르면<br>
+              ① 틀린 곳은 <span class="wr">빨간 취소선</span>, 고친 곳은 <span class="fx">초록색</span>으로 보여 주고<br>
+              ② 왜 고쳤는지 쉬운 말로 알려 주고<br>
+              ③ 오늘 일기의 <b>잘한 점·보완할 점</b>까지 다정하게 코멘트해 줘요.
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+  </section>
+
+  <!-- ══ 출석 달력 ══ -->
+  <section class="view hide" id="view-cal">
+    <section class="card">
+      <h2><span class="em">📅</span> 일기 출석 달력</h2>
+      <div class="calstat" id="calStat"></div>
+      <div class="calhead">
+        <button class="sm navbtn" id="calPrev" aria-label="이전 달">‹</button>
+        <span class="mtitle" id="calTitle">—</span>
+        <button class="sm navbtn" id="calNext" aria-label="다음 달">›</button>
+        <button class="sm ghost" id="calTodayBtn">오늘</button>
+      </div>
+      <div class="calwd"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+      <div class="calgrid" id="calGrid"></div>
+      <p class="calhint">🍤 도장이 찍힌 날을 누르면 그날 쓴 일기를 볼 수 있어요.</p>
+    </section>
+
+    <section class="card">
+      <h2><span class="em">📖</span> 이 달의 일기 <span id="entryCount" style="font-size:13px;color:var(--ink-soft);font-weight:700"></span></h2>
+      <div class="daydetail" id="dayDetail"></div>
+      <div class="entries" id="entries"></div>
+    </section>
+  </section>
+
+  <!-- ══ 내 단어장 ══ -->
+  <section class="view hide" id="view-book">
+    <section class="card">
+      <h2><span class="em">📚</span> 내 단어장 <span style="font-size:13px;color:var(--ink-soft);font-weight:700">그동안 모은 단어</span></h2>
+      <div class="bookbar" id="bookBar"></div>
+      <div id="bookList"></div>
+    </section>
+  </section>
+
+  <p class="foot">용우 전용 · 새우튀김 영어 일기장 · 모든 기록은 이 기기에만 저장돼요</p>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ══════════════════════════════════════════════════════════════
+   용우 영어 일기 교정 엔진  (외부 API 없이 브라우저 안에서 동작)
+   ══════════════════════════════════════════════════════════════ */
+/* ==ENGINE-START== */
+var DiaryEngine = (function () {
+  'use strict';
+
+  /* ── 불규칙 동사 (60개) ── */
+  var IRREG = {
+    go:'went', eat:'ate', see:'saw', have:'had', do:'did', make:'made', take:'took',
+    come:'came', get:'got', run:'ran', swim:'swam', ride:'rode', write:'wrote',
+    buy:'bought', bring:'brought', think:'thought', teach:'taught', catch:'caught',
+    find:'found', say:'said', tell:'told', feel:'felt', sleep:'slept', keep:'kept',
+    leave:'left', meet:'met', sit:'sat', stand:'stood', sing:'sang', drink:'drank',
+    give:'gave', know:'knew', begin:'began', become:'became', fly:'flew', draw:'drew',
+    fall:'fell', forget:'forgot', speak:'spoke', break:'broke', wake:'woke',
+    wear:'wore', win:'won', lose:'lost', send:'sent', spend:'spent', build:'built',
+    drive:'drove', choose:'chose', blow:'blew', grow:'grew', throw:'threw',
+    hear:'heard', pay:'paid', sell:'sold', hold:'held', mean:'meant',
+    hide:'hid', lend:'lent', bite:'bit', feed:'fed', fight:'fought', hang:'hung',
+    lead:'led', rise:'rose', shake:'shook'
+  };
+
+  /* 받침이 하나 더 붙는 규칙동사 */
+  var DOUBLE = ['stop','plan','drop','hop','skip','clap','shop','hug','pat','rub','grab',
+                'jog','chat','nod','slip','trip','wrap','snap','step','beg','fit','pin',
+                'pop','sip','tip','tap','bump','drum','mop','spot','plug','chop','grip'];
+
+  var REG = {};
+  ['play','study','watch','walk','cook','clean','help','visit','call','talk','learn',
+   'listen','look','want','need','like','love','hate','enjoy','finish','start','stop',
+   'plan','cry','try','carry','worry','dance','jump','climb','laugh','smile','brush',
+   'wash','use','open','close','push','pull','ask','answer','work','live','move',
+   'travel','arrive','return','stay','turn','change','practice','exercise','rest',
+   'shop','borrow','paint','print','copy','rain','snow','happen','remember','thank',
+   'pick','kick','mix','bake','taste','sound','wait','tickle','hug','kiss','share',
+   'invite','join','follow','hurry','relax','scream','shout','whisper','count','hope',
+   'miss','wish','knock','wave','point','check','fix','carry','deliver','collect','dream'
+  ].forEach(function (v) { REG[v] = 1; });
+
+  var STATIVE = { like:1, love:1, hate:1, want:1, need:1, know:1, think:1, hope:1,
+                  miss:1, wish:1, remember:1, understand:1, believe:1, prefer:1 };
+
+  var DOUBLE_SET = {};
+  DOUBLE.forEach(function (w) { DOUBLE_SET[w] = 1; });
+
+  function regPast(w) {
+    w = String(w).toLowerCase();
+    if (DOUBLE_SET[w]) return w + w.slice(-1) + 'ed';
+    if (/e$/.test(w)) return w + 'd';
+    if (/[^aeiou]y$/.test(w)) return w.slice(0, -1) + 'ied';
+    return w + 'ed';
+  }
+
+  var PAST2BASE = {};
+  Object.keys(IRREG).forEach(function (k) {
+    if (IRREG[k] !== k && !PAST2BASE[IRREG[k]]) PAST2BASE[IRREG[k]] = k;
+  });
+  var PAST_SET = {};
+  Object.keys(IRREG).forEach(function (k) { if (IRREG[k] !== k) PAST_SET[IRREG[k]] = 1; });
+  Object.keys(REG).forEach(function (k) { PAST_SET[regPast(k)] = 1; });
+  ['was','were','had','did'].forEach(function (w) { PAST_SET[w] = 1; });
+  var REG2BASE = {};
+  Object.keys(REG).forEach(function (k) { if (!PAST2BASE[regPast(k)]) REG2BASE[regPast(k)] = k; });
+
+  /* ── 채팅·줄임말 → 정식 표기 ── */
+  var SPEAK = {
+    im:"I'm", dont:"don't", cant:"can't", didnt:"didn't", doesnt:"doesn't", isnt:"isn't",
+    wasnt:"wasn't", arent:"aren't", werent:"weren't", wont:"won't", couldnt:"couldn't",
+    shouldnt:"shouldn't", wouldnt:"wouldn't", havnt:"haven't", hasnt:"hasn't",
+    thats:"that's", wanna:"want to", gonna:"going to", gotta:"have to",
+    kinda:"kind of", u:"you", ur:"your", plz:"please", thx:"thanks",
+    bc:"because", bcz:"because", becuz:"because", becuase:"because", beacuse:"because",
+    cuz:"because", coz:"because", ok:"okay"
+  };
+
+  /* ── 동사원형 뒤에 오면 활용하지 않는 말들 ── */
+  var BLOCK = {};
+  ['to','can','could','will','would','shall','should','must','may','might','do','does',
+   'did',"don't","doesn't","didn't",'not','never','please','let','cannot','gonna',
+   'wanna','gotta',"isn't","aren't","wasn't","weren't","won't","can't","couldn't",
+   'a','an','the','my','your','his','her','its','our','their','this','that','these',
+   'those','some','any','many','much','no','every','each','another','two','three',
+   'four','five'
+  ].forEach(function (w) { BLOCK[w] = 1; });
+
+  var FUNC = {};
+  ['and','but','or','so','that','because','when','if','than','as','to','of','in','on',
+   'at','for','with','from','by','about','like','very','really','then','also','just',
+   'my','your','his','her','its','our','their','me','him','us','them','you','this',
+   'these','those','there','here','all','both','only','too','again','still','even',
+   'after','before','while','until','since','although','though','however','well',
+   'yesterday','today','tomorrow','last','next','night','morning','evening','afternoon',
+   'monday','tuesday','wednesday','thursday','friday','saturday','sunday'
+  ].forEach(function (w) { FUNC[w] = 1; });
+
+  var PROPER = {};
+  ['monday','tuesday','wednesday','thursday','friday','saturday','sunday',
+   'january','february','march','april','may','june','july','august','september',
+   'october','november','december','english','korean','korea','seoul','incheon',
+   'bupyeong','japan','japanese','china','chinese','america','american','yongwoo',
+   'chiikawa','usagi','hachiware','christmas','santa','halloween','easter'
+  ].forEach(function (w) { PROPER[w] = 1; });
+
+  var EMOTION = ['happy','glad','fun','funny','sad','tired','excited','delicious',
+                 'yummy','good','great','best','boring','angry','scared','proud',
+                 'thankful','thanks','love','like','amazing','wonderful','surprised',
+                 'nervous','lonely','hungry','sleepy','cold','hot'];
+
+  var CONNECT = {};
+  ['and','but','because','then','after','before','so','also','finally','first','next',
+   'when','while','if'].forEach(function (w) { CONNECT[w] = 1; });
+
+  var NOUN = {};
+  ['book','pencil','pen','eraser','apple','banana','orange','grape','egg','cookie',
+   'candy','cake','friend','toy','dog','cat','bird','ball','doll','car','bike','tree',
+   'flower','sandwich','hamburger','picture','story','song','game','gift','present',
+   'sticker','star','shoe','sock','shirt','hat','bag','chair','desk','class','day',
+   'hour','minute','question','page','word','sentence','movie','box','child','man',
+   'woman','person','kite','balloon','crayon','notebook','card','letter','cup','bottle',
+   'snack','cracker','grape','peach','strawberry','tomato','potato','carrot'
+  ].forEach(function (w) { NOUN[w] = 1; });
+
+  var PLURAL_IRR = { child:'children', man:'men', woman:'women', person:'people',
+                     foot:'feet', tooth:'teeth', mouse:'mice', fish:'fish' };
+
+  /* ── 오늘의 주요 단어 사전 (초4 눈높이) ──
+     [원형, 뜻, 품사, 예문, 과거형] */
+  var VOCAB = {};
+  [
+    ['go','가다','동사','I went to school with my friend.','went'],
+    ['eat','먹다','동사','I ate pizza for lunch.','ate'],
+    ['play','놀다, (운동을) 하다','동사','I played soccer with my friends.','played'],
+    ['study','공부하다','동사','I studied English for an hour.','studied'],
+    ['watch','(영상을) 보다','동사','I watched a movie with my family.','watched'],
+    ['walk','걷다','동사','I walked to the park.','walked'],
+    ['cook','요리하다','동사','My mom cooked dinner.','cooked'],
+    ['clean','청소하다','동사','I cleaned my room.','cleaned'],
+    ['help','돕다','동사','I helped my mom.','helped'],
+    ['visit','방문하다','동사','We visited my grandma.','visited'],
+    ['call','전화하다','동사','I called my friend.','called'],
+    ['talk','이야기하다','동사','I talked with my friend.','talked'],
+    ['learn','배우다','동사','I learned a new song.','learned'],
+    ['listen','듣다','동사','I listened to music.','listened'],
+    ['look','보다, 바라보다','동사','I looked at the stars.','looked'],
+    ['want','원하다','동사','I wanted to eat ice cream.','wanted'],
+    ['need','필요하다','동사','I needed a pencil.','needed'],
+    ['like','좋아하다','동사','I liked the movie very much.','liked'],
+    ['love','사랑하다, 아주 좋아하다','동사','I loved the cake.','loved'],
+    ['enjoy','즐기다','동사','I enjoyed the trip.','enjoyed'],
+    ['finish','끝내다','동사','I finished my homework.','finished'],
+    ['start','시작하다','동사','The class started at nine.','started'],
+    ['stop','멈추다','동사','The rain stopped.','stopped'],
+    ['plan','계획하다','동사','We planned a picnic.','planned'],
+    ['cry','울다','동사','The baby cried.','cried'],
+    ['try','해 보다','동사','I tried to ride a bike.','tried'],
+    ['dance','춤추다','동사','We danced at the party.','danced'],
+    ['jump','뛰어오르다, 뛰다','동사','I jumped in the pool.','jumped'],
+    ['climb','오르다','동사','I climbed the mountain.','climbed'],
+    ['laugh','웃다','동사','We laughed a lot.','laughed'],
+    ['smile','미소 짓다','동사','My teacher smiled.','smiled'],
+    ['brush','(이를) 닦다','동사','I brushed my teeth.','brushed'],
+    ['wash','씻다','동사','I washed my hands.','washed'],
+    ['use','사용하다','동사','I used my tablet.','used'],
+    ['open','열다','동사','I opened the present.','opened'],
+    ['close','닫다','동사','I closed the door.','closed'],
+    ['push','밀다','동사','I pushed the cart.','pushed'],
+    ['pull','당기다','동사','I pulled the rope.','pulled'],
+    ['ask','묻다','동사','I asked my teacher.','asked'],
+    ['answer','대답하다','동사','I answered the question.','answered'],
+    ['work','일하다','동사','My dad worked late.','worked'],
+    ['live','살다','동사','We lived in Incheon.','lived'],
+    ['move','움직이다, 이사하다','동사','We moved to a new house.','moved'],
+    ['travel','여행하다','동사','We traveled to Jeju.','traveled'],
+    ['arrive','도착하다','동사','We arrived at school.','arrived'],
+    ['return','돌려주다, 돌아오다','동사','I returned the book.','returned'],
+    ['stay','머무르다','동사','I stayed at home.','stayed'],
+    ['turn','돌다, 돌리다','동사','I turned off the light.','turned'],
+    ['change','바꾸다','동사','I changed my clothes.','changed'],
+    ['practice','연습하다','동사','I practiced the piano.','practiced'],
+    ['rest','쉬다','동사','I rested on the sofa.','rested'],
+    ['meet','만나다','동사','I met my friend at the park.','met'],
+    ['see','보다','동사','I saw a big dinosaur.','saw'],
+    ['make','만들다','동사','I made a snowman.','made'],
+    ['take','가져가다, 잡다','동사','I took a picture.','took'],
+    ['come','오다','동사','My aunt came to my house.','came'],
+    ['get','받다, 얻다','동사','I got a present.','got'],
+    ['run','달리다','동사','I ran in the playground.','ran'],
+    ['swim','수영하다','동사','I swam in the pool.','swam'],
+    ['ride','(탈것을) 타다','동사','I rode my bike.','rode'],
+    ['write','쓰다','동사','I wrote a letter.','wrote'],
+    ['buy','사다','동사','We bought some fruit.','bought'],
+    ['bring','가져오다','동사','I brought my umbrella.','brought'],
+    ['think','생각하다','동사','I thought it was fun.','thought'],
+    ['teach','가르치다','동사','My mom taught me.','taught'],
+    ['catch','잡다','동사','I caught the ball.','caught'],
+    ['find','찾다, 발견하다','동사','I found my sock.','found'],
+    ['say','말하다','동사','My mom said OK.','said'],
+    ['tell','(이야기를) 해 주다','동사','I told my friend a story.','told'],
+    ['feel','느끼다','동사','I felt happy.','felt'],
+    ['sleep','자다','동사','I slept at ten.','slept'],
+    ['keep','지키다, 보관하다','동사','I kept my promise.','kept'],
+    ['leave','떠나다','동사','We left the house early.','left'],
+    ['sit','앉다','동사','I sat next to my friend.','sat'],
+    ['stand','서다','동사','I stood in line.','stood'],
+    ['sing','노래하다','동사','We sang a song.','sang'],
+    ['drink','마시다','동사','I drank milk.','drank'],
+    ['give','주다','동사','I gave her a flower.','gave'],
+    ['know','알다','동사','I knew the answer.','knew'],
+    ['begin','시작되다','동사','The movie began at seven.','began'],
+    ['fly','날다','동사','The bird flew away.','flew'],
+    ['draw','그리다','동사','I drew a picture.','drew'],
+    ['fall','넘어지다','동사','I fell on the ice.','fell'],
+    ['forget','잊다','동사','I forgot my homework.','forgot'],
+    ['speak','말하다','동사','I spoke in English.','spoke'],
+    ['break','깨다, 부수다','동사','I broke the cup.','broke'],
+    ['wake','깨다, 일어나다','동사','I woke up at seven.','woke'],
+    ['wear','입다','동사','I wore a new shirt.','wore'],
+    ['win','이기다','동사','Our team won the game.','won'],
+    ['lose','잃다, 지다','동사','I lost my pencil case.','lost'],
+    ['send','보내다','동사','I sent a picture.','sent'],
+    ['spend','(시간을) 보내다','동사','I spent time with my family.','spent'],
+    ['build','짓다','동사','We built a sand castle.','built'],
+    ['drive','운전하다','동사','My dad drove the car.','drove'],
+    ['choose','고르다','동사','I chose the blue one.','chose'],
+    ['grow','자라다','동사','The plant grew.','grew'],
+    ['throw','던지다','동사','I threw the ball.','threw'],
+    ['hear','듣다, 들리다','동사','I heard a sound.','heard'],
+    ['pay','내다','동사','I paid for the candy.','paid'],
+    ['sell','팔다','동사','We sold old toys.','sold'],
+    ['hold','잡다, 들다','동사','I held my mom\'s hand.','held'],
+    ['dream','꿈꾸다','동사','I dreamed about a dinosaur.','dreamed'],
+    ['invite','초대하다','동사','I invited my friends.','invited'],
+    ['share','나누다','동사','I shared my snack.','shared'],
+    ['wait','기다리다','동사','I waited for the bus.','waited'],
+    /* 형용사 */
+    ['happy','행복한, 기쁜','형용사','I was happy because I got a present.'],
+    ['sad','슬픈','형용사','I felt sad when it rained.'],
+    ['fun','재미있는','형용사','The game was fun.'],
+    ['funny','웃긴','형용사','The cartoon was funny.'],
+    ['tired','피곤한','형용사','I was tired after school.'],
+    ['excited','신난, 들뜬','형용사','I was excited about the trip.'],
+    ['delicious','맛있는','형용사','The pizza was delicious.'],
+    ['yummy','맛있는','형용사','The cake was yummy.'],
+    ['good','좋은','형용사','The weather was good.'],
+    ['great','아주 좋은, 멋진','형용사','We had a great day.'],
+    ['best','가장 좋은','형용사','It was the best day.'],
+    ['boring','지루한','형용사','The movie was boring.'],
+    ['angry','화난','형용사','My brother was angry.'],
+    ['scared','무서운, 무서워하는','형용사','I was scared of the dog.'],
+    ['proud','자랑스러운','형용사','I was proud of myself.'],
+    ['hungry','배고픈','형용사','I was hungry after the game.'],
+    ['sleepy','졸린','형용사','I was sleepy at night.'],
+    ['cold','추운, 차가운','형용사','It was cold yesterday.'],
+    ['hot','더운, 뜨거운','형용사','It was hot in the sun.'],
+    ['beautiful','아름다운','형용사','The sky was beautiful.'],
+    ['amazing','놀라운, 멋진','형용사','The show was amazing.'],
+    ['wonderful','멋진','형용사','We had a wonderful time.'],
+    ['surprised','놀란','형용사','I was surprised by the gift.'],
+    ['nervous','긴장한','형용사','I was nervous before the test.'],
+    ['lonely','외로운','형용사','I felt lonely at first.'],
+    ['kind','친절한','형용사','My friend was kind to me.'],
+    ['busy','바쁜','형용사','My mom was busy.'],
+    ['easy','쉬운','형용사','The homework was easy.'],
+    ['hard','어려운, 힘든','형용사','The test was hard.'],
+    ['interesting','재미있는, 흥미로운','형용사','The book was interesting.'],
+    ['scary','무서운','형용사','The movie was scary.'],
+    ['cute','귀여운','형용사','My dog is very cute.'],
+    ['pretty','예쁜','형용사','The flowers were pretty.'],
+    ['big','큰','형용사','I saw a big dinosaur.'],
+    ['small','작은','형용사','The puppy was small.'],
+    ['strong','힘센','형용사','My dad is strong.'],
+    ['warm','따뜻한','형용사','The sun was warm.'],
+    ['quiet','조용한','형용사','The library was quiet.'],
+    ['noisy','시끄러운','형용사','The playground was noisy.'],
+    ['bright','밝은','형용사','The moon was bright.'],
+    /* 명사 */
+    ['school','학교','명사','I went to school by bus.'],
+    ['friend','친구','명사','I played with my friend.'],
+    ['family','가족','명사','I had dinner with my family.'],
+    ['mom','엄마','명사','My mom cooked dinner.'],
+    ['dad','아빠','명사','My dad drove the car.'],
+    ['brother','형, 오빠, 남동생','명사','My brother played with me.'],
+    ['sister','누나, 언니, 여동생','명사','My sister read a book.'],
+    ['dog','개','명사','My dog ran in the park.'],
+    ['cat','고양이','명사','The cat slept on the sofa.'],
+    ['park','공원','명사','We went to the park.'],
+    ['zoo','동물원','명사','I saw a lion at the zoo.'],
+    ['movie','영화','명사','We watched a movie.'],
+    ['pizza','피자','명사','I ate pizza for lunch.'],
+    ['cake','케이크','명사','We ate birthday cake.'],
+    ['cookie','쿠키','명사','I baked cookies.'],
+    ['water','물','명사','I drank cold water.'],
+    ['milk','우유','명사','I drank milk in the morning.'],
+    ['book','책','명사','I read a book.'],
+    ['game','게임, 시합','명사','I played a game with my dad.'],
+    ['soccer','축구','명사','I played soccer after school.'],
+    ['snowman','눈사람','명사','I made a snowman with my dad.'],
+    ['present','선물','명사','I got a present.'],
+    ['birthday','생일','명사','It was my birthday.'],
+    ['weather','날씨','명사','The weather was cold.'],
+    ['homework','숙제','명사','I did my homework.'],
+    ['class','수업, 반','명사','The class was fun.'],
+    ['teacher','선생님','명사','My teacher smiled.'],
+    ['bus','버스','명사','I rode the bus.'],
+    ['market','시장, 마트','명사','We went to the market.'],
+    ['beach','바닷가','명사','We went to the beach.'],
+    ['mountain','산','명사','We climbed the mountain.'],
+    ['flower','꽃','명사','The flowers were pretty.'],
+    ['tree','나무','명사','The trees were green.'],
+    ['rain','비','명사','The rain stopped.'],
+    ['snow','눈','명사','The snow was white.'],
+    ['sun','해, 태양','명사','The sun was bright.'],
+    ['star','별','명사','I saw many stars.'],
+    /* 보충용 필수 표현 */
+    ['because','왜냐하면','접속사','I was happy because I got a present.'],
+    ['yesterday','어제','부사','Yesterday I went to the park.'],
+    ['together','함께','부사','We played together.'],
+    ['always','항상','부사','I always brush my teeth.'],
+    ['sometimes','가끔','부사','Sometimes I walk to school.'],
+    ['finally','마침내, 드디어','부사','Finally, I finished my homework.'],
+    ['again','다시','부사','I want to go again.'],
+    ['early','일찍','부사','I woke up early.'],
+    ['late','늦게','부사','I slept late.'],
+    ['later','나중에','부사','Later, we ate dinner.']
+  ].forEach(function (r) {
+    VOCAB[r[0]] = { ko: r[1], pos: r[2], ex: r[3], past: r[4] || null };
+  });
+
+  var FILLER = ['because','delicious','together','yesterday','excited','friend','practice',
+                'always','finally','proud','weather','again'];
+
+  function pickVocab(tokens, corrected) {
+    var seen = {}, list = [];
+    for (var i = 0; i < tokens.length; i++) {
+      var t = tokens[i];
+      if (t.del || !t.t) continue;
+      var l = String(t.t).toLowerCase();
+      if (!/^[a-z]+$/.test(l)) continue;
+      var base = null, isPast = false;
+      if (PAST2BASE[l] && VOCAB[PAST2BASE[l]]) { base = PAST2BASE[l]; isPast = true; }
+      else if (REG2BASE[l] && VOCAB[REG2BASE[l]]) { base = REG2BASE[l]; isPast = true; }
+      else if (VOCAB[l]) base = l;
+      if (!base || seen[base]) continue;
+      seen[base] = 1;
+      var v = VOCAB[base];
+      var head = isPast ? l : base;
+      var note = isPast ? ('원형: ' + base) : null;
+      var pos = v.pos + (isPast ? ' 과거형' : '');
+      var inDiary = '';
+      var sents = String(corrected).match(/[^.!?]+[.!?]*/g) || [];
+      for (var s = 0; s < sents.length; s++) {
+        if (new RegExp('\\b' + head + '\\b', 'i').test(sents[s])) { inDiary = sents[s].trim(); break; }
+      }
+      var group = isPast && IRREG[base] ? 0 : (isPast ? 1 : (v.pos === '형용사' ? 2 : (v.pos === '명사' ? 3 : 4)));
+      list.push({ base: base, head: head, note: note, pos: pos, ko: v.ko, ex: v.ex,
+                  inDiary: inDiary, group: group });
+    }
+
+    var picked = [], used = {};
+    function takeFrom(g) {
+      for (var i = 0; i < list.length; i++) {
+        if (list[i].group === g && !used[list[i].base]) {
+          used[list[i].base] = 1; picked.push(list[i]); return true;
+        }
+      }
+      return false;
+    }
+    /* 과거형 동사 → 형용사 → 명사 → 남은 것 순서로 하나씩 */
+    takeFrom(0) || takeFrom(1);
+    takeFrom(2);
+    takeFrom(3);
+    var gs = [0, 1, 4, 2, 3];
+    for (var k = 0; k < gs.length && picked.length < 3; k++) takeFrom(gs[k]);
+
+    /* 짧은 일기면 초4 필수 단어로 채우기 (돌아가면서 골라 지겹지 않게) */
+    var off = (tokens.length + corrected.length) % FILLER.length;
+    for (var fi = 0; fi < FILLER.length * 2 && picked.length < 3; fi++) {
+      var fb = FILLER[(off + fi) % FILLER.length];
+      if (used[fb] || !VOCAB[fb]) continue;
+      used[fb] = 1;
+      var fv = VOCAB[fb];
+      picked.push({ base: fb, head: fb, note: null, pos: fv.pos, ko: fv.ko, ex: fv.ex,
+                    inDiary: '', group: 9, added: true });
+    }
+
+    return picked.slice(0, 3);
+  }
+
+  function pluralOf(w) {
+    var l = w.toLowerCase();
+    if (PLURAL_IRR[l]) return PLURAL_IRR[l];
+    if (/(s|x|ch|sh|z)$/.test(l)) return l + 'es';
+    if (/[^aeiou]y$/.test(l)) return l.slice(0, -1) + 'ies';
+    return l + 's';
+  }
+
+  function cap(w) { return w.charAt(0).toUpperCase() + w.slice(1); }
+  function cop(w) { return /[aeiouy]$/i.test(String(w)) ? '예요' : '이에요'; }
+  function matchCase(orig, next) {
+    if (!next) return next;
+    if (/^[A-Z]/.test(orig) && /^[a-z]/.test(next)) return cap(next);
+    return next;
+  }
+  function low(t) { return t ? String(t.t).toLowerCase() : ''; }
+
+  function tokenize(s) {
+    var out = [], re = /[A-Za-z]+(?:'[A-Za-z]+)?|\d+|[^\s]/g, m;
+    while ((m = re.exec(s))) out.push({ o: m[0], t: m[0], r: null, del: false, ins: false });
+    return out;
+  }
+  function splitSentences(text) {
+    var parts = String(text).replace(/\s+/g, ' ').trim().match(/[^.!?]+[.!?]*/g) || [];
+    return parts.map(function (p) { return p.trim(); }).filter(Boolean);
+  }
+  function prevKept(toks, i) { for (var j = i - 1; j >= 0; j--) if (!toks[j].del) return toks[j]; return null; }
+  function nextKept(toks, i) { for (var j = i + 1; j < toks.length; j++) if (!toks[j].del) return toks[j]; return null; }
+  function mark(tok, reason) { if (!tok.r) tok.r = reason; }
+  function setTok(tok, text, reason) { tok.t = text; mark(tok, reason); }
+  function delTok(tok, reason) { tok.del = true; mark(tok, reason); }
+
+  function baseForm(w) {
+    var l = String(w).toLowerCase();
+    if (IRREG[l]) return l;
+    if (l === 'has') return 'have';
+    if (l === 'does') return 'do';
+    if (REG[l]) return l;
+    var b;
+    if (/ies$/.test(l)) { b = l.slice(0, -3) + 'y'; if (REG[b]) return b; }
+    if (/es$/.test(l)) { b = l.slice(0, -2); if (REG[b] || IRREG[b]) return b; }
+    if (/s$/.test(l) && !/ss$/.test(l)) { b = l.slice(0, -1); if (REG[b] || IRREG[b]) return b; }
+    return null;
+  }
+
+  /* ── 한 문장 처리 ── */
+  function processSentence(sentenceText, ctx) {
+    var toks = tokenize(sentenceText);
+    var sentLow = ' ' + sentenceText.toLowerCase().replace(/\s+/g, ' ') + ' ';
+    var isQuestion = /^\s*(do|does|did|is|are|am|was|were|can|will|what|where|when|who|why|how|which)\b/i.test(sentenceText);
+    var presentMark = /\b(every\s?day|everyday|every\s+(morning|night|week|weekend|month|year)|usually|always|often|sometimes|never|tomorrow|next\s+(week|month|year|time)|now|these\s+days|on\s+weekends)\b/.test(sentLow);
+    var pastMark = /\b(yesterday|last\s+(night|week|weekend|month|year|time)|ago|this\s+(morning|afternoon|evening)|that\s+day|just\s+now|on\s+(monday|tuesday|wednesday|thursday|friday|saturday|sunday))\b/.test(sentLow);
+    var pastMode = !isQuestion && !presentMark;
+    var beGuard = /\b(name is|is my name|i am \d+|\d+\s+years? old|this is my|here is)\b/.test(sentLow);
+    var i, t, l, p, n, lp, ln, base, form;
+
+    /* 1) 줄임말·채팅 표기 바로잡기 */
+    for (i = 0; i < toks.length; i++) {
+      l = low(toks[i]);
+      if (SPEAK[l]) {
+        setTok(toks[i], matchCase(toks[i].t, SPEAK[l]),
+          "채팅에서 쓰는 줄임말은 일기장에서는 정식 단어로 써요. (" + l + " → " + SPEAK[l] + ")");
+      }
+    }
+
+    /* 2) be동사 + 동사원형 ("I am go") → be동사 지우기 */
+    for (i = 0; i < toks.length; i++) {
+      t = toks[i]; if (t.del) continue;
+      l = low(t);
+      if (l !== 'am' && l !== 'is' && l !== 'are') continue;
+      n = nextKept(toks, i); if (!n) continue;
+      ln = low(n);
+      if (ln === 'going' || /ing$/.test(ln)) continue;
+      base = baseForm(ln);
+      if (base && !STATIVE[base]) {
+        delTok(t, "'~해요/~했다'는 be동사 없이 동사만 써요. I go / I went 처럼요.");
+      }
+    }
+
+    /* 3) very like → really like */
+    for (i = 0; i < toks.length; i++) {
+      t = toks[i]; if (t.del) continue;
+      if (low(t) !== 'very') continue;
+      n = nextKept(toks, i); if (!n) continue;
+      ln = low(n);
+      if (ln !== 'like' && ln !== 'love' && ln !== 'want' && ln !== 'enjoy') continue;
+      p = prevKept(toks, i);
+      if (p && (low(p) === 'am' || low(p) === 'is' || low(p) === 'are')) {
+        delTok(p, "'아주 좋아해'는 be동사 없이 really like라고 해요.");
+      }
+      setTok(t, 'really', "'아주 좋아해'는 very like가 아니라 really like라고 해요.");
+    }
+
+    /* 4) did / didn't 뒤에는 동사원형 */
+    for (i = 0; i < toks.length; i++) {
+      t = toks[i]; if (t.del) continue;
+      l = low(t);
+      if (!PAST_SET[l]) continue;
+      p = prevKept(toks, i); if (!p) continue;
+      lp = low(p);
+      var aux = (lp === 'did' || lp === "didn't" || lp === 'does' || lp === "doesn't" ||
+                 lp === 'do' || lp === "don't" || lp === 'didnt' || lp === 'dont');
+      if (!aux && lp === 'not') {
+        var pp = prevKept(toks, toks.indexOf(p));
+        var lpp = pp ? low(pp) : '';
+        aux = (lpp === 'did' || lpp === 'do' || lpp === 'does');
+      }
+      if (!aux) continue;
+      base = PAST2BASE[l];
+      if (base) setTok(t, matchCase(t.t, base), "'didn't' 뒤에는 동사원형을 써요. didn't go 처럼요!");
+    }
+
+    /* 5) there have → there are (시제 변환보다 먼저) */
+    for (i = 0; i < toks.length; i++) {
+      t = toks[i]; if (t.del || low(t) !== 'there') continue;
+      n = nextKept(toks, i); if (!n) continue;
+      ln = low(n);
+      if (ln === 'have' || ln === 'has')
+        setTok(n, matchCase(n.t, 'are'), "'~이 있다'는 There is / There are로 시작해요. There are many trees!");
+    }
+
+    /* 6) 과거 시제 (일기 기본) */
+    if (pastMode) {
+      for (i = 0; i < toks.length; i++) {
+        t = toks[i]; if (t.del) continue;
+        l = low(t);
+        if (!/^[a-z]+$/.test(l)) continue;
+        if (l === 'was' || l === 'were') { ctx.pastVerbs++; continue; }
+        if (l === 'am' || l === 'is' || l === 'are') continue;
+        if (PAST_SET[l]) { ctx.pastVerbs++; continue; }
+        p = prevKept(toks, i); lp = p ? low(p) : '';
+        var lpLast = lp.indexOf(' ') >= 0 ? lp.split(' ').pop() : lp;
+        if (BLOCK[lp] || BLOCK[lpLast]) continue;
+        base = baseForm(l);
+        if (!base) continue;
+        if (STATIVE[base] && !pastMark) continue;
+        if (base === 'have' && !pastMark) continue;
+        form = IRREG[base] ? IRREG[base] : regPast(base);
+        if (form === l) continue;
+        setTok(t, matchCase(t.t, form), IRREG[base]
+          ? "'" + base + "'의 과거형은 '" + form + "'" + cop(form) + ". 어제 일이니까 과거형으로 써요!"
+          : "어제 일이니까 '" + base + "'에 -ed를 붙여 '" + form + "'처럼 써요.");
+        ctx.pastVerbs++;
+      }
+    }
+
+    /* 7) be동사 시제·주어 맞추기 */
+    for (i = 0; i < toks.length; i++) {
+      t = toks[i]; if (t.del) continue;
+      l = low(t);
+      if (l !== 'am' && l !== 'is' && l !== 'are' && l !== 'was' && l !== 'were') continue;
+      if (beGuard) continue;
+      p = prevKept(toks, i); lp = p ? low(p) : '';
+      /* 주어와 be동사 맞추기는 시제와 상관없이 */
+      if (l === 'was' && (lp === 'we' || lp === 'they' || lp === 'you')) {
+        setTok(t, matchCase(t.t, 'were'), "주어가 we/they/you면 were를 써요.");
+        continue;
+      }
+      if (l === 'were' && (lp === 'i' || lp === 'he' || lp === 'she' || lp === 'it')) {
+        setTok(t, matchCase(t.t, 'was'), "주어가 I/he/she/it이면 was를 써요.");
+        continue;
+      }
+      if (pastMode) {
+        if (l === 'am' || l === 'is') {
+          n = nextKept(toks, i);
+          if (n && /^going$/i.test(low(n))) continue;
+          setTok(t, matchCase(t.t, 'was'), "'" + l + "'의 과거형은 'was'" + cop('was') + ". (are → were)");
+        } else if (l === 'are') {
+          setTok(t, matchCase(t.t, 'were'), "'are'의 과거형은 'were'" + cop('were') + ".");
+        }
+      } else if (l === 'are' && lp === 'i') {
+        setTok(t, 'am', "주어가 I면 am을 써요.");
+      }
+    }
+
+    /* 7) have / has */
+    if (!pastMode) {
+      for (i = 0; i < toks.length; i++) {
+        t = toks[i]; if (t.del || low(t) !== 'have') continue;
+        p = prevKept(toks, i); lp = p ? low(p) : '';
+        if (lp === 'he' || lp === 'she' || lp === 'it')
+          setTok(t, matchCase(t.t, 'has'), "he/she/it 뒤에서는 have가 has로 바뀌어요.");
+      }
+    }
+
+    /* 8) go to home → go home */
+    for (i = 0; i < toks.length; i++) {
+      t = toks[i]; if (t.del || low(t) !== 'to') continue;
+      n = nextKept(toks, i); if (!n || low(n) !== 'home') continue;
+      delTok(t, "home은 '집으로'라는 뜻이 이미 들어 있어요. to를 붙이지 않아요. → go home!");
+    }
+
+    /* 9) in/on/at + yesterday 같은 시간 표현 */
+    for (i = 0; i < toks.length; i++) {
+      t = toks[i]; if (t.del) continue;
+      l = low(t);
+      if (l !== 'in' && l !== 'on' && l !== 'at') continue;
+      n = nextKept(toks, i); if (!n) continue;
+      ln = low(n);
+      var nn = nextKept(toks, toks.indexOf(n));
+      var timeOk = (ln === 'yesterday') ||
+                   (ln === 'last' && nn && /^(night|week|weekend|month|year)$/.test(low(nn))) ||
+                   (ln === 'this' && nn && /^(morning|afternoon|evening)$/.test(low(nn)));
+      if (timeOk) delTok(t, "yesterday / last night만 써도 '어제'라는 뜻이에요. 앞에 in·on·at을 붙이지 않아요.");
+    }
+
+    /* 10) a / an */
+    for (i = 0; i < toks.length; i++) {
+      t = toks[i]; if (t.del) continue;
+      l = low(t);
+      if (l !== 'a' && l !== 'an') continue;
+      n = nextKept(toks, i); if (!n) continue;
+      ln = low(n);
+      if (!/^[a-z]/.test(ln)) continue;
+      var vowelish = /^[aeiou]/.test(ln) && !/^(uni|use|usu|user|utensil|euro|one|once|ewe)/.test(ln);
+      var hSilent = /^(hour|honest|honor|honour|heir)/.test(ln);
+      if (l === 'a' && vowelish)
+        setTok(t, matchCase(t.t, 'an'), "모음(a·e·i·o·u) 소리로 시작하는 단어 앞에는 an을 써요. an apple!");
+      else if (l === 'an' && !vowelish && !hSilent && !/^[aeiou]/.test(ln))
+        setTok(t, matchCase(t.t, 'a'), "자음 소리로 시작하는 단어 앞에는 a를 써요. a book!");
+    }
+
+    /* 11) 숫자·many + 명사 → 복수형 */
+    for (i = 0; i < toks.length; i++) {
+      t = toks[i]; if (t.del) continue;
+      l = low(t);
+      var many = /^(two|three|four|five|six|seven|eight|nine|ten|2|3|4|5|6|7|8|9|10|many|several|both)$/.test(l) ||
+                 (l === 'few' && i > 0 && low(toks[i - 1]) === 'a');
+      if (!many) continue;
+      n = nextKept(toks, i); if (!n) continue;
+      ln = low(n);
+      if (!NOUN[ln]) continue;
+      setTok(n, matchCase(n.t, pluralOf(ln)), "여러 개니까 명사에 -s를 붙여요. " + l + " " + pluralOf(ln) + "!");
+    }
+
+    /* 12) there have → there are */
+    for (i = 0; i < toks.length; i++) {
+      t = toks[i]; if (t.del || low(t) !== 'there') continue;
+      n = nextKept(toks, i); if (!n) continue;
+      ln = low(n);
+      if (ln === 'have' || ln === 'has')
+        setTok(n, matchCase(n.t, 'are'), "'~이 있다'는 There is / There are로 시작해요. There are many trees!");
+    }
+
+    /* 15) 붙어 있는 두 문장 끊기 ("... pizza it was fun") */
+    var rebuilt = [], changedSplit = false;
+    for (i = 0; i < toks.length; i++) {
+      t = toks[i];
+      if (i >= 2 && !t.del && /^[a-z]/.test(t.o) && /^(i|it|we|they|he|she)$/.test(low(t))) {
+        var pv = null;
+        for (var j = rebuilt.length - 1; j >= 0; j--) if (!rebuilt[j].del) { pv = rebuilt[j]; break; }
+        if (pv && /^[A-Za-z']+$/.test(pv.t)) {
+          var lpv = low(pv);
+          var isVerb = !!(baseForm(lpv) || PAST_SET[lpv]);
+          var nxt = nextKept(toks, i);
+          var lnx = nxt ? low(nxt) : '';
+          var startsClause = /^(was|were|is|am|are|had|did|went|have|has)$/.test(lnx) || !!PAST_SET[lnx];
+          if (!FUNC[lpv] && !isVerb && startsClause) {
+            rebuilt.push({ o: '', t: '.', r: "두 문장이 붙어 있었어요. 여기서 문장을 끊고 새 문장으로 시작해요.", del: false, ins: true });
+            changedSplit = true;
+          }
+        }
+      }
+      rebuilt.push(t);
+    }
+    if (changedSplit) toks = rebuilt;
+
+    /* 14) 대문자 */
+    for (i = 0; i < toks.length; i++) {
+      t = toks[i]; if (t.del) continue;
+      if (!/^[A-Za-z']/.test(t.t)) continue;
+      l = low(t);
+      if (l === 'i') {
+        if (t.t !== 'I') setTok(t, 'I', "'나'를 뜻하는 I는 문장 어디에 있어도 꼭 대문자로 써요.");
+      } else if (/^i'/.test(l)) {
+        if (/^i'/.test(t.t)) setTok(t, 'I' + t.t.slice(1), "'나'를 뜻하는 I는 항상 대문자로 써요.");
+      } else if (PROPER[l] && /^[a-z]/.test(t.t)) {
+        setTok(t, cap(t.t), "'" + l + "'는 이름(고유명사)이라 대문자로 써요.");
+      }
+      /* 'name is bori' → 이름은 대문자로 */
+      var pn1 = prevKept(toks, i);
+      if (pn1 && /^[a-z]/.test(t.t) && low(pn1) === 'is') {
+        var pn2 = prevKept(toks, toks.indexOf(pn1));
+        if (pn2 && low(pn2) === 'name')
+          setTok(t, cap(t.t), '이름은 대문자로 써요. (Bori, Minji처럼!)');
+      }
+      var pw = prevKept(toks, i);
+      var atStart = !pw || /^[.!?]$/.test(pw.t);
+      if (atStart && /^[a-z]/.test(t.t))
+        setTok(t, cap(t.t), "문장이 시작하면 첫 글자는 대문자로 써요.");
+    }
+
+    /* 15) 문장 끝 마침표 */
+    var last = null;
+    for (i = toks.length - 1; i >= 0; i--) { if (!toks[i].del && toks[i].t) { last = toks[i]; break; } }
+    if (last) {
+      if (/^[.!?]$/.test(last.t)) { /* ok */ }
+      else if (last.t === ',') setTok(last, '.', "문장 끝에는 쉼표가 아니라 마침표(.)를 찍어요.");
+      else toks.push({ o: '', t: '.', r: "문장 끝에는 마침표(.)를 찍어요.", del: false, ins: true });
+    }
+
+    return toks;
+  }
+
+  function joinKept(toks) {
+    var out = '';
+    for (var i = 0; i < toks.length; i++) {
+      var t = toks[i];
+      if (t.del || !t.t) continue;
+      var s = t.t;
+      var noSpace = /^[.,!?;:%)\]}]/.test(s) || /[(]$/.test(out);
+      if (out && !noSpace) out += ' ';
+      out += s;
+    }
+    return out.replace(/\s+([.,!?])/g, '$1').replace(/\s{2,}/g, ' ').trim();
+  }
+
+  /* ── 코멘트 만들기 (새우튀김의 다정한 말투) ── */
+  function makeComment(stats, changes, text) {
+    var good = [], next = [], lowText = ' ' + text.toLowerCase() + ' ';
+
+    if (changes.length === 0)
+      good.push('고칠 곳이 하나도 없었어! 문법이 반짝반짝 정확했어~ 정말 대단해!');
+    if (stats.emotion.length)
+      good.push("'" + stats.emotion[0] + "'처럼 기분을 나타내는 말을 넣어 줘서, 읽는 내가 다 기분이 좋아졌어~");
+    if (stats.pastVerbs >= 3)
+      good.push((stats.pastExamples && stats.pastExamples.length ? stats.pastExamples.join(', ') : 'went, ate') +
+        '처럼 과거형 동사를 ' + stats.pastVerbs + '개나 바르게 썼구나! 어제 일이 눈앞에 그려져~');
+    if (stats.words >= 22)
+      good.push('오늘 ' + stats.words + '단어나 썼네! 한 편의 일기가 뿅 하고 완성됐어~');
+    if (stats.connectors >= 2)
+      good.push('and, because로 문장을 이어 줘서 글이 술술 읽혔어~');
+    if (stats.sentences >= 3)
+      good.push('문장을 ' + stats.sentences + '개로 나눠 써서 읽기 편했어~');
+    if (good.length === 0)
+      good.push('오늘도 끝까지 한 편을 다 쓴 것, 그게 제일 잘한 거야! 정말 기특해~');
+    good = good.slice(0, 2);
+
+    var capFix = changes.filter(function (c) {
+      return /대문자|마침표/.test(c.reason || '');
+    }).length;
+    if (capFix >= 2)
+      next.push('문장이 시작하면 대문자, 끝나면 마침표! 이 두 가지만 챙기면 글이 반짝반짝 깔끔해져~');
+    if (!/because/.test(lowText))
+      next.push("'because'를 하나 넣어서 왜 그랬는지 말해 볼까? (I was happy because ...)");
+    if (!/\b(then|after that|next)\b/.test(lowText))
+      next.push("'Then,'이나 'After that,'으로 다음 장면을 이어 보면 일기가 영화처럼 이어져~");
+    if (stats.emotion.length === 0)
+      next.push('오늘 기분을 한 단어만 넣어 보자 (happy, tired, excited, proud). 나는 네 기분이 궁금해~');
+    if (stats.words < 12)
+      next.push("한 문장만 더! '누구와 했는지', '무엇을 봤는지'를 붙여 보자~");
+    if (stats.pastVerbs === 0 && stats.words >= 6)
+      next.push('어제 일은 과거형으로! go→went, eat→ate처럼 바꿔 보자~');
+    if (next.length === 0)
+      next.push('내일은 오늘 배운 표현 하나를 꼭 써 보자! 나랑 약속~');
+    next = next.slice(0, 2);
+
+    var hello;
+    if (stats.words >= 26) hello = '용우야, 오늘 일기 길게 잘 썼네! 나는 새우튀김이야. 꼼꼼히 읽어 봤어 🍤';
+    else if (stats.words >= 12) hello = '용우야, 오늘 일기 잘 읽었어! 나는 새우튀김이야. 두 가지만 말해 줄게 🍤';
+    else hello = '용우야, 오늘도 일기 썼구나! 나는 새우튀김이야. 같이 조금만 더 채워 볼까? 🍤';
+
+    return { good: good, next: next, hello: hello };
+  }
+
+  function analyze(raw) {
+    var text = String(raw == null ? '' : raw).replace(/\r/g, ' ').replace(/\s+/g, ' ').trim();
+    if (!text) return null;
+
+    var sentences = splitSentences(text);
+    var ctx = { pastVerbs: 0 };
+    var all = [];
+    for (var i = 0; i < sentences.length; i++) {
+      var toks = processSentence(sentences[i], ctx);
+      for (var k = 0; k < toks.length; k++) all.push(toks[k]);
+    }
+
+    var corrected = joinKept(all);
+    if (!corrected) return null;
+
+    /* 통계 */
+    var words = 0, sents = 0, past = 0, connectors = 0, emo = [], pastEx = [];
+    for (var j = 0; j < all.length; j++) {
+      var t = all[j]; if (t.del || !t.t) continue;
+      if (/[A-Za-z]/.test(t.t)) words++;
+      var l = low(t);
+      if (/^[.!?]$/.test(t.t)) sents++;
+      if ((PAST_SET[l] || l === 'was' || l === 'were' || l === 'had' || l === 'did') && /^[a-z]+$/.test(l)) {
+        past++;
+        if (pastEx.indexOf(l) < 0 && pastEx.length < 2 && !/^(was|were|had|did)$/.test(l)) pastEx.push(l);
+      }
+      if (CONNECT[l]) connectors++;
+      if (EMOTION.indexOf(l) >= 0 && emo.indexOf(l) < 0) emo.push(l);
+    }
+    if (sents === 0) sents = 1;
+    var stats = { words: words, sentences: sents, pastVerbs: past, pastExamples: pastEx,
+                  connectors: connectors, emotion: emo };
+
+    /* 바뀐 것 목록 */
+    var changes = [];
+    for (var q = 0; q < all.length; q++) {
+      var tk = all[q];
+      var changed = tk.ins || tk.del || (tk.t !== tk.o);
+      if (!changed) continue;
+      changes.push({
+        from: tk.del ? tk.o : (tk.ins ? '' : tk.o),
+        to: tk.del ? '' : tk.t,
+        reason: tk.r || '더 자연스러운 영어로 다듬었어요.'
+      });
+    }
+
+    /* 이유별 묶음 */
+    var tips = [], byReason = {};
+    changes.forEach(function (c) {
+      if (!c.reason) return;
+      if (!byReason[c.reason]) { byReason[c.reason] = { reason: c.reason, items: [] }; tips.push(byReason[c.reason]); }
+      if (c.from || c.to) byReason[c.reason].items.push({ from: c.from, to: c.to });
+    });
+
+    return {
+      text: corrected,
+      tokens: all,
+      changes: changes,
+      tips: tips,
+      stats: stats,
+      comment: makeComment(stats, changes, corrected),
+      vocab: pickVocab(all, corrected)
+    };
+  }
+
+  return { analyze: analyze, tokenize: tokenize, splitSentences: splitSentences,
+           regPast: regPast, pluralOf: pluralOf };
+})();
+if (typeof module !== 'undefined' && module.exports) module.exports = DiaryEngine;
+/* ==ENGINE-END== */
+
+/* ══════════════════════════════════════════════════════════════
+   화면 (DOM) 코드
+   ══════════════════════════════════════════════════════════════ */
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+
+  var ta = $('ta'), statusEl = $('status'), wordCount = $('wordCount');
+  var result = $('result'), placeholder = $('placeholder');
+  var diffOrig = $('diffOrig'), diffFixed = $('diffFixed'), tipsEl = $('tips');
+  var cmtGood = $('cmtGood'), cmtNext = $('cmtNext');
+  var starsEl = $('stars'), entriesEl = $('entries'), dayInput = $('day');
+  var micBtn = $('micBtn'), micTitle = $('micTitle'), micSub = $('micSub');
+
+  var STORE = 'yongwoo-diary-v1';
+  var current = null;        // 마지막 분석 결과
+  var currentStars = 3;
+  var editingId = null;      // 일기장에서 연 항목
+
+  var DAYS = ['일', '월', '화', '수', '목', '금', '토'];
+
+  /* ── 날짜 ── */
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function ymd(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function parseYmd(s) {
+    var p = String(s || '').split('-');
+    if (p.length !== 3) return null;
+    return new Date(+p[0], +p[1] - 1, +p[2]);
+  }
+  var today = new Date();
+  $('todayTxt').textContent = (today.getMonth() + 1) + '월 ' + today.getDate() + '일';
+  $('todayDay').textContent = DAYS[today.getDay()] + '요일';
+  dayInput.value = ymd(today);
+
+  function toast(msg) {
+    var el = $('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { el.classList.remove('show'); }, 2000);
+  }
+
+  /* ── 단어 수 ── */
+  function refreshCount() {
+    var w = (ta.value.match(/[A-Za-z']+/g) || []).length;
+    wordCount.textContent = w + ' 단어';
+  }
+  ta.addEventListener('input', function () { refreshCount(); if (recActive) baseText = ta.value; });
+
+  /* ══════════ 음성 받아쓰기 ══════════ */
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var rec = null, recActive = false, baseText = '', interimText = '', restartTimer = null;
+
+  function setStatus(msg, cls) {
+    statusEl.textContent = msg || '';
+    statusEl.className = 'status' + (cls ? ' ' + cls : '');
+  }
+
+  function setMicUI(on) {
+    micBtn.classList.toggle('rec', !!on);
+    micTitle.textContent = on ? '새우튀김이 듣고 있어요…' : '마이크를 눌러 봐!';
+    micSub.textContent = on
+      ? '영어로 말해 보세요. 다 말했으면 마이크를 다시 눌러 멈춰요.'
+      : '영어로 말하면 여기에 그대로 적혀요. 다 말했으면 다시 눌러서 멈춰요.';
+    if (on) setStatus('🎙️ 듣는 중… 영어로 말해 보세요.', 'live');
+    else setStatus('');
+  }
+
+  function stopRec() {
+    recActive = false;
+    interimText = '';
+    if (restartTimer) { clearTimeout(restartTimer); restartTimer = null; }
+    try { if (rec) rec.stop(); } catch (e) {}
+    setMicUI(false);
+  }
+
+  function startRec() {
+    if (!SR) {
+      setStatus('이 브라우저에서는 마이크 받아쓰기를 지원하지 않아요. 아이폰 키보드의 🎙️ 받아쓰기로 말한 뒤 ✨ 교정하기를 눌러도 똑같이 교정돼요!', 'warn');
+      return;
+    }
+    try {
+      rec = new SR();
+      rec.lang = 'en-US';
+      rec.continuous = true;
+      rec.interimResults = true;
+      rec.maxAlternatives = 1;
+
+      baseText = ta.value || '';
+
+      rec.onstart = function () { recActive = true; setMicUI(true); };
+
+      rec.onresult = function (e) {
+        var finalTxt = '', interim = '';
+        for (var i = e.resultIndex; i < e.results.length; i++) {
+          var r = e.results[i];
+          if (r.isFinal) finalTxt += r[0].transcript + ' ';
+          else interim += r[0].transcript;
+        }
+        if (finalTxt) {
+          baseText = (baseText ? baseText.replace(/\s+$/, '') + ' ' : '') + finalTxt.replace(/\s+/g, ' ').trim();
+        }
+        interimText = interim;
+        ta.value = (baseText + (interim ? ' ' + interim : '')).replace(/^\s+/, '');
+        refreshCount();
+        setStatus('🎙️ 듣는 중… ' + (interim ? '「' + interim + '」' : '말해 보세요'), 'live');
+      };
+
+      rec.onerror = function (e) {
+        var err = e.error || '';
+        if (err === 'not-allowed' || err === 'service-not-allowed') {
+          recActive = false;
+          setStatus('마이크를 사용할 수 없어요. 주소창 왼쪽 аА → 웹사이트 설정 → 마이크 «허용»을 눌러 주세요. (아이폰은 설정 → Safari → 마이크도 확인!)', 'warn');
+          setMicUI(false);
+        } else if (err === 'no-speech') {
+          setStatus('아직 아무 말도 안 들렸어요. 마이크 가까이에서 다시 말해 봐요.', 'warn');
+        } else if (err === 'audio-capture') {
+          recActive = false;
+          setStatus('마이크를 찾을 수 없어요. 이어폰·마이크 연결을 확인해 주세요.', 'warn');
+          setMicUI(false);
+        } else if (err === 'network') {
+          setStatus('인터넷 연결이 약해서 음성인식이 멈췄어요. 잠시 뒤 다시 눌러 주세요.', 'warn');
+        } else if (err === 'aborted') {
+          /* 사용자가 멈춘 경우 */
+        } else {
+          setStatus('음성인식이 잠깐 멈췄어요. 다시 마이크를 눌러 주세요.', 'warn');
+        }
+      };
+
+      rec.onend = function () {
+        if (recActive) {
+          /* 아이폰은 잠시 조용하면 스스로 끝나요 → 자동으로 다시 켜기 */
+          restartTimer = setTimeout(function () {
+            if (!recActive) return;
+            try { rec.start(); } catch (e) { recActive = false; setMicUI(false); }
+          }, 250);
+        } else {
+          setMicUI(false);
+        }
+      };
+
+      rec.start();
+      setMicUI(true);
+    } catch (e) {
+      setStatus('마이크를 켜지 못했어요. 잠시 뒤 다시 눌러 주세요.', 'warn');
+      setMicUI(false);
+    }
+  }
+
+  function toggleRec() { if (recActive) stopRec(); else startRec(); }
+  micBtn.addEventListener('click', toggleRec);
+  micBtn.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleRec(); } });
+
+  /* ══════════ 교정 ══════════ */
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+  function attach(s) {
+    return /^[.,!?;:%)\]}]/.test(s);
+  }
+  function renderDiff(tokens, mode) {
+    var html = '', prevOut = '';
+    for (var i = 0; i < tokens.length; i++) {
+      var t = tokens[i];
+      var s, cls = '';
+      if (mode === 'orig') {
+        if (t.ins || !t.o) continue;
+        s = t.o;
+        if (t.del || t.t !== t.o) cls = 'wr';
+      } else {
+        if (t.del || !t.t) continue;
+        s = t.t;
+        if (t.ins || t.t !== t.o) cls = 'fx';
+      }
+      if (!s) continue;
+      var sep = (prevOut && !attach(s) && !/\($/.test(prevOut)) ? ' ' : '';
+      html += sep + (cls ? '<span class="' + cls + '">' + esc(s) + '</span>' : esc(s));
+      prevOut = s;
+    }
+    return html;
+  }
+
+  function renderStars(n) {
+    currentStars = n;
+    starsEl.innerHTML = '';
+    for (var i = 1; i <= 5; i++) {
+      (function (v) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = '⭐';
+        b.className = v <= n ? 'on' : '';
+        b.setAttribute('aria-label', v + '개 별');
+        b.addEventListener('click', function () { renderStars(v); });
+        starsEl.appendChild(b);
+      })(i);
+    }
+  }
+
+  function showResult(res) {
+    current = res;
+    placeholder.classList.add('hide');
+    result.classList.remove('hide');
+    diffOrig.innerHTML = renderDiff(res.tokens, 'orig');
+    diffFixed.innerHTML = renderDiff(res.tokens, 'fixed');
+
+    tipsEl.innerHTML = '';
+    var shown = (res.tips || []).slice(0, 5);
+    if (!res.tips.length) {
+      tipsEl.innerHTML = '<div class="tip"><span class="ti">🎉</span><div><p><b>고칠 곳이 없었어!</b><br>오늘 일기는 문법이 아주 정확했어. 이대로 일기장에 저장하자~</p></div></div>';
+    } else {
+      shown.forEach(function (tp) {
+        var ex = '';
+        var uniq = {};
+        tp.items.forEach(function (it) {
+          var key = it.from + '>' + it.to;
+          if (uniq[key]) return;
+          uniq[key] = 1;
+          if (!it.from) { ex += '<span class="b">' + esc(it.to) + '</span> '; return; }
+          ex += '<span class="a">' + esc(it.from) + '</span> <span class="arr">→</span> <span class="b">' + esc(it.to || '삭제') + '</span>&nbsp; ';
+        });
+        var div = document.createElement('div');
+        div.className = 'tip';
+        div.innerHTML = '<span class="ti">💡</span><div><p><b>왜 이렇게 고쳤을까?</b><br>' + esc(tp.reason) + '</p>' +
+                        (ex ? '<div class="ex">' + ex + '</div>' : '') + '</div>';
+        tipsEl.appendChild(div);
+      });
+    }
+
+    cmtGood.innerHTML = '';
+    (res.comment.good || []).forEach(function (s) {
+      var li = document.createElement('li'); li.textContent = s; cmtGood.appendChild(li);
+    });
+    cmtNext.innerHTML = '';
+    (res.comment.next || []).forEach(function (s) {
+      var li = document.createElement('li'); li.textContent = s; cmtNext.appendChild(li);
+    });
+    var intro = $('cmtIntro');
+    if (intro) intro.textContent = res.comment.hello || '용우야, 오늘 일기 잘 읽었어! 나는 새우튀김이야 🍤';
+
+    renderVocab(res.vocab || []);
+
+    if (!currentStars || currentStars < 1) renderStars(3);
+    result.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  $('fixBtn').addEventListener('click', function () {
+    var raw = ta.value.trim();
+    if (!raw) { setStatus('먼저 영어로 한두 문장 말하거나 써 주세요!', 'warn'); ta.focus(); return; }
+    if (recActive) stopRec();
+    var res = null;
+    try { res = DiaryEngine.analyze(raw); } catch (e) { console.error(e); }
+    if (!res) { setStatus('글을 읽지 못했어요. 다시 시도해 주세요.', 'warn'); return; }
+    editingId = null;
+    setStatus('교정 완료! 아래에서 고친 곳과 코멘트를 확인해요.');
+    showResult(res);
+  });
+
+  $('clearBtn').addEventListener('click', function () {
+    if (ta.value.trim() && !confirm('쓰던 글을 지울까요?')) return;
+    if (recActive) stopRec();
+    ta.value = '';
+    baseText = '';
+    refreshCount();
+    setStatus('');
+    result.classList.add('hide');
+    placeholder.classList.remove('hide');
+    current = null;
+    editingId = null;
+    ta.focus();
+  });
+
+  $('sampleBtn').addEventListener('click', function () {
+    ta.value = 'yesterday i go to school and eat pizza it was very fun';
+    refreshCount();
+    setStatus('예시 문장을 넣었어요. ✨ 교정하기를 눌러 봐요!');
+    if (!result.classList.contains('hide')) { /* 그대로 */ }
+  });
+
+  /* ══════════ 듣기 (원어민 발음) ══════════ */
+  var synth = window.speechSynthesis;
+  var voices = [];
+  function loadVoices() { try { voices = synth ? synth.getVoices() : []; } catch (e) { voices = []; } }
+  loadVoices();
+  if (synth && typeof synth.onvoiceschanged !== 'undefined') synth.onvoiceschanged = loadVoices;
+
+  function pickVoice() {
+    if (!voices.length) loadVoices();
+    var prefer = ['samantha', 'google us english', 'ava', 'allison', 'karen', 'moira', 'daniel'];
+    var en = voices.filter(function (v) { return /^en[-_]US/i.test(v.lang) || /^en[-_]GB/i.test(v.lang); });
+    for (var i = 0; i < prefer.length; i++) {
+      for (var j = 0; j < en.length; j++) {
+        if ((en[j].name || '').toLowerCase().indexOf(prefer[i]) >= 0) return en[j];
+      }
+    }
+    return en[0] || voices.filter(function (v) { return /^en/i.test(v.lang); })[0] || null;
+  }
+
+  function speakText(text, rate) {
+    if (!synth) { toast('이 브라우저에서는 소리를 들려줄 수 없어요'); return; }
+    if (!text) return;
+    synth.cancel();
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-US';
+    u.rate = rate || 0.85;
+    var v = pickVoice();
+    if (v) { u.voice = v; u.lang = v.lang || 'en-US'; }
+    synth.speak(u);
+  }
+
+  function speak(rate) {
+    if (!synth) { toast('이 브라우저에서는 소리를 들려줄 수 없어요'); return; }
+    if (!current) return;
+    synth.cancel();
+    var u = new SpeechSynthesisUtterance(current.text);
+    u.lang = 'en-US';
+    u.rate = rate;
+    u.pitch = 1;
+    var v = pickVoice();
+    if (v) { u.voice = v; u.lang = v.lang || 'en-US'; }
+    synth.speak(u);
+    toast(rate < 1 ? '🐢 느리게 읽어 줄게요' : '🔊 읽어 줄게요');
+  }
+  $('spkSlow').addEventListener('click', function () { speak(0.8); });
+  $('spkNorm').addEventListener('click', function () { speak(1.0); });
+  $('spkStop').addEventListener('click', function () { if (synth) synth.cancel(); });
+
+  $('copyBtn').addEventListener('click', function () {
+    if (!current) return;
+    var txt = current.text;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(function () { toast('복사했어요!'); },
+        function () { fallbackCopy(txt); });
+    } else fallbackCopy(txt);
+  });
+  function fallbackCopy(txt) {
+    var tmp = document.createElement('textarea');
+    tmp.value = txt; document.body.appendChild(tmp); tmp.select();
+    try { document.execCommand('copy'); toast('복사했어요!'); } catch (e) { toast('복사가 안 됐어요'); }
+    document.body.removeChild(tmp);
+  }
+
+  /* ══════════ 오늘 꼭 외울 주요 단어 3개 ══════════ */
+  function renderVocab(items) {
+    var grid = $('vocabGrid');
+    if (!grid) return;
+    grid.innerHTML = '';
+    var sub = $('vocabSub');
+    if (sub) sub.textContent = items.length
+      ? '새우튀김이 오늘 일기에서 골라 봤어! 🔊을 눌러 듣고 따라 읽어 봐~'
+      : '오늘 일기가 아주 짧아서, 새우튀김이 초4 필수 단어를 골라 봤어! 🔊을 눌러 봐~';
+    items.forEach(function (it, idx) {
+      var card = document.createElement('div');
+      card.className = 'vcard' + (idx === 1 ? ' v2' : (idx === 2 ? ' v3' : ''));
+      var html = '';
+      html += '<div class="vtop"><span class="num">' + (idx + 1) + '</span>';
+      html += '<span class="w">' + esc(it.head) + '</span></div>';
+      if (it.note) html += '<p class="note">' + esc(it.note) + '</p>';
+      html += '<span class="pos">' + esc(it.pos) + '</span>';
+      html += '<p class="ko">' + esc(it.ko) + '</p>';
+      html += '<p class="ex">' + esc(it.ex) + '</p>';
+      if (it.inDiary && it.inDiary.toLowerCase().indexOf(it.head.toLowerCase()) >= 0) {
+        var snip = it.inDiary.length > 54 ? it.inDiary.slice(0, 54).replace(/\s+\S*$/, '') + '…' : it.inDiary;
+        html += '<p class="mine">일기 속: ' + esc(snip) + '</p>';
+      }
+      html += '<div class="vbtns">';
+      html += '<button class="vbtn" data-say="' + esc(it.head) + '">🔊 발음</button>';
+      html += '<button class="vbtn ghost" data-sayex="' + esc(it.ex) + '">🔊 예문</button>';
+      html += '</div>';
+      card.innerHTML = html;
+      grid.appendChild(card);
+    });
+    Array.prototype.forEach.call(grid.querySelectorAll('[data-say]'), function (b) {
+      b.addEventListener('click', function () { speakText(b.getAttribute('data-say'), 0.85); });
+    });
+    Array.prototype.forEach.call(grid.querySelectorAll('[data-sayex]'), function (b) {
+      b.addEventListener('click', function () { speakText(b.getAttribute('data-sayex'), 0.85); });
+    });
+  }
+
+  /* ══════════ 저장 · 달력 · 단어장 ══════════ */
+  var VSTORE = 'yongwoo-diary-vocab-v1';
+  var CAL = { y: today.getFullYear(), m: today.getMonth(), sel: null };
+
+  function loadAll() {
+    try { return JSON.parse(localStorage.getItem(STORE) || '[]') || []; } catch (e) { return []; }
+  }
+  function saveAll(list) {
+    try { localStorage.setItem(STORE, JSON.stringify(list)); }
+    catch (e) { toast('저장 공간이 부족해요. 오래된 일기를 지워 주세요.'); }
+  }
+  function loadBook() {
+    try { return JSON.parse(localStorage.getItem(VSTORE) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function saveBook(b) {
+    try { localStorage.setItem(VSTORE, JSON.stringify(b)); } catch (e) {}
+  }
+
+  function ingestVocab(items, date) {
+    var b = loadBook(), changed = false;
+    (items || []).forEach(function (it) {
+      if (!it || !it.base) return;
+      var key = it.base;
+      if (!b[key]) {
+        b[key] = { base: key, head: it.head || key, note: it.note || null, pos: it.pos || '',
+                   ko: it.ko || '', ex: it.ex || '', firstDate: date, lastDate: date,
+                   count: 1, learned: false };
+        changed = true;
+      } else {
+        b[key].count = (b[key].count || 1) + 1;
+        if (date && (!b[key].lastDate || date > b[key].lastDate)) b[key].lastDate = date;
+        if (it.head) b[key].head = it.head;
+        b[key].note = it.note || null;
+        if (it.pos) b[key].pos = it.pos;
+        if (it.ko) b[key].ko = it.ko;
+        if (it.ex) b[key].ex = it.ex;
+        changed = true;
+      }
+    });
+    if (changed) saveBook(b);
+    return b;
+  }
+
+  $('saveBtn').addEventListener('click', function () {
+    if (!current) return;
+    var list = loadAll();
+    var date = dayInput.value || ymd(new Date());
+    var entry = {
+      id: editingId || ('d' + Date.now() + Math.floor(Math.random() * 1000)),
+      date: date,
+      text: ta.value.trim(),
+      corrected: current.text,
+      tips: current.tips,
+      comment: current.comment,
+      changes: current.changes,
+      vocab: current.vocab || [],
+      stars: currentStars,
+      savedAt: new Date().toISOString()
+    };
+    var idx = -1;
+    for (var i = 0; i < list.length; i++) if (list[i].id === entry.id) { idx = i; break; }
+    if (idx >= 0) list[idx] = entry; else list.push(entry);
+    list.sort(function (a, b) { return (b.date || '').localeCompare(a.date || '') || (b.savedAt || '').localeCompare(a.savedAt || ''); });
+    saveAll(list);
+    ingestVocab(entry.vocab, date);
+    editingId = entry.id;
+    CAL.y = parseYmd(date) ? parseYmd(date).getFullYear() : CAL.y;
+    CAL.m = parseYmd(date) ? parseYmd(date).getMonth() : CAL.m;
+    renderAll();
+    toast('⭐ 일기장에 저장했어요!' + (current.vocab ? ' 단어 ' + current.vocab.length + '개도 단어장에 담았어요' : ''));
+  });
+
+  function fmtDate(s) {
+    var d = parseYmd(s);
+    if (!d) return { big: s || '-', small: '' };
+    return { big: (d.getMonth() + 1) + '/' + d.getDate(), small: DAYS[d.getDay()] };
+  }
+
+  function streak() {
+    var set = {};
+    loadAll().forEach(function (e) { if (e.date) set[e.date] = 1; });
+    var d = new Date(), n = 0;
+    if (!set[ymd(d)]) d.setDate(d.getDate() - 1);
+    while (set[ymd(d)]) {
+      n++;
+      d.setDate(d.getDate() - 1);
+      if (n > 500) break;
+    }
+    return n;
+  }
+
+  /* ── 달력 ── */
+  function renderCalendar() {
+    var map = {}, list = loadAll();
+    list.forEach(function (e) { if (e.date) (map[e.date] = map[e.date] || []).push(e); });
+    $('calTitle').textContent = CAL.y + '년 ' + (CAL.m + 1) + '월';
+    var grid = $('calGrid');
+    grid.innerHTML = '';
+    var first = new Date(CAL.y, CAL.m, 1).getDay();
+    var days = new Date(CAL.y, CAL.m + 1, 0).getDate();
+    var tstr = ymd(new Date());
+
+    for (var i = 0; i < first; i++) {
+      var sp = document.createElement('div');
+      sp.className = 'calcell empty';
+      grid.appendChild(sp);
+    }
+
+    var monthCount = 0;
+    for (var dd = 1; dd <= days; dd++) {
+      (function (d) {
+        var ds = CAL.y + '-' + pad(CAL.m + 1) + '-' + pad(d);
+        var has = map[ds] || [];
+        if (has.length) monthCount++;
+        var cell = document.createElement('div');
+        cell.className = 'calcell' + (has.length ? ' has' : '') +
+                         (ds === tstr ? ' today' : '') + (ds === CAL.sel ? ' sel' : '');
+        cell.setAttribute('role', 'button');
+        cell.setAttribute('aria-label', (CAL.m + 1) + '월 ' + d + '일' + (has.length ? ' 일기 ' + has.length + '편' : ''));
+        cell.innerHTML = '<span class="cn">' + d + '</span>' +
+          (has.length ? '<span class="stamp">🍤</span>' + (has.length > 1 ? '<span class="cnt">' + has.length + '</span>' : '') : '');
+        cell.addEventListener('click', function () {
+          CAL.sel = ds;
+          renderCalendar();
+          renderEntryList();
+        });
+        grid.appendChild(cell);
+      })(dd);
+    }
+
+    var st = streak();
+    $('calStat').innerHTML =
+      '<span class="pill">이번 달 ' + monthCount + '편</span>' +
+      '<span class="pill">전체 ' + list.length + '편</span>' +
+      (st > 1 ? '<span class="pill fire">🔥 ' + st + '일 연속 쓰는 중</span>'
+              : '<span class="pill">오늘도 한 편 써 볼까? 🍤</span>');
+  }
+
+  /* ── 그날/이달의 일기 목록 ── */
+  function renderEntryList() {
+    var list = loadAll();
+    var month = list.filter(function (e) {
+      var d = parseYmd(e.date);
+      return d && d.getFullYear() === CAL.y && d.getMonth() === CAL.m;
+    });
+    var scope = CAL.sel ? list.filter(function (e) { return e.date === CAL.sel; }) : month;
+
+    var ddEl = $('dayDetail');
+    ddEl.innerHTML = '';
+    if (CAL.sel) {
+      var d = parseYmd(CAL.sel);
+      var head = document.createElement('div');
+      head.className = 'dayhead';
+      head.innerHTML = '<b>' + (d ? (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + DAYS[d.getDay()] + ')' : CAL.sel) + '</b>';
+      if (!scope.length) {
+        head.innerHTML += '<span class="empty-note">이 날은 일기가 없어요</span>';
+        var btn = document.createElement('button');
+        btn.className = 'sm';
+        btn.textContent = '✏️ 이 날 일기 쓰기';
+        btn.addEventListener('click', function () {
+          dayInput.value = CAL.sel;
+          showView('write');
+          ta.focus();
+        });
+        head.appendChild(btn);
+      }
+      ddEl.appendChild(head);
+    }
+
+    $('entryCount').textContent = CAL.sel ? '· ' + scope.length + '편'
+      : (month.length ? '· ' + month.length + '편' : '');
+
+    entriesEl.innerHTML = '';
+    if (!scope.length) {
+      entriesEl.innerHTML = '<p class="empty">' + (CAL.sel
+        ? '이 날은 아직 일기가 없어요.'
+        : '아직 저장한 일기가 없어요.<br>일기를 쓰고 <b>💾 일기장에 저장</b>을 눌러 봐요! 🍤') + '</p>';
+      return;
+    }
+    scope.forEach(function (en) {
+      var f = fmtDate(en.date);
+      var row = document.createElement('div');
+      row.className = 'entry';
+      var st = '';
+      for (var s = 0; s < 5; s++) st += (s < (en.stars || 0) ? '⭐' : '☆');
+      row.innerHTML =
+        '<div class="d"><b>' + esc(f.big) + '</b><span>' + esc(f.small) + '</span></div>' +
+        '<div class="body"><div class="st">' + st + '</div><p>' + esc(en.corrected || en.text || '') + '</p></div>' +
+        '<div class="acts">' +
+          '<button class="sm" data-open="' + esc(en.id) + '">열기</button>' +
+          '<button class="sm ghost" data-del="' + esc(en.id) + '">🗑</button>' +
+        '</div>';
+      entriesEl.appendChild(row);
+    });
+    Array.prototype.forEach.call(entriesEl.querySelectorAll('[data-open]'), function (b) {
+      b.addEventListener('click', function () { openEntry(b.getAttribute('data-open')); });
+    });
+    Array.prototype.forEach.call(entriesEl.querySelectorAll('[data-del]'), function (b) {
+      b.addEventListener('click', function () { deleteEntry(b.getAttribute('data-del')); });
+    });
+  }
+
+  /* ── 누적 단어장 ── */
+  function renderBook() {
+    var b = loadBook();
+    if (!Object.keys(b).length) {
+      var mig = {};
+      loadAll().forEach(function (e) {
+        (e.vocab || []).forEach(function (it) {
+          if (it && it.base && !mig[it.base]) {
+            mig[it.base] = { base: it.base, head: it.head || it.base, note: it.note || null,
+                             pos: it.pos || '', ko: it.ko || '', ex: it.ex || '',
+                             firstDate: e.date, lastDate: e.date, count: 1, learned: false };
+          }
+        });
+      });
+      if (Object.keys(mig).length) { saveBook(mig); b = mig; }
+    }
+
+    var all = Object.keys(b).map(function (k) { return b[k]; });
+    var learned = all.filter(function (v) { return v.learned; });
+    var todo = all.filter(function (v) { return !v.learned; });
+    function lastCmp(x, y) { return (y.lastDate || '').localeCompare(x.lastDate || ''); }
+    todo.sort(lastCmp);
+    learned.sort(lastCmp);
+
+    var pct = all.length ? Math.round(learned.length / all.length * 100) : 0;
+    $('bookBar').innerHTML =
+      '<div class="btop"><b>' + all.length + '</b>개 모았어' +
+      '<span style="color:#8A7761;font-size:13px">· 외운 단어 ' + learned.length + '개</span></div>' +
+      '<div class="bar"><i style="width:' + pct + '%"></i></div>' +
+      '<p style="margin:6px 0 0;font-size:12.5px;color:#8A7761">' +
+        (all.length ? '“외웠어요 ✓”를 누르면 초록색으로 바뀌어! 천천히 다 외워 보자~' : '일기를 저장하면 주요 단어 3개가 여기로 모여요!') + '</p>';
+
+    var wrap = $('bookList');
+    wrap.innerHTML = '';
+    if (!all.length) {
+      wrap.innerHTML = '<p class="empty">아직 모은 단어가 없어요.<br>영어 일기를 쓰고 저장하면 <b>주요 단어 3개</b>가 차곡차곡 쌓여요 🍤</p>';
+      return;
+    }
+
+    function card(v) {
+      var el = document.createElement('div');
+      el.className = 'wcard' + (v.learned ? ' learned' : '');
+      var meta = '처음 ' + (fmtDate(v.firstDate).big) + ' · ' + (v.count || 1) + '번 봤어';
+      var h = '';
+      h += '<div class="wtop"><span class="w">' + esc(v.head) + '</span>' + (v.learned ? '<span class="pos" style="background:#DFF3E4;color:#2E7A4C">✓ 외움</span>' : '') + '</div>';
+      if (v.note) h += '<p class="note">' + esc(v.note) + '</p>';
+      h += '<span class="pos">' + esc(v.pos) + '</span>';
+      h += '<p class="ko">' + esc(v.ko) + '</p>';
+      h += '<p class="ex">' + esc(v.ex) + '</p>';
+      h += '<p class="meta">' + esc(meta) + '</p>';
+      h += '<div class="wbtns">';
+      h += '<button class="vbtn" data-say="' + esc(v.head) + '">🔊 발음</button>';
+      h += '<button class="vbtn ghost" data-lr="' + esc(v.base) + '">' + (v.learned ? '↩ 다시 외우기' : '✓ 외웠어요') + '</button>';
+      h += '</div>';
+      el.innerHTML = h;
+      return el;
+    }
+
+    if (todo.length) {
+      var g1 = document.createElement('div');
+      g1.className = 'bgroup';
+      g1.textContent = '🌱 외울 단어 ' + todo.length + '개';
+      wrap.appendChild(g1);
+      var grid1 = document.createElement('div');
+      grid1.className = 'wordgrid';
+      todo.forEach(function (v) { grid1.appendChild(card(v)); });
+      wrap.appendChild(grid1);
+    }
+    if (learned.length) {
+      var g2 = document.createElement('div');
+      g2.className = 'bgroup';
+      g2.textContent = '✅ 외운 단어 ' + learned.length + '개';
+      wrap.appendChild(g2);
+      var grid2 = document.createElement('div');
+      grid2.className = 'wordgrid';
+      learned.forEach(function (v) { grid2.appendChild(card(v)); });
+      wrap.appendChild(grid2);
+    }
+
+    Array.prototype.forEach.call(wrap.querySelectorAll('[data-say]'), function (btn) {
+      btn.addEventListener('click', function () { speakText(btn.getAttribute('data-say'), 0.85); });
+    });
+    Array.prototype.forEach.call(wrap.querySelectorAll('[data-lr]'), function (btn) {
+      btn.addEventListener('click', function () { toggleLearned(btn.getAttribute('data-lr')); });
+    });
+  }
+
+  function toggleLearned(base) {
+    var b = loadBook();
+    if (!b[base]) return;
+    b[base].learned = !b[base].learned;
+    saveBook(b);
+    renderBook();
+    toast(b[base].learned ? '✓ 외웠어요! 정말 멋져~' : '다시 외워 볼까? 🍤');
+  }
+
+  function renderAll() {
+    renderCalendar();
+    renderEntryList();
+    renderBook();
+  }
+
+  /* ══════════ 탭 ══════════ */
+  function showView(name) {
+    ['write', 'cal', 'book'].forEach(function (v) {
+      var el = $('view-' + v);
+      if (el) el.classList.toggle('hide', v !== name);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('#tabs .tab'), function (b) {
+      b.classList.toggle('on', b.getAttribute('data-view') === name);
+    });
+    if (name === 'cal') { renderCalendar(); renderEntryList(); }
+    if (name === 'book') renderBook();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('#tabs .tab'), function (b) {
+    b.addEventListener('click', function () { showView(b.getAttribute('data-view')); });
+  });
+
+  $('calPrev').addEventListener('click', function () {
+    CAL.m--; if (CAL.m < 0) { CAL.m = 11; CAL.y--; }
+    CAL.sel = null; renderCalendar(); renderEntryList();
+  });
+  $('calNext').addEventListener('click', function () {
+    CAL.m++; if (CAL.m > 11) { CAL.m = 0; CAL.y++; }
+    CAL.sel = null; renderCalendar(); renderEntryList();
+  });
+  $('calTodayBtn').addEventListener('click', function () {
+    var n = new Date();
+    CAL.y = n.getFullYear(); CAL.m = n.getMonth(); CAL.sel = ymd(n);
+    renderCalendar(); renderEntryList();
+  });
+
+  function openEntry(id) {
+    var list = loadAll(), en = null;
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) { en = list[i]; break; }
+    if (!en) return;
+    if (recActive) stopRec();
+    showView('write');
+    ta.value = en.text || en.corrected || '';
+    dayInput.value = en.date || ymd(new Date());
+    refreshCount();
+    editingId = en.id;
+    var res = DiaryEngine.analyze(ta.value);
+    if (res) {
+      res.text = en.corrected || res.text;
+      if (en.comment && en.comment.good) res.comment = en.comment;
+      if (en.vocab && en.vocab.length) res.vocab = en.vocab;
+      showResult(res);
+    }
+    renderStars(en.stars || 0);
+    setStatus('일기장에서 불러왔어요. 고쳐서 다시 저장할 수 있어요.');
+  }
+
+  function deleteEntry(id) {
+    if (!confirm('이 일기를 일기장에서 지울까요? (되돌릴 수 없어요)')) return;
+    var list = loadAll().filter(function (e) { return e.id !== id; });
+    saveAll(list);
+    if (editingId === id) editingId = null;
+    renderAll();
+    toast('지웠어요');
+  }
+
+  /* ── 시작 ── */
+  refreshCount();
+  renderStars(3);
+  renderCalendar();
+  renderEntryList();
+  renderBook();
+  placeholder.classList.remove('hide');
+})();
+</script>
+</body>
+</html>
