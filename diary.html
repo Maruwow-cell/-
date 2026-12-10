@@ -129,6 +129,14 @@
 
   .hint{font-size:12.5px;color:var(--ink-soft);margin:12px 0 0;line-height:1.6}
   .hint b{color:#8A6B12}
+  .weekstrip{margin-top:12px;padding-top:11px;border-top:2px dashed #EADFC6}
+  .weekstrip .wsl{display:flex;align-items:center;justify-content:space-between;font-size:11.5px;font-weight:800;color:var(--ink-soft)}
+  .weekstrip .wsl .fire{color:#B4522B}
+  .wschips{display:flex;gap:5px;margin-top:5px}
+  .wschip{flex:1;min-width:0;text-align:center;border:2px solid var(--line);border-radius:11px;padding:4px 0;background:#FFFDF6;font-size:10.5px;font-weight:800;color:var(--ink-soft);line-height:1.25}
+  .wschip.on{background:#FFF3D6;border-color:#F0C97A;color:#8A6220}
+  .wschip.today{box-shadow:inset 0 0 0 2px #E2657A}
+  .wschip b{display:block;font-size:14px;line-height:1.15}
   details.help{margin-top:10px;font-size:13px;color:var(--ink-soft)}
   details.help summary{cursor:pointer;font-weight:800;color:#8A6B12}
 
@@ -326,6 +334,8 @@
           <button class="ghost" id="clearBtn">지우기</button>
           <button class="ghost" id="sampleBtn">예시로 해보기</button>
         </div>
+
+        <div class="weekstrip" id="weekStrip"></div>
 
         <details class="help">
           <summary>마이크가 안 될 때 (아이폰·아이패드)</summary>
@@ -1484,10 +1494,10 @@ if (typeof module !== 'undefined' && module.exports) module.exports = DiaryEngin
         var ex = '';
         var uniq = {};
         tp.items.forEach(function (it) {
+          if (!it.from) return;                 /* 새로 넣은 기호는 이유 설명으로 충분 */
           var key = it.from + '>' + it.to;
           if (uniq[key]) return;
           uniq[key] = 1;
-          if (!it.from) { ex += '<span class="b">' + esc(it.to) + '</span> '; return; }
           ex += '<span class="a">' + esc(it.from) + '</span> <span class="arr">→</span> <span class="b">' + esc(it.to || '삭제') + '</span>&nbsp; ';
         });
         var div = document.createElement('div');
@@ -1947,7 +1957,27 @@ if (typeof module !== 'undefined' && module.exports) module.exports = DiaryEngin
     toast(b[base].learned ? '✓ 외웠어요! 정말 멋져~' : '다시 외워 볼까? 🍤');
   }
 
+  function renderWeek() {
+    var el = $('weekStrip');
+    if (!el) return;
+    var set = {};
+    loadAll().forEach(function (e) { if (e.date) set[e.date] = 1; });
+    var st = streak();
+    var html = '<div class="wsl"><span>이번 주 출석</span>' +
+               (st > 1 ? '<span class="fire">🔥 ' + st + '일 연속</span>' : '<span>오늘도 한 편! 🍤</span>') + '</div><div class="wschips">';
+    for (var i = 6; i >= 0; i--) {
+      var d = new Date();
+      d.setDate(d.getDate() - i);
+      var key = ymd(d);
+      html += '<div class="wschip' + (set[key] ? ' on' : '') + (i === 0 ? ' today' : '') + '">' +
+              '<b>' + (set[key] ? '🍤' : '·') + '</b>' + DAYS[d.getDay()] + '</div>';
+    }
+    html += '</div>';
+    el.innerHTML = html;
+  }
+
   function renderAll() {
+    renderWeek();
     renderCalendar();
     renderEntryList();
     renderBook();
@@ -2017,6 +2047,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = DiaryEngin
   /* ── 시작 ── */
   refreshCount();
   renderStars(3);
+  renderWeek();
   renderCalendar();
   renderEntryList();
   renderBook();
