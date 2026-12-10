@@ -1728,7 +1728,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = DiaryEngin
     CAL.y = parseYmd(date) ? parseYmd(date).getFullYear() : CAL.y;
     CAL.m = parseYmd(date) ? parseYmd(date).getMonth() : CAL.m;
     renderAll();
-    toast('⭐ 일기장에 저장했어요!' + (current.vocab ? ' 단어 ' + current.vocab.length + '개도 단어장에 담았어요' : ''));
+    toast('⭐ 일기장에 저장! 단어 ' + ((current.vocab && current.vocab.length) || 0) + '개도 담았어 🍤');
   });
 
   function fmtDate(s) {
