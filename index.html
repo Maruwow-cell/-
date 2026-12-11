@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#fff7e8">
 <!-- 배포할 때 publish-to-pages.sh 가 이 값을 판본 표시로 바꿔 넣습니다 (새 판본 자동 새로고침용). -->
-<meta name="board-build" content="df76e087cb20">
+<meta name="board-build" content="cc4bf26762b5">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="용우네 대시보드">
 <title>용우네 대시보드</title>
@@ -2680,6 +2680,41 @@
           <button class="btn btn-ghost" id="clearDone-mission" type="button" disabled>완료 지우기</button>
         </div>
       </section>
+
+      <!-- 이번 주 용우 공부 기록 (월~일 · 주가 바뀌면 새로 시작) -->
+      <section class="card study" id="studyCard" aria-labelledby="studyTitle">
+        <div class="card-head">
+          <h2 id="studyTitle">
+            <span class="icon-chip"><svg aria-hidden="true"><use href="#icon-book"></use></svg></span>
+            이번 주 용우 공부 기록
+          </h2>
+          <span class="star-chip" id="studyStars">⭐ 0</span>
+          <span class="count" id="studyCount" aria-live="polite">이번 주 0일</span>
+          <button class="gift-btn" id="giftBtn" type="button" title="별 100개를 모으면 선물이 기다리고 있어요">
+            <span aria-hidden="true">🎁</span> 별 100개 모으면 선물!
+            <b id="giftProgress">0/100</b>
+          </button>
+        </div>
+        <div class="study-week" id="studyWeek" role="list" aria-label="이번 주 요일별 공부 기록"></div>
+      </section>
+
+      <!-- 읽어 볼 만한 글 (직접 적어 두고 기기끼리 함께 봐요) -->
+      <section class="card reads" id="readsCard" aria-labelledby="readsTitle">
+        <div class="card-head">
+          <h2 id="readsTitle">
+            <span class="icon-chip"><svg aria-hidden="true"><use href="#icon-book"></use></svg></span>
+            읽어 볼 만한 글
+          </h2>
+          <span class="count" id="readsCount">0개</span>
+        </div>
+        <form class="add-form flush reads-form" id="readsForm" autocomplete="off">
+          <input type="text" id="readsTitleInput" name="readsTitleInput" placeholder="제목" maxlength="80" aria-label="읽어 볼 글 제목">
+          <input type="text" id="readsNoteInput" name="readsNoteInput" placeholder="링크나 한 줄 메모" maxlength="240" aria-label="링크나 메모">
+          <button class="btn btn-primary" type="submit">추가</button>
+        </form>
+        <ul class="reads-list" id="readsList"></ul>
+        <p class="empty" id="readsEmpty" hidden>아직 적어 둔 글이 없어요. 읽어 볼 글을 적어 두세요.</p>
+      </section>
     </div>
 
     <!-- ══ 2단락 · 엄마 ═══════════════════════════════ -->
@@ -2886,40 +2921,6 @@
       </section>
     </div>
 
-    <!-- 이번 주 용우 공부 기록 (월~일 · 주가 바뀌면 새로 시작) -->
-    <section class="card study" id="studyCard" aria-labelledby="studyTitle">
-      <div class="card-head">
-        <h2 id="studyTitle">
-          <span class="icon-chip"><svg aria-hidden="true"><use href="#icon-book"></use></svg></span>
-          이번 주 용우 공부 기록
-        </h2>
-        <span class="star-chip" id="studyStars">⭐ 0</span>
-        <span class="count" id="studyCount" aria-live="polite">이번 주 0일</span>
-        <button class="gift-btn" id="giftBtn" type="button" title="별 100개를 모으면 선물이 기다리고 있어요">
-          <span aria-hidden="true">🎁</span> 별 100개 모으면 선물!
-          <b id="giftProgress">0/100</b>
-        </button>
-      </div>
-      <div class="study-week" id="studyWeek" role="list" aria-label="이번 주 요일별 공부 기록"></div>
-    </section>
-
-    <!-- 읽어 볼 만한 글 (직접 적어 두고 기기끼리 함께 봐요) -->
-    <section class="card reads" id="readsCard" aria-labelledby="readsTitle">
-      <div class="card-head">
-        <h2 id="readsTitle">
-          <span class="icon-chip"><svg aria-hidden="true"><use href="#icon-book"></use></svg></span>
-          읽어 볼 만한 글
-        </h2>
-        <span class="count" id="readsCount">0개</span>
-      </div>
-      <form class="add-form flush reads-form" id="readsForm" autocomplete="off">
-        <input type="text" id="readsTitleInput" name="readsTitleInput" placeholder="제목" maxlength="80" aria-label="읽어 볼 글 제목">
-        <input type="text" id="readsNoteInput" name="readsNoteInput" placeholder="링크나 한 줄 메모" maxlength="240" aria-label="링크나 메모">
-        <button class="btn btn-primary" type="submit">추가</button>
-      </form>
-      <ul class="reads-list" id="readsList"></ul>
-      <p class="empty" id="readsEmpty" hidden>아직 적어 둔 글이 없어요. 읽어 볼 글을 적어 두세요.</p>
-    </section>
   </main>
 
   <p class="page-foot">

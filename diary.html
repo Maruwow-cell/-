@@ -165,6 +165,22 @@
   .tip .ex .b{color:var(--ok);font-weight:800}
   .tip .ex .arr{color:var(--ink-soft);font-size:12px}
 
+  /* ── 한 단계 더 세련된 표현 ── */
+  .polish{margin-top:14px;border:2.5px solid #D9C9F0;border-radius:18px;padding:12px 13px;background:linear-gradient(160deg,#F5F0FF,#FFFDF9)}
+  .polish.hide{display:none}
+  .polish h3{margin:0 0 3px;font-size:16px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;color:#5B4387}
+  .polish .psub{margin:0 0 10px;font-size:12.5px;color:#7A6A93;font-weight:700}
+  .plist{display:grid;gap:8px}
+  .pitem{border:2px solid #E4DAF6;border-radius:14px;padding:9px 11px;background:#fff}
+  .pitem .phead{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-family:var(--eng)}
+  .pitem .pfrom{font-size:15px;color:#8A7761;text-decoration:line-through;text-decoration-thickness:1.5px}
+  .pitem .parr{color:#9C8BC0;font-size:12px}
+  .pitem .pto{font-size:18px;font-weight:800;color:#6B4BA8;line-height:1.25}
+  .pitem .vbtn{margin-left:auto}
+  .pitem .pko{margin:4px 0 0;font-size:12.5px;color:#7A6A93;line-height:1.45}
+  .pitem .pex{margin:5px 0 0;font-family:var(--eng);font-size:14px;color:#4A3F63;line-height:1.45;background:#F7F3FF;border-radius:9px;padding:4px 8px}
+  .pitem .pex b{color:#6B4BA8}
+
   /* ── comment ── */
   .comment{margin-top:14px;border:2.5px solid var(--ink);border-radius:18px;padding:13px 14px;background:linear-gradient(160deg,#FFF6E2,#FFFDF7);position:relative}
   .comment h3{margin:0 0 6px;font-size:16px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
@@ -332,6 +348,8 @@
   .dvocab{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
   .dvocab span{font-size:12px;font-weight:700;background:#FFF3D6;border:1.5px solid #EBD9AE;border-radius:999px;padding:3px 9px;color:#8A4B12}
   .dvocab span i{font-style:normal;color:#8A7761;font-weight:600}
+  .dvocab.dpolish span{background:#F5F0FF;border-color:#D9C9F0;color:#5B4387}
+  .dvocab.dpolish span b{color:#6B4BA8}
   .dacts{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap}
   .dempty{font-size:14px;color:var(--ink-soft);line-height:1.6}
 
@@ -443,6 +461,12 @@
 
         <div class="tips" id="tips"></div>
 
+        <div class="polish hide" id="polishBox">
+          <h3>✨ 한 단계 더 세련된 표현</h3>
+          <p class="psub">문법은 그대로! 내가 쓴 말을 더 멋지게 바꿔 보는 연습이에요. (일기에는 그대로 둬도 괜찮아)</p>
+          <div class="plist" id="polishList"></div>
+        </div>
+
         <div class="comment">
           <h3>
             <img class="av" src="assets/ebi-tempura.png" alt="" aria-hidden="true">
@@ -460,8 +484,8 @@
         </div>
 
         <div class="vocab" id="vocabBox">
-          <h3>🍤 오늘 꼭 외울 주요 단어 3개</h3>
-          <p class="vsub" id="vocabSub">새우튀김이 오늘 일기에서 골라 봤어! 듣고 따라 읽어 봐~</p>
+          <h3>🍤 오늘 일기에서 고른 단어</h3>
+          <p class="vsub" id="vocabSub">새우튀김이 오늘 일기 문장에서 골라 봤어! 듣고 따라 읽어 봐~</p>
           <div class="vocabgrid" id="vocabGrid"></div>
         </div>
 
@@ -892,34 +916,276 @@ var DiaryEngine = (function () {
     VOCAB[r[0]] = { ko: r[1], pos: r[2], ex: r[3], past: r[4] || null };
   });
 
-  var FILLER = ['because','delicious','together','yesterday','excited','friend','practice',
-                'always','finally','proud','weather','again'];
+  /* ── 보충 단어 사전 ──
+     일기에서 자주 나오는 말을 폭넓게 담아 두고, 예문은 아이가 쓴 일기 문장을 그대로 씁니다.
+     [단어, 뜻, 품사] */
+  var GLOSS = {};
+  [
+    /* 명사 */
+    ['grandma','할머니','명사'],['grandpa','할아버지','명사'],['grandmother','할머니','명사'],
+    ['grandfather','할아버지','명사'],['cousin','사촌','명사'],['uncle','삼촌, 외삼촌','명사'],
+    ['aunt','이모, 고모','명사'],['baby','아기','명사'],['playground','놀이터','명사'],
+    ['classroom','교실','명사'],['hospital','병원','명사'],['dentist','치과','명사'],
+    ['pharmacy','약국','명사'],['restaurant','식당','명사'],['supermarket','마트','명사'],
+    ['museum','박물관','명사'],['library','도서관','명사'],['academy','학원','명사'],
+    ['taekwondo','태권도','명사'],['swimming','수영','명사'],['piano','피아노','명사'],
+    ['violin','바이올린','명사'],['guitar','기타','명사'],['computer','컴퓨터','명사'],
+    ['phone','휴대폰','명사'],['tablet','태블릿','명사'],['cartoon','만화','명사'],
+    ['video','영상','명사'],['camera','카메라','명사'],['photo','사진','명사'],
+    ['picture','그림','명사'],['song','노래','명사'],['dance','춤','명사'],
+    ['trip','여행','명사'],['vacation','방학','명사'],['weekend','주말','명사'],
+    ['breakfast','아침 식사','명사'],['lunch','점심','명사'],['dinner','저녁 식사','명사'],
+    ['snack','간식','명사'],['chocolate','초콜릿','명사'],['hamburger','햄버거','명사'],
+    ['sandwich','샌드위치','명사'],['chicken','닭고기','명사'],['noodles','국수','명사'],
+    ['rice','밥','명사'],['soup','수프','명사'],['egg','달걀','명사'],['fruit','과일','명사'],
+    ['apple','사과','명사'],['banana','바나나','명사'],['grape','포도','명사'],
+    ['strawberry','딸기','명사'],['orange','오렌지','명사'],['watermelon','수박','명사'],
+    ['carrot','당근','명사'],['potato','감자','명사'],['tomato','토마토','명사'],
+    ['pet','반려동물','명사'],['animal','동물','명사'],['dinosaur','공룡','명사'],
+    ['lion','사자','명사'],['tiger','호랑이','명사'],['elephant','코끼리','명사'],
+    ['monkey','원숭이','명사'],['rabbit','토끼','명사'],['bear','곰','명사'],['snake','뱀','명사'],
+    ['turtle','거북이','명사'],['fish','물고기','명사'],['shark','상어','명사'],
+    ['whale','고래','명사'],['dolphin','돌고래','명사'],['robot','로봇','명사'],
+    ['block','블록','명사'],['puzzle','퍼즐','명사'],['sticker','스티커','명사'],
+    ['balloon','풍선','명사'],['kite','연','명사'],['bicycle','자전거','명사'],
+    ['scooter','킥보드','명사'],['car','자동차','명사'],['train','기차','명사'],
+    ['plane','비행기','명사'],['boat','배','명사'],['subway','지하철','명사'],
+    ['ticket','표','명사'],['money','돈','명사'],['coin','동전','명사'],['gift','선물','명사'],
+    ['letter','편지','명사'],['card','카드','명사'],['notebook','공책','명사'],
+    ['crayon','크레용','명사'],['pencil','연필','명사'],['eraser','지우개','명사'],
+    ['ruler','자','명사'],['desk','책상','명사'],['chair','의자','명사'],['window','창문','명사'],
+    ['door','문','명사'],['bed','침대','명사'],['room','방','명사'],['house','집','명사'],
+    ['kitchen','부엌','명사'],['bathroom','화장실','명사'],['garden','정원','명사'],
+    ['sky','하늘','명사'],['cloud','구름','명사'],['rainbow','무지개','명사'],['moon','달','명사'],
+    ['sea','바다','명사'],['river','강','명사'],['lake','호수','명사'],['island','섬','명사'],
+    ['city','도시','명사'],['town','동네','명사'],['street','거리','명사'],['store','가게','명사'],
+    ['shop','가게','명사'],['bank','은행','명사'],['station','역','명사'],['airport','공항','명사'],
+    ['test','시험','명사'],['quiz','퀴즈','명사'],['math','수학','명사'],['science','과학','명사'],
+    ['music','음악','명사'],['art','미술','명사'],['party','파티','명사'],['festival','축제','명사'],
+    ['concert','콘서트','명사'],['show','공연','명사'],['race','경주','명사'],['match','시합','명사'],
+    ['team','팀','명사'],['score','점수','명사'],['goal','골','명사'],['uniform','유니폼','명사'],
+    ['helmet','헬멧','명사'],['mask','마스크','명사'],['umbrella','우산','명사'],
+    ['glove','장갑','명사'],['scarf','목도리','명사'],['coat','코트','명사'],['sweater','스웨터','명사'],
+    ['pants','바지','명사'],['dress','원피스','명사'],['spoon','숟가락','명사'],['fork','포크','명사'],
+    ['plate','접시','명사'],['bowl','그릇','명사'],['blanket','담요','명사'],['pillow','베개','명사'],
+    ['soap','비누','명사'],['towel','수건','명사'],['toothbrush','칫솔','명사'],['medicine','약','명사'],
+    ['wheel','바퀴','명사'],['key','열쇠','명사'],['map','지도','명사'],['clock','시계','명사'],
+    ['calendar','달력','명사'],['name','이름','명사'],['number','숫자','명사'],['story','이야기','명사'],
+    ['word','단어','명사'],['page','쪽','명사'],['line','줄','명사'],['corner','모퉁이','명사'],
+    ['floor','바닥','명사'],['wall','벽','명사'],['roof','지붕','명사'],['yard','마당','명사'],
+    ['valley','계곡','명사'],['field','들판','명사'],['forest','숲','명사'],['hill','언덕','명사'],
+    ['hole','구멍','명사'],['stick','막대기','명사'],['stone','돌','명사'],['mud','진흙','명사'],
+    ['bubble','거품','명사'],['wind','바람','명사'],['shadow','그림자','명사'],['light','빛','명사'],
+    ['sound','소리','명사'],['smell','냄새','명사'],['wish','소원','명사'],['idea','생각','명사'],
+    ['feeling','기분','명사'],['smile','미소','명사'],['place','장소','명사'],['world','세상','명사'],
+    /* 동사 */
+    ['read','읽다','동사'],['do','하다','동사'],['have','가지다, 먹다','동사'],['be','이다','동사'],
+    ['put','놓다','동사'],['cut','자르다','동사'],['hit','때리다','동사'],['hurt','다치게 하다','동사'],
+    ['carry','들고 가다','동사'],['borrow','빌리다','동사'],['lend','빌려주다','동사'],
+    ['count','세다','동사'],['color','색칠하다','동사'],['glue','붙이다','동사'],['fold','접다','동사'],
+    ['kick','차다','동사'],['bake','굽다','동사'],['fry','튀기다','동사'],['mix','섞다','동사'],
+    ['spell','철자를 말하다','동사'],['understand','이해하다','동사'],['decide','정하다','동사'],
+    ['touch','만지다','동사'],['cheer','응원하다','동사'],['clap','박수 치다','동사'],
+    ['hike','등산하다','동사'],['sweep','쓸다','동사'],['plant','심다','동사'],['feed','먹이를 주다','동사'],
+    ['shower','샤워하다','동사'],['enjoy','즐기다','동사'],['shout','외치다','동사'],
+    /* 형용사 */
+    ['nice','좋은','형용사'],['cool','멋진, 시원한','형용사'],['fine','괜찮은','형용사'],
+    ['glad','기쁜','형용사'],['sick','아픈','형용사'],['full','배부른','형용사'],
+    ['thirsty','목마른','형용사'],['ready','준비된','형용사'],['dirty','더러운','형용사'],
+    ['new','새로운','형용사'],['old','오래된, 늙은','형용사'],['young','어린','형용사'],
+    ['fast','빠른','형용사'],['slow','느린','형용사'],['tall','키가 큰','형용사'],
+    ['short','짧은, 키가 작은','형용사'],['long','긴','형용사'],['heavy','무거운','형용사'],
+    ['soft','부드러운','형용사'],['sweet','달콤한','형용사'],['sour','신','형용사'],
+    ['spicy','매운','형용사'],['fresh','신선한','형용사'],['wet','젖은','형용사'],
+    ['dry','마른','형용사'],['dark','어두운','형용사'],['silly','엉뚱한','형용사'],
+    ['smart','똑똑한','형용사'],['brave','용감한','형용사'],['careful','조심하는','형용사'],
+    ['different','다른','형용사'],['same','같은','형용사'],['favorite','가장 좋아하는','형용사'],
+    ['special','특별한','형용사'],['healthy','건강한','형용사'],['safe','안전한','형용사'],
+    ['dangerous','위험한','형용사'],['bored','지루한','형용사'],['lucky','운이 좋은','형용사'],
+    ['sorry','미안한','형용사'],['right','맞는','형용사'],['wrong','틀린','형용사'],
+    ['empty','비어 있는','형용사'],['loud','시끄러운','형용사'],['sunny','화창한','형용사'],
+    ['cloudy','흐린','형용사'],['rainy','비 오는','형용사'],['snowy','눈 오는','형용사'],
+    ['windy','바람 부는','형용사'],
+    /* 부사 */
+    ['really','정말','부사'],['too','너무','부사'],['quickly','빨리','부사'],
+    ['slowly','천천히','부사'],['alone','혼자','부사'],['first','처음에','부사'],
+    ['next','다음에','부사'],['suddenly','갑자기','부사'],['carefully','조심해서','부사'],
+    ['happily','행복하게','부사'],['sadly','슬프게','부사'],['well','잘','부사'],
+    ['almost','거의','부사'],['already','벌써','부사'],['soon','곧','부사']
+  ].forEach(function (r) { GLOSS[r[0]] = { ko: r[1], pos: r[2], ex: '' }; });
+
+  /* ── 한 단계 더 세련된 표현 (일기 속 말은 그대로 두고, 더 멋진 말을 골라 보여 줘요) ── */
+  var UPGRADES = [
+    { re:/\bhad a lot of fun\b/i, to:'had a blast', ko:'아주 신나게 놀았어',
+      tip:"'a lot of fun'보다 'had a blast'가 더 신나 보여요." },
+    { re:/\bhad fun\b/i, to:'had a blast', ko:'아주 신나게 놀았어',
+      tip:"'had fun' 대신 'had a blast'라고 해 보세요." },
+    { re:/\bvery fun\b/i, to:'so much fun', ko:'아주 재미있는',
+      tip:"원어민은 'very fun'보다 'so much fun'을 더 많이 써요." },
+    { re:/\bwas fun\b/i, to:'was a blast', ko:'끝내줬어',
+      tip:"'It was a blast!'는 '정말 신났어!'라는 뜻이에요." },
+    { re:/\bvery good\b/i, to:'awesome', ko:'멋진, 굉장한',
+      tip:"'very good' 대신 'awesome' 한 단어로 말할 수 있어요." },
+    { re:/\bvery happy\b/i, to:'thrilled', ko:'아주 신이 난',
+      tip:"'very happy'보다 'thrilled'가 더 들떠 보여요." },
+    { re:/\bvery tired\b/i, to:'worn out', ko:'아주 지친',
+      tip:"'very tired' 대신 'worn out'이라고 해 보세요." },
+    { re:/\bvery hungry\b/i, to:'starving', ko:'배가 무지 고픈',
+      tip:"'very hungry'보다 'starving'이 더 배고파 보여요." },
+    { re:/\bvery big\b/i, to:'huge', ko:'어마어마하게 큰',
+      tip:"'very big' 대신 'huge' 한 단어면 충분해요." },
+    { re:/\bvery small\b/i, to:'tiny', ko:'아주 작은',
+      tip:"'very small' 대신 'tiny'라고 해 보세요." },
+    { re:/\bvery cold\b/i, to:'freezing', ko:'얼어붙을 만큼 추운',
+      tip:"'very cold'보다 'freezing'이 더 추워 보여요." },
+    { re:/\bvery hot\b/i, to:'boiling hot', ko:'찜통처럼 더운',
+      tip:"'very hot'보다 'boiling hot'이 더 뜨거워 보여요." },
+    { re:/\bvery funny\b/i, to:'hilarious', ko:'아주 웃긴',
+      tip:"'very funny'보다 'hilarious'가 더 웃겨요." },
+    { re:/\bvery scary\b/i, to:'super scary', ko:'무지 무서운',
+      tip:"'very scary' 대신 'super scary'라고 해 보세요." },
+    { re:/\bvery nice\b/i, to:'lovely', ko:'아주 사랑스러운',
+      tip:"'very nice'보다 'lovely'가 더 따뜻하게 들려요." },
+    { re:/\bwas delicious\b/i, to:'tasted amazing', ko:'맛이 끝내줬어',
+      tip:"'was delicious'보다 'tasted amazing'이 더 생생해요." },
+    { re:/\bdelicious\b/i, to:'mouth-watering', ko:'군침이 도는',
+      tip:"'delicious' 대신 'mouth-watering'이라고 해 보세요." },
+    { re:/\bwent home\b/i, to:'headed home', ko:'집으로 향했어',
+      tip:"'went home'보다 'headed home'이 더 자연스러워요." },
+    { re:/\bwent to\b/i, to:'headed to', ko:'(…로) 향했어',
+      tip:"'went to' 대신 'headed to'라고 해 보세요." },
+    { re:/\bplayed with my friends\b/i, to:'hung out with my friends', ko:'친구들과 어울려 놀았어',
+      tip:"'played with'보다 'hung out with'가 더 친근해요." },
+    { re:/\bplayed soccer\b/i, to:'had a soccer game', ko:'축구 경기를 했어',
+      tip:"'played soccer' 대신 'had a soccer game'이라고 해 보세요." },
+    { re:/\b(I|we) saw\b/i, to:'$1 spotted', ko:'(…를) 발견했어',
+      tip:"'saw'보다 'spotted'이 더 눈에 확 들어와요." },
+    { re:/\bI got\b/i, to:'I received', ko:'받았어',
+      tip:"선물을 받았을 때는 'I received'가 더 멋져요." },
+    { re:/\bate (breakfast|lunch|dinner)\b/i, to:'had $1', ko:'(끼니를) 먹었어',
+      tip:"'ate lunch'보다 'had lunch'가 더 자연스러워요." },
+    { re:/\bI ate\b/i, to:'I had', ko:'먹었어',
+      tip:"'I ate' 대신 'I had'라고 해도 똑같은 뜻이에요." },
+    { re:/\ba lot of\b/i, to:'lots of', ko:'아주 많은',
+      tip:"'a lot of'보다 'lots of'가 더 편하게 들려요." },
+    { re:/\bwoke up\b/i, to:'got up', ko:'(잠자리에서) 일어났어',
+      tip:"'woke up'은 눈을 뜬 것, 'got up'은 일어난 것! 둘 다 좋아요." },
+    { re:/\bI liked it\b/i, to:'I loved it', ko:'아주 좋아했어',
+      tip:"'liked'보다 'loved'가 더 신나 보여요." },
+    { re:/\bfelt happy\b/i, to:'felt awesome', ko:'기분이 끝내줬어',
+      tip:"'felt happy'보다 'felt awesome'이 더 들떠 보여요." },
+    { re:/\bgood time\b/i, to:'great time', ko:'아주 좋은 시간',
+      tip:"'good time'보다 'great time'이 더 좋아 보여요." },
+    { re:/\bsmiled\b/i, to:'beamed', ko:'환하게 웃었어',
+      tip:"'smiled'보다 'beamed'는 활짝 웃는 모습이에요." },
+    { re:/\bwalked to\b/i, to:'strolled to', ko:'천천히 걸어갔어',
+      tip:"'walked'보다 'strolled'는 산책하듯 걷는 모습이에요." },
+    { re:/\bvery well\b/i, to:'really well', ko:'아주 잘',
+      tip:"'very well'보다 'really well'이 더 자연스러워요." },
+    { re:/\bso good\b/i, to:'amazing', ko:'놀라울 만큼 좋은',
+      tip:"'so good' 대신 'amazing' 한 단어로 말해 봐요." }
+  ];
+
+  function escRe(s) { return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+
+  function sentenceAt(text, sents, at) {
+    var pos = 0;
+    for (var i = 0; i < sents.length; i++) {
+      var idx = text.indexOf(sents[i], pos);
+      if (idx < 0) continue;
+      if (at >= idx && at < idx + sents[i].length) return sents[i];
+      pos = idx + sents[i].length;
+    }
+    return '';
+  }
+
+  /* 일기(교정본) 속에 실제로 있는 평범한 표현만 골라서 더 세련된 말을 제안해요 */
+  function pickUpgrades(corrected) {
+    var text = String(corrected || '');
+    if (!text) return [];
+    var sents = splitSentences(text), out = [], spans = [];
+    for (var i = 0; i < UPGRADES.length && out.length < 3; i++) {
+      var u = UPGRADES[i];
+      var m = text.match(u.re);
+      if (!m || !m[0]) continue;
+      var start = m.index, from = m[0], end = start + from.length, over = false;
+      for (var k = 0; k < spans.length; k++) {
+        if (start < spans[k][1] && end > spans[k][0]) { over = true; break; }
+      }
+      if (over) continue;
+      var to = from.replace(u.re, u.to);
+      if (!to || to.toLowerCase() === from.toLowerCase()) continue;
+      spans.push([start, end]);
+      var sent = sentenceAt(text, sents, start);
+      var ex = '';
+      if (sent) {
+        ex = sent.replace(new RegExp(escRe(from), 'i'), function () { return to; });
+        if (ex.toLowerCase() === sent.toLowerCase()) ex = '';
+      }
+      out.push({ from: from, to: to, ko: u.ko || '', tip: u.tip || '', ex: ex, at: start });
+    }
+    out.sort(function (a, b) { return a.at - b.at; });
+    for (var x = 0; x < out.length; x++) delete out[x].at;
+    return out.slice(0, 3);
+  }
+
+  function singForm(w) {
+    if (!w || w.length < 3) return null;
+    if (/ies$/.test(w)) return w.slice(0, -3) + 'y';
+    if (/(ses|xes|ches|shes|zes)$/.test(w)) return w.slice(0, -2);
+    if (/s$/.test(w) && !/ss$/.test(w)) return w.slice(0, -1);
+    return null;
+  }
+
+  /* 문법 판단용 FUNC 안에 있어도 단어로 배울 만한 말들 */
+  var CONTENT_WORD = { like:1, love:1, well:1 };
 
   function pickVocab(tokens, corrected) {
     var seen = {}, list = [];
+    function info(base) { return VOCAB[base] || GLOSS[base] || null; }
+    var sents = splitSentences(corrected);
+    var sentCache = {};
+    function sentenceWith(head) {
+      if (sentCache[head] != null) return sentCache[head];
+      var re = new RegExp('\\b' + escRe(head) + '\\b', 'i'), hit = '';
+      for (var s = 0; s < sents.length; s++) {
+        if (re.test(sents[s])) { hit = sents[s].trim(); break; }
+      }
+      sentCache[head] = hit;
+      return hit;
+    }
+
     for (var i = 0; i < tokens.length; i++) {
       var t = tokens[i];
-      if (t.del || !t.t) continue;
+      if (t.del || t.ins || !t.t) continue;
       var l = String(t.t).toLowerCase();
-      if (!/^[a-z]+$/.test(l)) continue;
-      var base = null, isPast = false;
-      if (PAST2BASE[l] && VOCAB[PAST2BASE[l]]) { base = PAST2BASE[l]; isPast = true; }
-      else if (REG2BASE[l] && VOCAB[REG2BASE[l]]) { base = REG2BASE[l]; isPast = true; }
-      else if (VOCAB[l]) base = l;
-      if (!base || seen[base]) continue;
-      seen[base] = 1;
-      var v = VOCAB[base];
-      var head = isPast ? l : base;
-      var note = isPast ? ('원형: ' + base) : null;
-      var pos = v.pos + (isPast ? ' 과거형' : '');
-      var inDiary = '';
-      var sents = String(corrected).match(/[^.!?]+[.!?]*/g) || [];
-      for (var s = 0; s < sents.length; s++) {
-        if (new RegExp('\\b' + head + '\\b', 'i').test(sents[s])) { inDiary = sents[s].trim(); break; }
+      if (!/^[a-z]{2,}$/.test(l)) continue;
+      if ((FUNC[l] && !CONTENT_WORD[l]) || PROPER[l]) continue;
+      var base = null, isPast = false, plural = false;
+      if (info(l)) base = l;
+      else if (PAST2BASE[l] && info(PAST2BASE[l])) { base = PAST2BASE[l]; isPast = true; }
+      else if (REG2BASE[l] && info(REG2BASE[l])) { base = REG2BASE[l]; isPast = true; }
+      else {
+        var sg = singForm(l);
+        if (sg && info(sg)) { base = sg; plural = (info(sg).pos === '명사'); }
       }
-      var group = isPast && IRREG[base] ? 0 : (isPast ? 1 : (v.pos === '형용사' ? 2 : (v.pos === '명사' ? 3 : 4)));
-      list.push({ base: base, head: head, note: note, pos: pos, ko: v.ko, ex: v.ex,
-                  inDiary: inDiary, group: group });
+      if (!base || seen[base]) continue;
+      var v = info(base);
+      seen[base] = 1;
+      var head = l;
+      var inDiary = sentenceWith(head);
+      var verbish = !!(IRREG[base] || REG[base] || v.pos === '동사');
+      var pos = v.pos;
+      if (isPast) pos = (verbish ? '동사' : v.pos) + ' 과거형';
+      else if (plural) pos = '명사 복수형';
+      var group = isPast ? (IRREG[base] ? 0 : 1)
+                        : (v.pos === '형용사' ? 2 : (v.pos === '명사' ? 3 : (v.pos === '동사' ? 4 : 5)));
+      list.push({
+        base: base, head: head,
+        note: (isPast || (base !== l && !plural)) ? ('원형: ' + base) : (plural ? ('단수: ' + base) : null),
+        pos: pos,
+        ko: v.ko, ex: v.ex || inDiary, inDiary: inDiary, group: group
+      });
     }
 
     var picked = [], used = {};
@@ -931,23 +1197,13 @@ var DiaryEngine = (function () {
       }
       return false;
     }
-    /* 과거형 동사 → 형용사 → 명사 → 남은 것 순서로 하나씩 */
+    /* 과거형 동사 → 형용사 → 명사 → 남은 동사·부사 순서로 고르되,
+       일기 속에 실제로 나온 말만 담아요. 모자라면 3개보다 적게 보여 줘요. */
     takeFrom(0) || takeFrom(1);
     takeFrom(2);
     takeFrom(3);
-    var gs = [0, 1, 4, 2, 3];
+    var gs = [4, 5, 0, 1, 2, 3];
     for (var k = 0; k < gs.length && picked.length < 3; k++) takeFrom(gs[k]);
-
-    /* 짧은 일기면 초4 필수 단어로 채우기 (돌아가면서 골라 지겹지 않게) */
-    var off = (tokens.length + corrected.length) % FILLER.length;
-    for (var fi = 0; fi < FILLER.length * 2 && picked.length < 3; fi++) {
-      var fb = FILLER[(off + fi) % FILLER.length];
-      if (used[fb] || !VOCAB[fb]) continue;
-      used[fb] = 1;
-      var fv = VOCAB[fb];
-      picked.push({ base: fb, head: fb, note: null, pos: fv.pos, ko: fv.ko, ex: fv.ex,
-                    inDiary: '', group: 9, added: true });
-    }
 
     return picked.slice(0, 3);
   }
@@ -1028,14 +1284,34 @@ var DiaryEngine = (function () {
     return null;
   }
 
+  /* ── 과거 표시 찾기 ── */
+  var PAST_CUE = /\b(yesterday|today|tonight|last\s+(night|week|weekend|month|year|time)|ago|this\s+(morning|afternoon|evening)|that\s+day|just\s+now|on\s+(monday|tuesday|wednesday|thursday|friday|saturday|sunday))\b/;
+  /* be동사(am/is/are → was/were)는 '어제·지난주' 같은 확실한 지난 일 표시가 있을 때만 바꿔요 */
+  var PAST_STRONG = /\b(yesterday|last\s+(night|week|weekend|month|year|time)|ago|this\s+(morning|afternoon|evening)|that\s+day|just\s+now|on\s+(monday|tuesday|wednesday|thursday|friday|saturday|sunday))\b/;
+  /* 뜻이 두 가지인 과거형(bit·left·rose·won)은 '과거 이야기' 판단에서 빼요 */
+  var PAST_AMBIG = { bit:1, left:1, rose:1, won:1 };
+  function pastVerbIn(sentLow) {
+    var ws = String(sentLow).toLowerCase().match(/[a-z']+/g) || [];
+    for (var i = 0; i < ws.length; i++) {
+      if (PAST_AMBIG[ws[i]]) continue;
+      if (PAST_SET[ws[i]]) return true;
+      if (ws[i] === 'was' || ws[i] === 'were' || ws[i] === 'had' || ws[i] === 'did') return true;
+    }
+    return false;
+  }
+
   /* ── 한 문장 처리 ── */
   function processSentence(sentenceText, ctx) {
     var toks = tokenize(sentenceText);
     var sentLow = ' ' + sentenceText.toLowerCase().replace(/\s+/g, ' ') + ' ';
     var isQuestion = /^\s*(do|does|did|is|are|am|was|were|can|will|what|where|when|who|why|how|which)\b/i.test(sentenceText);
     var presentMark = /\b(every\s?day|everyday|every\s+(morning|night|week|weekend|month|year)|usually|always|often|sometimes|never|tomorrow|next\s+(week|month|year|time)|now|these\s+days|on\s+weekends)\b/.test(sentLow);
-    var pastMark = /\b(yesterday|last\s+(night|week|weekend|month|year|time)|ago|this\s+(morning|afternoon|evening)|that\s+day|just\s+now|on\s+(monday|tuesday|wednesday|thursday|friday|saturday|sunday))\b/.test(sentLow);
-    var pastMode = !isQuestion && !presentMark;
+    var pastMark = PAST_CUE.test(sentLow);
+    /* ★ 지난 일이라는 표시(어제·지난주·과거 동사)가 있을 때만 시제를 바꿔요.
+       표시가 없으면 아이가 쓴 시제를 그대로 두고 문법만 고쳐요. */
+    var pastMode = !isQuestion && !presentMark &&
+                   (pastMark || pastVerbIn(sentLow) || !!(ctx && ctx.pastCtx));
+    var bePastOk = PAST_STRONG.test(sentLow) || pastVerbIn(sentLow) || !!(ctx && ctx.pastStrong);
     var beGuard = /\b(name is|is my name|i am \d+|\d+\s+years? old|this is my|here is|i am a|i'm a|i am the|i'm the)\b/.test(sentLow);
     var i, t, l, p, n, lp, ln, base, form;
 
@@ -1231,7 +1507,7 @@ var DiaryEngine = (function () {
         setTok(t, matchCase(t.t, 'was'), "주어가 I/he/she/it이면 was를 써요.");
         continue;
       }
-      if (pastMode) {
+      if (pastMode && bePastOk) {
         if (l === 'am' || l === 'is') {
           n = nextKept(toks, i);
           if (n && /^going$/i.test(low(n))) continue;
@@ -1245,7 +1521,7 @@ var DiaryEngine = (function () {
     }
 
     /* 7-1) I'm happy → I was happy (일기에서는 과거로) */
-    if (pastMode && !beGuard) {
+    if (pastMode && bePastOk && !beGuard) {
       for (i = 0; i < toks.length; i++) {
         t = toks[i]; if (t.del) continue;
         l = low(t);
@@ -1282,7 +1558,7 @@ var DiaryEngine = (function () {
         l = low(t);
         if (!/^[a-z]+$/.test(l)) continue;
         p = prevKept(toks, i); lp = p ? low(p) : '';
-        if (lp === 'he' || lp === 'she' || lp === 'it') {
+        if (/^(he|she|it|mom|dad|mother|father|brother|sister|teacher|friend|dog|cat|grandma|grandpa|baby)$/.test(lp)) {
           if (l === 'have' || l === 'do' || l === 'go') {
             setTok(t, matchCase(t.t, thirdS(l)), "주어가 he/she/it이면 동사에 -s를 붙여요. " + thirdS(l) + "!");
             continue;
@@ -1443,7 +1719,7 @@ var DiaryEngine = (function () {
       var t = toks[i];
       if (t.del || !t.t) continue;
       var s = t.t;
-      var noSpace = /^[.,!?;:%)\]}]/.test(s) || /[(]$/.test(out);
+      var noSpace = /^[.,!?;:%)\]}]+$/.test(s) || /[(]$/.test(out);
       if (out && !noSpace) out += ' ';
       out += s;
     }
@@ -1503,7 +1779,13 @@ var DiaryEngine = (function () {
     if (!text) return null;
 
     var sentences = splitSentences(text);
-    var ctx = { pastVerbs: 0 };
+    var ctx = { pastVerbs: 0, pastCtx: false, pastStrong: false };
+    /* 일기 전체가 '지난 일' 이야기인지 먼저 살펴봐요 (과거 표시가 한 번이라도 나오면) */
+    for (var p0 = 0; p0 < sentences.length; p0++) {
+      var s0 = ' ' + sentences[p0].toLowerCase().replace(/\s+/g, ' ') + ' ';
+      if (PAST_CUE.test(s0) || pastVerbIn(s0)) ctx.pastCtx = true;
+      if (PAST_STRONG.test(s0)) ctx.pastStrong = true;
+    }
     var all = [];
     for (var i = 0; i < sentences.length; i++) {
       var toks = processSentence(sentences[i], ctx);
@@ -1559,7 +1841,8 @@ var DiaryEngine = (function () {
       tips: tips,
       stats: stats,
       comment: makeComment(stats, changes, corrected),
-      vocab: pickVocab(all, corrected)
+      vocab: pickVocab(all, corrected),
+      upgrades: pickUpgrades(corrected)
     };
   }
 
@@ -1806,7 +2089,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = DiaryEngin
     return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
   function attach(s) {
-    return /^[.,!?;:%)\\]}]/.test(s);
+    return /^[.,!?;:%)\]}]+$/.test(s);
   }
   function renderDiff(tokens, mode) {
     var html = '', prevOut = '';
@@ -1902,6 +2185,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = DiaryEngin
     if (intro) intro.textContent = res.comment.hello || '용우야, 오늘 일기 잘 읽었어! 나는 새우튀김이야 🍤';
 
     renderVocab(res.vocab || []);
+    renderPolish(res.upgrades || []);
 
     if (!currentStars || currentStars < 1) renderStars(3);
     if (!opts || !opts.quiet) {
@@ -1922,6 +2206,62 @@ if (typeof module !== 'undefined' && module.exports) module.exports = DiaryEngin
   }
   function saveBook(b) {
     try { localStorage.setItem(VSTORE, JSON.stringify(b)); } catch (e) {}
+  }
+
+  /* ── 예전에 저장된 일기를 새 규칙(원문 유지·일기 속 단어)으로 다시 정리 ──
+     아이가 쓴 원문(text)은 그대로 두고, 첨삭문·코멘트·단어만 새 엔진으로 다시 만들어요. */
+  function migrateEntries() {
+    var list = loadAll(), changed = false;
+    for (var i = 0; i < list.length; i++) {
+      var en = list[i];
+      if (!en || typeof en.text !== 'string' || !en.text.trim()) continue;
+      if (en.engine === 2) continue;
+      try {
+        var r = DiaryEngine.analyze(en.text);
+        if (!r) continue;
+        en.corrected = r.text;
+        en.tips = r.tips;
+        en.comment = r.comment;
+        en.changes = r.changes;
+        en.vocab = r.vocab || [];
+        en.upgrades = r.upgrades || [];
+        en.engine = 2;
+        changed = true;
+      } catch (e) {}
+    }
+    if (!changed) return false;
+    saveAll(list);
+    rebuildBook(list);
+    return true;
+  }
+
+  /* 단어장을 '지금 남아 있는 일기 속 단어'로 다시 채워요 (외운 표시는 그대로 살려요) */
+  function rebuildBook(list) {
+    var old = loadBook(), b = {};
+    for (var i = 0; i < list.length; i++) {
+      var en = list[i];
+      (en.vocab || []).forEach(function (it) {
+        if (!it || !it.base) return;
+        var cur = b[it.base];
+        if (!cur) {
+          b[it.base] = { base: it.base, head: it.head || it.base, note: it.note || null,
+                         pos: it.pos || '', ko: it.ko || '', ex: it.ex || '',
+                         firstDate: en.date, lastDate: en.date, count: 1, learned: false };
+        } else {
+          cur.count++;
+          if (en.date && (!cur.lastDate || en.date > cur.lastDate)) cur.lastDate = en.date;
+          if (en.date && (!cur.firstDate || en.date < cur.firstDate)) cur.firstDate = en.date;
+        }
+      });
+    }
+    Object.keys(b).forEach(function (k) {
+      var o = old[k];
+      if (!o) return;
+      b[k].learned = !!o.learned;
+      if (o.count) b[k].count = o.count;
+      if (o.firstDate) b[k].firstDate = o.firstDate;
+    });
+    saveBook(b);
   }
   function findEntry(id) {
     if (!id) return null;
@@ -1958,6 +2298,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = DiaryEngin
     entry.comment = res.comment;
     entry.changes = res.changes;
     entry.vocab = res.vocab || [];
+    entry.upgrades = res.upgrades || [];
+    entry.engine = 2;
     entry.stars = currentStars;
     entry.savedAt = nowIso;
     entry.auto = true;
@@ -2160,12 +2502,50 @@ if (typeof module !== 'undefined' && module.exports) module.exports = DiaryEngin
     } catch (e) { toast('복사가 안 됐어요. 길게 눌러 복사해 주세요.'); }
   }
 
+  /* ══════════ 한 단계 더 세련된 표현 ══════════ */
+  function markUp(text, needle) {
+    var t = String(text || ''), n = String(needle || '');
+    var i = n ? t.toLowerCase().indexOf(n.toLowerCase()) : -1;
+    if (i < 0) return esc(t);
+    return esc(t.slice(0, i)) + '<b>' + esc(t.slice(i, i + n.length)) + '</b>' + esc(t.slice(i + n.length));
+  }
+
+  function renderPolish(items) {
+    var box = $('polishBox'), list = $('polishList');
+    if (!box || !list) return;
+    list.innerHTML = '';
+    if (!items || !items.length) { box.classList.add('hide'); return; }
+    box.classList.remove('hide');
+    items.forEach(function (it) {
+      var card = document.createElement('div');
+      card.className = 'pitem';
+      var h = '<div class="phead"><span class="pfrom">' + esc(it.from) + '</span>' +
+              '<span class="parr">→</span><span class="pto">' + esc(it.to) + '</span>' +
+              '<button class="vbtn" data-psay="' + esc(it.to) + '">🔊</button></div>';
+      var note = '';
+      if (it.ko) note += it.ko;
+      if (it.tip) note += (note ? ' · ' : '') + it.tip;
+      if (note) h += '<p class="pko">' + esc(note) + '</p>';
+      if (it.ex) h += '<p class="pex">' + markUp(it.ex, it.to) + '</p>';
+      card.innerHTML = h;
+      list.appendChild(card);
+    });
+    Array.prototype.forEach.call(list.querySelectorAll('[data-psay]'), function (b) {
+      b.addEventListener('click', function () { speakText(b.getAttribute('data-psay'), 0.85); });
+    });
+  }
+
   /* ══════════ 주요 단어 ══════════ */
   function renderVocab(items) {
-    var box = $('vocabBox'), grid = $('vocabGrid');
+    var box = $('vocabBox'), grid = $('vocabGrid'), sub = $('vocabSub');
     grid.innerHTML = '';
     if (!items || !items.length) { box.classList.add('hide'); return; }
     box.classList.remove('hide');
+    if (sub) {
+      sub.textContent = items.length >= 3
+        ? '오늘 일기 문장에서 ' + items.length + '개를 골랐어! 듣고 따라 읽어 봐~'
+        : '오늘 일기 문장에서 ' + items.length + '개를 골랐어. 문장을 더 쓰면 단어도 더 모여~';
+    }
     items.forEach(function (it, idx) {
       var card = document.createElement('div');
       card.className = 'vcard' + (idx === 1 ? ' v2' : (idx === 2 ? ' v3' : ''));
@@ -2174,11 +2554,12 @@ if (typeof module !== 'undefined' && module.exports) module.exports = DiaryEngin
       if (it.note) h += '<p class="note">' + esc(it.note) + '</p>';
       h += '<span class="pos">' + esc(it.pos || '') + '</span>';
       h += '<p class="ko">' + esc(it.ko) + '</p>';
-      if (it.ex) h += '<p class="ex">' + esc(it.ex) + '</p>';
+      var exShown = it.ex && String(it.ex).toLowerCase() !== String(it.inDiary || '').toLowerCase();
+      if (exShown) h += '<p class="ex">' + esc(it.ex) + '</p>';
       if (it.inDiary) h += '<p class="mine">' + esc(it.inDiary) + '</p>';
       h += '<div class="vbtns">' +
            '<button class="vbtn" data-say="' + esc(it.head) + '">🔊 발음</button>' +
-           (it.ex ? '<button class="vbtn ghost" data-sayex="' + esc(it.ex) + '">📢 문장</button>' : '') +
+           (exShown ? '<button class="vbtn ghost" data-sayex="' + esc(it.ex) + '">📢 문장</button>' : '') +
            '</div>';
       card.innerHTML = h;
       grid.appendChild(card);
@@ -2329,6 +2710,13 @@ if (typeof module !== 'undefined' && module.exports) module.exports = DiaryEngin
       h += '<div class="dlbl">🍤 오늘의 단어</div><div class="dvocab">';
       en.vocab.forEach(function (v) {
         h += '<span>' + esc(v.head) + ' <i>' + esc(v.ko || '') + '</i></span>';
+      });
+      h += '</div>';
+    }
+    if ((en.upgrades || []).length) {
+      h += '<div class="dlbl">✨ 더 세련된 표현</div><div class="dvocab dpolish">';
+      en.upgrades.slice(0, 2).forEach(function (u) {
+        h += '<span>' + esc(u.from) + ' → <b>' + esc(u.to) + '</b></span>';
       });
       h += '</div>';
     }
@@ -2536,12 +2924,12 @@ if (typeof module !== 'undefined' && module.exports) module.exports = DiaryEngin
       '<span style="color:#8A7761;font-size:13px">· 외운 단어 ' + learned.length + '개</span></div>' +
       '<div class="bar"><i style="width:' + pct + '%"></i></div>' +
       '<p style="margin:6px 0 0;font-size:12.5px;color:#8A7761">' +
-        (all.length ? '"외웠어요 ✓"를 누르면 초록색으로 바뀌어! 천천히 다 외워 보자~' : '일기를 저장하면 주요 단어 3개가 여기로 모여요!') + '</p>';
+        (all.length ? '"외웠어요 ✓"를 누르면 초록색으로 바뀌어! 천천히 다 외워 보자~' : '일기를 저장하면 일기 속 단어가 여기로 모여요!') + '</p>';
 
     var wrap = $('bookList');
     wrap.innerHTML = '';
     if (!all.length) {
-      wrap.innerHTML = '<p class="empty">아직 모은 단어가 없어요.<br>영어 일기를 쓰고 저장하면 <b>주요 단어 3개</b>가 차곡차곡 쌓여요 🍤</p>';
+      wrap.innerHTML = '<p class="empty">아직 모은 단어가 없어요.<br>영어 일기를 쓰고 저장하면 <b>오늘 일기에서 고른 단어</b>가 차곡차곡 쌓여요 🍤</p>';
       return;
     }
 
@@ -2667,7 +3055,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = DiaryEngin
     if (res) {
       res.text = en.corrected || res.text;
       if (en.comment && en.comment.good) res.comment = en.comment;
-      if (en.vocab && en.vocab.length) res.vocab = en.vocab;
+      if ((!res.vocab || !res.vocab.length) && en.vocab && en.vocab.length) res.vocab = en.vocab;
+      if ((!res.upgrades || !res.upgrades.length) && en.upgrades && en.upgrades.length) res.upgrades = en.upgrades;
       showResult(res, { quiet: !!quiet });
     }
     setSaveState('', savedLabel(en.date));
@@ -2677,6 +3066,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = DiaryEngin
 
   /* ══════════ 시작 ══════════ */
   function boot() {
+    migrateEntries();
     refreshCount();
     renderStars(3);
     renderWeek();
