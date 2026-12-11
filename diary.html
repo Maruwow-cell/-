@@ -1900,6 +1900,7 @@
   dayInput.addEventListener('change', function () {
     var ds = dayInput.value;
     if (!ds) return;
+    if (autoTimer) { clearTimeout(autoTimer); autoTimer = null; }   // 날짜를 바꾸는 중에는 자동 저장을 잠깐 멈춞요
     if (!ta.value.trim() && !rewriteTa.value.trim()) {
       var list = loadAll().filter(function (e) { return e.date === ds; });
       if (list.length === 1) { openEntry(list[0].id, true); return; }
@@ -1914,6 +1915,7 @@
 
   function writeForDate(ds) {
     if (wantListen || recState !== 'idle') stopRec();
+    if (autoTimer) { clearTimeout(autoTimer); autoTimer = null; }
     dayInput.value = ds;
     showView('write');
     queueDraft();
