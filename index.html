@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#fff7e8">
 <!-- 배포할 때 publish-to-pages.sh 가 이 값을 판본 표시로 바꿔 넣습니다 (새 판본 자동 새로고침용). -->
-<meta name="board-build" content="a955a784b5a2">
+<meta name="board-build" content="16797aa0368f">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="용우네 대시보드">
 <title>용우네 대시보드</title>
@@ -240,6 +240,85 @@
   @keyframes piggyPop {
     0%, 100% { transform: scale(1); }
     50% { transform: scale(1.06); }
+  }
+
+  /* ── 🎨 스킨 (배경 그림 + 반투명 카드) ──────────────── */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: center / cover no-repeat;
+    pointer-events: none;
+  }
+  body[data-skin="xmas-bed"]::before { background-image: url("assets/skin-xmas-bed.jpg"); }
+  body[data-skin="xmas-tree"]::before { background-image: url("assets/skin-xmas-tree.jpg"); }
+  body[data-skin="xmas-aurora"]::before { background-image: url("assets/skin-xmas-aurora.jpg"); }
+
+  /* 스킨을 골랐을 때: 카드·머리글은 살짝 비치게, 글자는 그대로 읽히게 */
+  body[data-skin]:not([data-skin="default"]) .card,
+  body[data-skin]:not([data-skin="default"]) .hero {
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    border-color: rgba(255, 255, 255, .72);
+  }
+  body[data-skin]:not([data-skin="default"]) .card { background: rgba(255, 255, 255, .86); }
+  body[data-skin]:not([data-skin="default"]) .card.status { background: rgba(255, 252, 243, .87); }
+  body[data-skin]:not([data-skin="default"]) .card.schedule { background: rgba(255, 255, 255, .87); }
+  body[data-skin]:not([data-skin="default"]) .card.offdays { background: rgba(248, 252, 255, .87); }
+  body[data-skin]:not([data-skin="default"]) .card.mission { background: rgba(236, 251, 243, .87); }
+  body[data-skin]:not([data-skin="default"]) .card.study { background: rgba(255, 253, 247, .87); }
+  body[data-skin]:not([data-skin="default"]) .card.reads { background: rgba(255, 253, 247, .87); }
+  body[data-skin]:not([data-skin="default"]) .card.todo[data-who="yongwoo"] { background: rgba(255, 249, 232, .88); }
+  body[data-skin]:not([data-skin="default"]) .card.todo[data-who="mom"] { background: rgba(255, 243, 247, .88); }
+  body[data-skin]:not([data-skin="default"]) .card.todo[data-who="dad"] { background: rgba(240, 248, 255, .88); }
+  body[data-skin]:not([data-skin="default"]) .hero {
+    background: rgba(255, 253, 247, .84);
+    box-shadow: 0 10px 24px rgba(80, 66, 40, .10);
+  }
+  body[data-skin]:not([data-skin="default"]) .card .quest,
+  body[data-skin]:not([data-skin="default"]) .card .mcal,
+  body[data-skin]:not([data-skin="default"]) .card .cal,
+  body[data-skin]:not([data-skin="default"]) .card .reads-item,
+  body[data-skin]:not([data-skin="default"]) .card .study-day {
+    background-color: rgba(255, 255, 255, .72);
+  }
+
+  /* 스킨 고르기 팝업 */
+  .skin-panel { max-width: 460px; }
+  .skin-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .skin-option {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 7px;
+    border: 2px solid #f1e7d6;
+    border-radius: 16px;
+    background: #fffdf8;
+    font: inherit;
+    cursor: pointer;
+    transition: border-color .15s ease, box-shadow .15s ease, transform .12s ease;
+  }
+  .skin-option:hover { border-color: #ffd79a; }
+  .skin-option:active { transform: translateY(1px); }
+  .skin-option.is-selected {
+    border-color: #f0bb45;
+    box-shadow: 0 0 0 3px rgba(255, 208, 94, .28);
+  }
+  .skin-thumb {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 11px;
+    border: 1px solid #f1e7d6;
+    background: center / cover no-repeat;
+  }
+  .skin-thumb-default { background: linear-gradient(180deg, #fffaf0 0%, #fdf7e9 45%, #eef7ff 100%); }
+  .skin-name { font-size: 11.5px; font-weight: 900; letter-spacing: -.01em; color: #6b4a22; text-align: center; }
+  .skin-option.is-selected .skin-name { color: #b0821a; }
+  @media (max-width: 719px) {
+    .skin-grid { gap: 8px; }
+    .skin-name { font-size: 11px; }
   }
 
   /* 실시간 동기화 상태 (머리글과 같은 줄에 놓이는 작은 알약) */
@@ -487,6 +566,85 @@
   .col-yongwoo .col-label { color: var(--amber-deep); --col-dot: #e3a83e; }
   .col-mom .col-label { color: var(--pink-deep); --col-dot: #ef8ba4; }
   .col-dad .col-label { color: var(--sky-deep); --col-dot: #6aa8e8; }
+
+  /* 단락 머리줄: 라벨 + (용우) 영어 일기장 버튼 */
+  .col-head { display: flex; align-items: center; gap: 6px; min-width: 0; margin: 4px 4px 0; }
+  .col-head .col-label { margin: 0; flex: none; }
+  .diary-btn {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 10px;
+    border: 1px solid #ffdca6;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #fff8e8, #ffeed1);
+    color: #a9721a;
+    font: inherit;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: -.01em;
+    white-space: nowrap;
+    cursor: pointer;
+    flex: none;
+  }
+  .diary-btn:hover { border-color: #ffcb74; background: linear-gradient(180deg, #fff6dd, #ffe8c2); }
+  .diary-btn:active { transform: translateY(1px); }
+
+  /* 🍤 영어 일기장 — 대시보드 위에 전체 화면으로 열린다 */
+  .diary-view {
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    display: flex;
+    flex-direction: column;
+    background: #fbf7ef;
+  }
+  .diary-view[hidden] { display: none; }
+  .diary-view-bar {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: calc(7px + env(safe-area-inset-top)) 12px 7px;
+    border-bottom: 1px solid #f1e7d6;
+    background: linear-gradient(180deg, #fffdf7, #fff8ea);
+  }
+  .diary-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 13px;
+    border: 1px solid #f0e2c8;
+    border-radius: 999px;
+    background: #fff;
+    color: #7a5a2a;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: -.01em;
+    cursor: pointer;
+    flex: none;
+  }
+  .diary-back:hover { border-color: #ffd79a; background: #fffaf0; }
+  .diary-back:active { transform: translateY(1px); }
+  .diary-view-title {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin: 0;
+    margin-left: auto;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: -.01em;
+    color: #8a6a2a;
+  }
+  .diary-frame { flex: 1 1 auto; width: 100%; min-height: 0; border: 0; background: #fff; }
+  body.is-diary { overflow: hidden; }
+  @media (max-width: 719px) {
+    .diary-view-title { font-size: 12px; }
+    .diary-back { padding: 5px 11px; font-size: 12px; }
+  }
 
   .card {
     position: relative;
@@ -1883,18 +2041,17 @@
 
     .col { gap: 8px; min-height: 0; }
     /* 1단락(용우): 할 일 · 미션 · 공부 기록 · 읽을 글 — 네 카드가 한 단락에 */
-    .col-yongwoo { grid-template-rows: auto minmax(0, 1.04fr) minmax(0, 1.06fr) minmax(0, .48fr) minmax(0, .45fr); }
-    /* 카드가 넷이라 용우 단락만 더 조인다: 퀘스트 줄 · 저금통 · 머리글 */
-    .col-yongwoo .quest { padding: 2px 5px 2px; }
-    .col-yongwoo .quest-top { margin-bottom: 2px; }
-    .col-yongwoo .quest-badge { padding: 1px 6px; font-size: 11px; }
-    .col-yongwoo .streak-chip { padding: 1px 5px; font-size: 10px; }
-    .col-yongwoo .quest-bar { height: 4px; }
-    .col-yongwoo .day-dots { height: 14px; gap: 3px; margin-top: 1px; }
-    .col-yongwoo .day-dot { width: 14px; height: 14px; font-size: 8px; }
-    .col-yongwoo .card.mission .piggy { padding: 1px 5px 1px 2px; gap: 3px; }
-    .col-yongwoo .card.mission .piggy-art { width: 24px; }
-    .col-yongwoo .card.mission .piggy-day { width: 16px; height: 16px; font-size: 8px; }
+    .col-yongwoo { grid-template-rows: auto minmax(0, 1fr) minmax(0, 1.17fr) minmax(0, .53fr) minmax(0, .46fr); }
+    /* 카드가 넷이라 용우 단락만 더 조인다: 퀘스트 줄 여백 · 저금통 · 아래 한 줄 */
+    .col-yongwoo .quest { padding: 1px 4px 1px; }
+    .col-yongwoo .quest-top { margin-bottom: 1px; }
+    .col-yongwoo .quest-bar { height: 5px; }
+    .col-yongwoo .card.todo .todo-foot,
+    .col-yongwoo .card.mission .todo-foot { display: none; }
+    .col-yongwoo .card.mission .piggy { padding: 0 4px 0 1px; gap: 2px; }
+    .col-yongwoo .card.mission .piggy-art { width: 22px; }
+    .col-yongwoo .card.mission .piggy-days { gap: 2px; }
+    .col-yongwoo .card.mission .piggy-day { width: 14px; height: 14px; font-size: 7px; }
     .col-yongwoo .card.mission .piggy-line { font-size: 8px; }
     .col-yongwoo .card.mission .piggy-line b { font-size: 10px; }
     /* 엄마 단락: 할 일 + 일정 */
@@ -1910,6 +2067,8 @@
       letter-spacing: .1em;
     }
     .col-label::before { width: 5px; height: 5px; }
+    .col-head { margin: 0; height: 15px; gap: 4px; }
+    .diary-btn { padding: 0 7px; height: 15px; font-size: 9px; gap: 3px; border-radius: 999px; }
 
     /* ③ 카드 공통 콤팩트 */
     .card {
@@ -2096,8 +2255,8 @@
     .card.study .gift-btn { padding: 1px 5px; gap: 3px; font-size: 8.5px; }
     .card.study .star-chip { padding: 1px 4px; font-size: 8px; }
     .card.study .count { padding: 1px 4px; font-size: 8px; }
-    .study-week { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
-    .study-day { gap: 1px; padding: 2px 3px 2px; border-radius: 7px; }
+    .study-week { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 3px; }
+    .study-day { gap: 1px; padding: 2px 4px 2px; border-radius: 7px; }
     .study-day-head { gap: 2px; font-size: 7.5px; }
     .study-day-head b { font-size: 9px; }
     .study-items {
@@ -2107,7 +2266,7 @@
       max-height: none;
       flex: 1 1 auto;
     }
-    .study-item { padding: 0 3px; font-size: 7.5px; border-radius: 4px; }
+    .study-item { padding: 0 3px; font-size: 7.5px; line-height: 1.2; border-radius: 4px; flex: none; }
     .study-none { font-size: 7.5px; }
 
     /* 읽어 볼 만한 글 — 단락 폭에 맞춘 입력줄 + 목록 */
@@ -2207,8 +2366,11 @@
     .board { gap: 6px; }
     .col { gap: 6px; }
     .col-label { display: none; }
-    .col-yongwoo, .col-mom { grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); }
-    .col-dad { grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); }
+    .col-head { height: 13px; }
+    .diary-btn { height: 13px; padding: 0 6px; font-size: 8.5px; }
+    .col-yongwoo { grid-template-rows: 13px minmax(0, 1fr) minmax(0, 1.17fr) minmax(0, .53fr) minmax(0, .46fr); }
+    .col-mom { grid-template-rows: 13px minmax(0, 1fr) minmax(0, 1fr); }
+    .col-dad { grid-template-rows: 13px minmax(0, 1fr) minmax(0, 1fr); }
     .card { padding: 6px 8px; border-radius: 12px; }
     .cal-day { min-height: 0; font-size: 8px; line-height: 1.1; }
     .cal-pad { min-height: 0; }
@@ -2242,9 +2404,11 @@
     .board { gap: 5px; }
     .col { gap: 4px; }
     .col-label { display: none; }
-    .col-yongwoo { grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) minmax(0, .72fr) minmax(0, .72fr); }
-    .col-mom { grid-template-rows: minmax(0, .82fr) minmax(0, 1.18fr); }
-    .col-dad { grid-template-rows: minmax(0, .82fr) minmax(0, 1.18fr); }
+    .col-head { height: 12px; margin: 0; }
+    .diary-btn { height: 12px; padding: 0 5px; font-size: 8px; gap: 2px; }
+    .col-yongwoo { grid-template-rows: 12px minmax(0, 1fr) minmax(0, 1fr) minmax(0, .68fr) minmax(0, .68fr); }
+    .col-mom { grid-template-rows: 12px minmax(0, .74fr) minmax(0, 1.26fr); }
+    .col-dad { grid-template-rows: 12px minmax(0, .74fr) minmax(0, 1.26fr); }
 
     .card { padding: 3px 5px; border-radius: 9px; }
     .card-head { margin-bottom: 1px; gap: 1px 4px; }
@@ -2271,7 +2435,7 @@
     .card.todo[data-who] .add-form input,
     .card.mission .add-form input { min-height: 22px; font-size: 16px; padding: 0 5px; border-radius: 6px; }
     .card.todo[data-who] .add-form .btn,
-    .card.mission .add-form .btn { min-height: 22px; padding: 0 6px; font-size: 9px; border-radius: 6px; }
+    .card.mission .add-form .btn { min-height: 22px; padding: 0 6px; font-size: 9px; border-radius: 6px; flex: 0 0 auto; }
     .todo-main { min-height: 22px; padding: 1px 0; }
     .todo-main input[type="checkbox"] { width: 14px; height: 14px; }
     .todo-text { font-size: 9.5px; }
@@ -2280,11 +2444,11 @@
     .card.mission .buddy { grid-row: 2 / 5; grid-column: 2 / 3; margin: 0 auto; }
     .card.mission .piggy { display: none; }
     .card.todo[data-who] .quest,
-    .card.mission .quest { grid-area: quest; grid-column: 1 / 2; padding: 1px 3px 2px; border-radius: 6px; }
+    .card.mission .quest { grid-area: quest; grid-column: 1 / 2; padding: 0 3px 1px; border-radius: 6px; }
     .card.todo[data-who] .quest-top,
-    .card.mission .quest-top { margin-bottom: 1px; gap: 2px; flex-wrap: nowrap; overflow: hidden; }
-    .quest-badge { padding: 0 4px; font-size: 8.5px; border-width: 1px; }
-    .streak-chip { padding: 0 4px; font-size: 8px; }
+    .card.mission .quest-top { display: none; }
+    .quest-badge { padding: 0 4px; font-size: 8px; line-height: 1.3; border-width: 1px; }
+    .streak-chip { padding: 0 4px; font-size: 8px; line-height: 1.3; }
     .quest-bar { height: 3px; }
     .card.todo[data-who] .day-dots,
     .card.mission .day-dots { display: none; }
@@ -2304,12 +2468,12 @@
     .study-day-head { font-size: 6.5px; gap: 1px; }
     .study-day-head b { font-size: 7.5px; }
     .study-day-head span { display: none; }
-    .study-items { max-height: none; gap: 0; }
+    .study-items { max-height: none; gap: 0; overflow: hidden; }
     .study-item { padding: 0 2px; font-size: 6.5px; line-height: 1.3; border-radius: 3px; }
-    .study-none { font-size: 6.5px; }
+    .study-none { font-size: 6.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .card.reads .reads-form { gap: 1px; }
     .card.reads .reads-form input { height: 17px; font-size: 9px; border-radius: 5px; }
-    .card.reads .reads-form .btn { padding: 0 6px; font-size: 8.5px; border-radius: 5px; }
+    .card.reads .reads-form .btn { padding: 0 6px; font-size: 8.5px; border-radius: 5px; flex: 0 0 auto; }
     .card.reads .reads-list { gap: 1px; }
     .card.reads .reads-item { padding: 0 3px; border-radius: 5px; }
     .card.reads .reads-title { font-size: 8.5px; }
@@ -2330,9 +2494,14 @@
     .mcal-detail-date { font-size: 7.5px; }
     .mcal-add { min-height: 13px; padding: 0 4px; font-size: 7px; border-radius: 4px; }
     .badge.sage { padding: 0 3px; font-size: 6.5px; }
-    #eventForm { gap: 2px; }
-    #eventForm input { min-height: 19px; font-size: 16px; }
+    #eventForm { grid-template-columns: minmax(0, 1fr) auto; gap: 2px; }
+    #eventForm input[type="text"] { grid-column: 1; grid-row: 1; }
+    #eventForm input[type="datetime-local"] { grid-column: 1 / -1; grid-row: 2; }
+    #eventForm .btn { grid-column: 2; grid-row: 1; }
+    #eventForm input { min-height: 19px; font-size: 16px; padding: 0 4px; }
     #eventForm .btn { min-height: 19px; padding: 0 6px; font-size: 8.5px; border-radius: 5px; }
+    /* 달력 아래 '+ 일정 추가'는 늘 보이는 입력줄과 겹치므로 접는다 */
+    .card.schedule .mcal-add { display: none; }
 
     /* 아빠 휴무일 카드 */
     .card.offdays { gap: 3px; }
@@ -2348,7 +2517,7 @@
     .offday-list .icon-btn { width: 12px; height: 12px; font-size: 9px; }
     .card.offdays .add-form { gap: 3px; }
     .card.offdays .add-form input[type="date"] { min-height: 22px; padding: 0 4px; border-radius: 6px; }
-    .card.offdays .add-form .btn { min-height: 22px; padding: 0 6px; font-size: 9px; border-radius: 6px; }
+    .card.offdays .add-form .btn { min-height: 22px; padding: 0 6px; font-size: 9px; border-radius: 6px; flex: 0 0 auto; }
     .card.offdays .hint { font-size: 7.5px; }
   }
 
@@ -2679,7 +2848,7 @@
     <div class="hero-text">
       <div class="hero-line1">
         <h1>용우네 대시보드</h1>
-        <p class="hero-when"><button class="sync-pill" id="syncPill" type="button" data-state="connecting" title="눌러서 다른 기기의 변경까지 새로 받아 옵니다" hidden><span class="sync-dot" aria-hidden="true"></span><span id="syncText" aria-live="polite">연결 중</span></button><button class="history-pill" id="historyBtn" type="button" aria-haspopup="dialog" aria-controls="historyModal" title="지난 날 달성한 할 일을 봅니다"><span aria-hidden="true">📜</span><span id="historyBtnText">달성 기록</span></button></p>
+        <p class="hero-when"><button class="sync-pill" id="syncPill" type="button" data-state="connecting" title="눌러서 다른 기기의 변경까지 새로 받아 옵니다" hidden><span class="sync-dot" aria-hidden="true"></span><span id="syncText" aria-live="polite">연결 중</span></button><button class="history-pill" id="historyBtn" type="button" aria-haspopup="dialog" aria-controls="historyModal" title="지난 날 달성한 할 일을 봅니다"><span aria-hidden="true">📜</span><span id="historyBtnText">달성 기록</span></button><button class="history-pill skin-pill" id="skinBtn" type="button" aria-haspopup="dialog" aria-controls="skinModal" title="대시보드 배경 스킨을 고릅니다"><span aria-hidden="true">🎨</span><span>스킨</span></button></p>
       </div>
       <div class="hero-line2">
         <span class="hero-date" id="todayDate">—</span>
@@ -2705,7 +2874,10 @@
 
     <!-- ══ 1단락 · 용우 ═══════════════════════════════ -->
     <div class="col col-yongwoo">
-      <p class="col-label">용우</p>
+      <div class="col-head">
+        <p class="col-label">용우</p>
+        <button class="diary-btn" id="diaryBtn" type="button" aria-haspopup="dialog" aria-controls="diaryOverlay" title="용우 영어 일기장을 엽니다"><span aria-hidden="true">🍤</span> 영어 일기장</button>
+      </div>
 
       <!-- 용우 할 일 (퀘스트 + 진화) -->
       <section class="card todo" id="todoCard-yongwoo" data-who="yongwoo" data-stage="1" aria-labelledby="todoTitle-yongwoo">
@@ -2894,7 +3066,7 @@
 
     <!-- ══ 2단락 · 엄마 ═══════════════════════════════ -->
     <div class="col col-mom">
-      <p class="col-label">엄마</p>
+      <div class="col-head"><p class="col-label">엄마</p></div>
 
       <section class="card todo" id="todoCard-mom" data-who="mom" data-stage="1" aria-labelledby="todoTitle-mom">
         <span class="confetti" aria-hidden="true">
@@ -2998,7 +3170,7 @@
 
     <!-- ══ 3단락 · 아빠 ═══════════════════════════════ -->
     <div class="col col-dad">
-      <p class="col-label">아빠</p>
+      <div class="col-head"><p class="col-label">아빠</p></div>
 
       <section class="card todo" id="todoCard-dad" data-who="dad" data-stage="1" aria-labelledby="todoTitle-dad">
         <span class="confetti" aria-hidden="true">
@@ -3110,6 +3282,17 @@
 
 <div class="toast" id="giftToast" role="status" aria-live="polite" hidden></div>
 
+<!-- ══ 🍤 용우 영어 일기장 (대시보드 안에서 열기) ══════════════════ -->
+<div class="diary-view" id="diaryOverlay" role="dialog" aria-modal="true" aria-labelledby="diaryViewTitle" hidden>
+  <div class="diary-view-bar">
+    <button class="diary-back" id="diaryClose" type="button">
+      <span aria-hidden="true">←</span> 대시보드로 돌아가기
+    </button>
+    <p class="diary-view-title" id="diaryViewTitle"><span aria-hidden="true">🍤</span> 용우 영어 일기장</p>
+  </div>
+  <iframe class="diary-frame" id="diaryFrame" title="용우 영어 일기장" src="about:blank" allow="microphone; clipboard-write"></iframe>
+</div>
+
 <!-- ══ 별 선물 보기 (모달) ═══════════════════════════════════════ -->
 <div class="history-modal" id="giftModal" hidden>
   <div class="history-backdrop" id="giftBackdrop"></div>
@@ -3149,6 +3332,36 @@
     </div>
     <div class="history-body" id="historyBody"></div>
     <p class="history-empty" id="historyEmpty" hidden>아직 달성한 날이 없어요. 오늘 퀘스트를 다 채워 보세요!</p>
+  </div>
+</div>
+
+<!-- ══ 🎨 스킨 고르기 ═══════════════════════════════════════ -->
+<div class="history-modal" id="skinModal" hidden>
+  <div class="history-backdrop" id="skinBackdrop"></div>
+  <div class="history-panel skin-panel" role="dialog" aria-modal="true" aria-labelledby="skinTitle">
+    <div class="history-head">
+      <h2 id="skinTitle">🎨 스킨 고르기</h2>
+      <p class="history-sub" id="skinSub">마음에 드는 배경을 골라 두면 이 기기에서 계속 그 모습으로 열려요.</p>
+      <button class="history-close" id="skinClose" type="button" aria-label="스킨 고르기 닫기">×</button>
+    </div>
+    <div class="skin-grid" id="skinGrid" role="radiogroup" aria-label="배경 스킨">
+      <button class="skin-option is-selected" type="button" data-skin="default" role="radio" aria-checked="true">
+        <span class="skin-thumb skin-thumb-default" aria-hidden="true"></span>
+        <span class="skin-name">✨ 기본 크림</span>
+      </button>
+      <button class="skin-option" type="button" data-skin="xmas-bed" role="radio" aria-checked="false">
+        <span class="skin-thumb" style="background-image: url(&quot;assets/skin-xmas-bed.jpg&quot;)" aria-hidden="true"></span>
+        <span class="skin-name">🎄 산타 이불</span>
+      </button>
+      <button class="skin-option" type="button" data-skin="xmas-tree" role="radio" aria-checked="false">
+        <span class="skin-thumb" style="background-image: url(&quot;assets/skin-xmas-tree.jpg&quot;)" aria-hidden="true"></span>
+        <span class="skin-name">☃️ 화이트 트리</span>
+      </button>
+      <button class="skin-option" type="button" data-skin="xmas-aurora" role="radio" aria-checked="false">
+        <span class="skin-thumb" style="background-image: url(&quot;assets/skin-xmas-aurora.jpg&quot;)" aria-hidden="true"></span>
+        <span class="skin-name">🌌 오로라 눈밭</span>
+      </button>
+    </div>
   </div>
 </div>
 
@@ -3321,10 +3534,36 @@
   var SYNC_LABEL = {
     connecting: '연결 중',
     live: '실시간 동기화',
-    polling: '동기화 중',
+    polling: '자동 확인',
     working: '동기화 중',
     offline: '오프라인'
   };
+
+  /* 아이패드 크롬(WKWebView)에서 응답이 오지 않으면 '동기화 중'에 갇힙니다.
+     9초 안에 응답이 없으면 스스로 끊고 오프라인/자동 확인으로 바꿉니다. */
+  var SYNC_TIMEOUT_MS = 9000;
+  var syncWorkingSince = 0;
+
+  function syncFetch(url, options) {
+    var opts = options || {};
+    if (typeof AbortController !== 'function') return fetch(url, opts);
+    var ctrl = new AbortController();
+    var timer = setTimeout(function () {
+      try { ctrl.abort(); } catch (err) { /* 이미 끝남 */ }
+    }, SYNC_TIMEOUT_MS);
+    var merged = {};
+    for (var key in opts) {
+      if (Object.prototype.hasOwnProperty.call(opts, key)) merged[key] = opts[key];
+    }
+    merged.signal = ctrl.signal;
+    return fetch(url, merged).then(function (res) {
+      clearTimeout(timer);
+      return res;
+    }, function (err) {
+      clearTimeout(timer);
+      throw err;
+    });
+  }
 
   function renderSyncStatus(next) {
     var pill = document.getElementById('syncPill');
@@ -3335,6 +3574,7 @@
     }
     pill.hidden = false;
     pill.setAttribute('data-state', next);
+    syncWorkingSince = next === 'working' ? (syncWorkingSince || Date.now()) : 0;
     var label = document.getElementById('syncText');
     if (label) label.textContent = SYNC_LABEL[next] || next;
   }
@@ -3531,7 +3771,7 @@
     if (!value) return;
     var fp = fingerprint(unit);
     syncPending++;
-    fetch(SYNC_BASE + '/' + unit + '.json', {
+    syncFetch(SYNC_BASE + '/' + unit + '.json', {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(value),
@@ -3580,12 +3820,12 @@
     var fp = fingerprint('offDays');
     syncPending++;
     settleSyncStatus();
-    fetch(SYNC_BASE + '/offDays.json', { cache: 'no-store' }).then(function (res) {
+    syncFetch(SYNC_BASE + '/offDays.json', { cache: 'no-store' }).then(function (res) {
       if (!res.ok) throw new Error('HTTP ' + res.status);
       return res.json();
     }).then(function (remote) {
       var items = mergeOffDays(listItems(remote), state.offDays);
-      return fetch(SYNC_BASE + '/offDays.json', {
+      return syncFetch(SYNC_BASE + '/offDays.json', {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ items: items, at: Date.now() }),
@@ -3867,7 +4107,7 @@
     if (!SYNC_ENABLED) return;
     var first = !syncReady;
     renderSyncStatus('working');
-    fetch(SYNC_DB, { cache: 'no-store' }).then(function (res) {
+    syncFetch(SYNC_DB, { cache: 'no-store' }).then(function (res) {
       if (!res.ok) throw new Error('HTTP ' + res.status);
       return res.json();
     }).then(function (root) {
@@ -3922,6 +4162,17 @@
     settleSyncStatus();
   }
 
+  var syncStreamRetry = null;
+  var syncStreamOpenTimer = null;
+
+  function retryStreamSoon() {
+    if (syncStreamRetry || !SYNC_ENABLED) return;
+    syncStreamRetry = setTimeout(function () {
+      syncStreamRetry = null;
+      openStream();
+    }, 20000);
+  }
+
   function openStream() {
     if (!SYNC_ENABLED || syncStream) return;
     try {
@@ -3929,10 +4180,21 @@
     } catch (err) {
       syncStream = null;
       renderSyncStatus(syncReady ? 'polling' : 'offline');
+      retryStreamSoon();
       return;
     }
+    /* 10초 안에 열리지 않으면(아이패드 크롬 등) 한 번 끊고 다시 시도합니다. */
+    syncStreamOpenTimer = setTimeout(function () {
+      syncStreamOpenTimer = null;
+      if (syncStreamOpen) return;
+      try { syncStream.close(); } catch (err) { /* 이미 닫힘 */ }
+      syncStream = null;
+      renderSyncStatus(syncReady ? 'polling' : 'offline');
+      retryStreamSoon();
+    }, 10000);
     syncStream.addEventListener('open', function () {
       syncStreamOpen = true;
+      if (syncStreamOpenTimer) { clearTimeout(syncStreamOpenTimer); syncStreamOpenTimer = null; }
       settleSyncStatus();
       pullAll();                    /* 끊긴 사이 바뀐 것 따라잡기 */
     });
@@ -3945,6 +4207,12 @@
     syncStream.addEventListener('error', function () {
       syncStreamOpen = false;
       renderSyncStatus(syncReady ? 'polling' : 'offline');  /* 스스로 다시 붙고, 그동안 30초 확인 */
+      /* 브라우저가 스스로 다시 붙지 못하고 닫혀 버리면(readyState 2) 20초 뒤 새로 연다 */
+      if (syncStream && syncStream.readyState === 2) {
+        try { syncStream.close(); } catch (err) { /* 이미 닫힘 */ }
+        syncStream = null;
+        retryStreamSoon();
+      }
     });
   }
 
@@ -3964,6 +4232,16 @@
       if (document.hidden) return;
       if (!syncStreamOpen || !syncReady) pullAll();
     }, 30000);
+
+    /* '동기화 중'에 영영 갇히지 않도록 7초마다 상태를 한 번 정리합니다. */
+    setInterval(function () {
+      if (document.hidden) return;
+      if (syncWorkingSince && Date.now() - syncWorkingSince > SYNC_TIMEOUT_MS + 2000) {
+        syncWorkingSince = 0;
+        syncPending = 0;            /* 응답이 끝나지 않은 요청은 오프라인으로 칩니다 */
+        renderSyncStatus(syncStreamOpen ? 'live' : (syncReady ? 'polling' : 'offline'));
+      }
+    }, 7000);
 
     /* 화면을 다시 켜면(아이패드/아이폰) 새 판본 확인·스트림 재연결·최신 값 받기를 한꺼번에. */
     document.addEventListener('visibilitychange', function () {
@@ -6239,6 +6517,98 @@
   }
   /* ── 이벤트 연결 ────────────────────────────────────── */
 
+  /* 🎨 스킨 — 이 기기에 고른 배경을 기억합니다 */
+  var SKIN_KEY = 'familyBoard.skin.v1';
+  var SKIN_NAMES = ['default', 'xmas-bed', 'xmas-tree', 'xmas-aurora'];
+
+  function savedSkin() {
+    var saved = '';
+    try { saved = localStorage.getItem(SKIN_KEY) || ''; } catch (err) { saved = ''; }
+    return SKIN_NAMES.indexOf(saved) >= 0 ? saved : 'default';
+  }
+
+  function applySkin(name, remember) {
+    var skin = SKIN_NAMES.indexOf(name) >= 0 ? name : 'default';
+    if (document.body && document.body.setAttribute) document.body.setAttribute('data-skin', skin);
+    var grid = document.getElementById('skinGrid');
+    if (grid && grid.querySelectorAll) {
+      var opts = grid.querySelectorAll('.skin-option');
+      for (var i = 0; i < opts.length; i++) {
+        var on = opts[i].getAttribute('data-skin') === skin;
+        if (on) opts[i].classList.add('is-selected');
+        else opts[i].classList.remove('is-selected');
+        opts[i].setAttribute('aria-checked', on ? 'true' : 'false');
+      }
+    }
+    if (remember) {
+      try { localStorage.setItem(SKIN_KEY, skin); } catch (err) { /* 저장 못 해도 화면은 바뀜 */ }
+    }
+  }
+
+  function openSkin() {
+    var modal = document.getElementById('skinModal');
+    if (!modal) return;
+    applySkin(savedSkin(), false);
+    modal.hidden = false;
+    var close = document.getElementById('skinClose');
+    if (close && close.focus) close.focus();
+  }
+
+  function closeSkin() {
+    var modal = document.getElementById('skinModal');
+    if (modal) modal.hidden = true;
+  }
+
+  /* 🍤 용우 영어 일기장 — 대시보드 위에 전체 화면으로 열고 돌아온다 */
+  var diaryBtnEl = document.getElementById('diaryBtn');
+  var diaryOverlayEl = document.getElementById('diaryOverlay');
+  var diaryFrameEl = document.getElementById('diaryFrame');
+  var diaryCloseEl = document.getElementById('diaryClose');
+  var diaryLoaded = false;
+
+  function openDiary() {
+    if (!diaryOverlayEl || !diaryFrameEl) return;
+    if (!diaryLoaded) {
+      diaryFrameEl.src = 'diary.html';
+      diaryLoaded = true;
+    }
+    diaryOverlayEl.hidden = false;
+    document.body.classList.add('is-diary');
+    if (diaryCloseEl && diaryCloseEl.focus) diaryCloseEl.focus();
+  }
+
+  function closeDiary() {
+    if (!diaryOverlayEl || diaryOverlayEl.hidden) return;
+    diaryOverlayEl.hidden = true;
+    document.body.classList.remove('is-diary');
+    if (diaryBtnEl && diaryBtnEl.focus) diaryBtnEl.focus();
+  }
+
+  if (diaryBtnEl) diaryBtnEl.addEventListener('click', openDiary);
+  if (diaryCloseEl) diaryCloseEl.addEventListener('click', closeDiary);
+
+  /* 🎨 스킨 고르기 */
+  applySkin(savedSkin(), false);
+  var skinBtnEl = document.getElementById('skinBtn');
+  if (skinBtnEl) skinBtnEl.addEventListener('click', openSkin);
+  var skinCloseEl = document.getElementById('skinClose');
+  if (skinCloseEl) skinCloseEl.addEventListener('click', closeSkin);
+  var skinBackdropEl = document.getElementById('skinBackdrop');
+  if (skinBackdropEl) skinBackdropEl.addEventListener('click', closeSkin);
+  var skinGridEl = document.getElementById('skinGrid');
+  if (skinGridEl) {
+    skinGridEl.addEventListener('click', function (event) {
+      var node = event && event.target;
+      while (node && node !== skinGridEl && !(node.getAttribute && node.getAttribute('data-skin'))) {
+        node = node.parentNode;
+      }
+      if (!node || !node.getAttribute) return;
+      var pick = node.getAttribute('data-skin');
+      if (!pick) return;
+      applySkin(pick, true);
+    });
+  }
+
   document.getElementById('historyBtn').addEventListener('click', openHistory);
   document.getElementById('historyClose').addEventListener('click', closeHistory);
   document.getElementById('historyBackdrop').addEventListener('click', closeHistory);
@@ -6254,6 +6624,8 @@
   document.addEventListener('keydown', function (event) {
     if (event && (event.key === 'Escape' || event.key === 'Esc')) closeHistory();
     if (event && (event.key === 'Escape' || event.key === 'Esc')) closeGift();
+    if (event && (event.key === 'Escape' || event.key === 'Esc')) closeDiary();
+    if (event && (event.key === 'Escape' || event.key === 'Esc')) closeSkin();
   });
 
   document.getElementById('calPrev').addEventListener('click', function () { shiftCalendar(-1); });
