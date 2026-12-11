@@ -284,8 +284,17 @@
   .vcard .ex{font-family:var(--eng);font-size:12.5px;line-height:1.45;color:#5A4632;margin:0}
   .vcard .exkr{font-family:var(--kr);font-size:11.5px;color:#7A6A57;margin:0}
   .vcard .mine{font-size:11.5px;color:#6B5946;background:#FFFCF0;border-left:3px solid #F0D9A6;padding:3px 7px;margin:2px 0 0;font-family:var(--eng);line-height:1.4;word-break:break-word}
-  .vcard .vbtns{display:flex;gap:6px;margin-top:auto;padding-top:4px}
+  .vcard .vbtns{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
   .vbtn{font-size:12.5px;padding:5px 9px;border-width:2px;border-radius:10px;box-shadow:0 2px 0 rgba(60,48,36,.14)}
+  .vcard .vbtn.learn{margin-left:auto;background:linear-gradient(160deg,#FFF3D2,#FFE2A8);border-color:#E8C169;color:#7A5306;font-weight:900}
+  .vcard .vbtn.learn.on{background:linear-gradient(160deg,#DFF3E4,#B7EFD6);border-color:#5FBF8C;color:#1E6B41}
+  .vcard.learned{background:#EAF9F0;border-color:#79CE9F;box-shadow:inset 0 0 0 2px #CFEFDB}
+  .vcard.learned .ko{color:#1E6B41}
+  .vocab .vhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 3px}
+  .vocab .vhead h3{margin:0;flex:1 1 auto}
+  .vocab .vhead .sm{font-size:12px;padding:5px 9px;border-width:2px;border-radius:10px;box-shadow:0 2px 0 rgba(60,48,36,.14);white-space:nowrap;font-weight:800}
+  .tabnum{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;margin-left:1px;border-radius:999px;background:#B3334F;color:#fff;font-size:11px;font-weight:900;line-height:1;vertical-align:1px}
+  .tabnum.done{background:#2E7A4C}
 
   /* ── stars & save ── */
   .saverow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:2px dashed #E7D6F2}
@@ -473,7 +482,7 @@
   <nav class="tabs" id="tabs">
     <button class="tab on" data-view="write">✏️ 일기 쓰기</button>
     <button class="tab" data-view="cal">📅 출석 달력</button>
-    <button class="tab" data-view="book">📚 내 단어장</button>
+    <button class="tab" data-view="book" id="bookTab">📚 단어 외우기</button>
   </nav>
 
   <section class="view" id="view-write">
@@ -507,11 +516,11 @@
         <div class="status" id="status"></div>
 
         <div class="btnrow">
-          <button class="primary" id="fixBtn">✨ 교정하기</button>
+          <button class="primary" id="fixBtn">✨ 첨삭하기</button>
           <button class="ghost reset" id="resetBtn">🔄 다시 쓰기</button>
           <button class="ghost" id="sampleBtn">예시로 해보기</button>
         </div>
-        <p class="autonote"><span>💾</span><span>말하거나 쓰는 동안 <b>자동으로 임시 저장</b>되고, <b>✨ 교정하기</b>를 누르면 오늘 날짜로 일기장에 <b>자동 저장</b>돼요. 저장 버튼을 꼭 누르지 않아도 돼요!</span></p>
+        <p class="autonote"><span>💾</span><span>말하거나 쓰는 동안 <b>자동으로 임시 저장</b>되고, <b>✨ 첨삭하기</b>를 누르면 오늘 날짜로 일기장에 <b>자동 저장</b>돼요. 저장 버튼을 꼭 누르지 않아도 돼요!</span></p>
 
         <div class="weekstrip" id="weekStrip"></div>
 
@@ -520,7 +529,7 @@
           <p style="margin:8px 0 0">
             ① 사파리 주소창 왼쪽 <b>аА</b> 버튼 → 웹사이트 설정 → <b>마이크 «허용»</b><br>
             ② 화면 위에 뜨는 <b>«마이크 사용 허용?»</b> 에서 «허용»을 눌러요.<br>
-            ③ 그래도 안 되면 키보드의 <b>🎙️ 받아쓰기</b> 버튼으로 말해서 적어도 똑같이 교정받을 수 있어요.<br>
+            ③ 그래도 안 되면 키보드의 <b>🎙️ 받아쓰기</b> 버튼으로 말해서 적어도 똑같이 첨삭받을 수 있어요.<br>
             ④ 조용한 곳에서 또박또박, 문장이 끝나면 잠깐 쉬어 주면 잘 잡혀요.
           </p>
         </details>
@@ -577,8 +586,11 @@
         </div>
 
         <div class="vocab" id="vocabBox">
-          <h3>🍤 오늘 일기에서 고른 단어</h3>
-          <p class="vsub" id="vocabSub">새우튀김이 오늘 일기 문장에서 골라 봤어! 듣고 따라 읽어 봐~</p>
+          <div class="vhead">
+            <h3>🍤 오늘 일기에서 고른 단어</h3>
+            <button class="sm ghost" id="bookJump" type="button">📚 전체 단어장 보기 →</button>
+          </div>
+          <p class="vsub" id="vocabSub">새우튀김이 오늘 일기 문장에서 골라 봤어! 듣고 따라 읽고, <b>✓ 외웠어요</b>를 눌러 봐~</p>
           <div class="vocabgrid" id="vocabGrid"></div>
         </div>
 
@@ -598,7 +610,7 @@
           <div>
             <h2 style="margin:0 0 4px"><span class="em">🌱</span> 이렇게 써 보자!</h2>
             <p style="margin:0;font-size:14px;color:var(--ink-soft);line-height:1.6">
-              영어로 말하고 <b>✨ 교정하기</b>를 누르면<br>
+              영어로 말하고 <b>✨ 첨삭하기</b>를 누르면<br>
               ① 내가 쓴 글은 <b>그대로</b> 두고 문법·어색한 표현만 고쳐서 보여 주고<br>
               ② 왜 고쳤는지 쉬운 말로 알려 주고<br>
               ③ 같은 뜻을 더 멋지게 말하는 <b>✨ 세련된 표현</b>도 알려 주고<br>
@@ -642,10 +654,10 @@
     </section>
   </section>
 
-  <!-- ══ 내 단어장 ══ -->
+  <!-- ══ 단어 외우기 ══ -->
   <section class="view hide" id="view-book">
     <section class="card">
-      <h2><span class="em">📚</span> 내 단어장 <span style="font-size:13px;color:var(--ink-soft);font-weight:700">그동안 모은 단어</span></h2>
+      <h2><span class="em">📚</span> 단어 외우기 <span style="font-size:13px;color:var(--ink-soft);font-weight:700">그동안 모은 단어</span></h2>
       <div class="bookbar" id="bookBar"></div>
       <div id="bookList"></div>
     </section>
@@ -2054,7 +2066,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = DiaryEngin
 
   function startRec() {
     if (!SR) {
-      setStatus('이 브라우저에서는 마이크 받아쓰기를 지원하지 않아요. 아이폰 키보드의 🎙️ 받아쓰기로 말한 뒤 ✨ 교정하기를 눌러도 똑같이 교정돼요!', 'warn');
+      setStatus('이 브라우저에서는 마이크 받아쓰기를 지원하지 않아요. 아이폰 키보드의 🎙️ 받아쓰기로 말한 뒤 ✨ 첨삭하기를 눌러도 똑같이 첨삭돼요!', 'warn');
       return false;
     }
     wantListen = true;
@@ -2178,7 +2190,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = DiaryEngin
     if (document.visibilityState === 'visible' && wantListen && recState === 'idle') beginSession();
   });
 
-  /* ══════════ 교정 ══════════ */
+  /* ══════════ 첨삭 ══════════ */
   function esc(s) {
     return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
@@ -2478,7 +2490,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = DiaryEngin
     markDirty();
   });
 
-  /* ══════════ 교정 버튼 ══════════ */
+  /* ══════════ 첨삭 버튼 ══════════ */
   fixBtn.addEventListener('click', function () {
     var raw = ta.value.trim();
     if (!raw) { setStatus('먼저 영어로 한두 문장 말하거나 써 주세요!', 'warn'); ta.focus(); return; }
@@ -2494,7 +2506,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = DiaryEngin
     setSaveState('', savedLabel(date));
     setStatus('✅ ' + longLabel(date) + ' 일기로 자동 저장했어요! 달력에 동그라미가 찍혔어요 🍤', '');
     toast('✅ ' + mdLabel(date) + ' 일기 자동 저장! 달력에 동그라미 🍤');
-    fixBtn.textContent = '✨ 다시 교정하기';
+    fixBtn.textContent = '✨ 다시 첨삭하기';
     renderAll();
   });
 
@@ -2526,7 +2538,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = DiaryEngin
     renderStars(3);
     dayInput.value = ymd(new Date());
     setSaveState('gone', '아직 저장 전');
-    fixBtn.textContent = '✨ 교정하기';
+    fixBtn.textContent = '✨ 첨삭하기';
     setStatus(msg || '🔄 새 일기 준비 완료! 오늘 있었던 일을 영어로 말해 봐 🍤', '');
     try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
   }
@@ -2551,7 +2563,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = DiaryEngin
     ta.value = 'yesterday i go to school and eat pizza it was very fun';
     refreshCount();
     queueDraft();
-    setStatus('예시 문장을 넣었어요. ✨ 교정하기를 눌러 봐요!');
+    setStatus('예시 문장을 넣었어요. ✨ 첨삭하기를 눌러 봐요!');
   });
 
   /* ══════════ 듣기·복사 ══════════ */
@@ -2639,6 +2651,54 @@ if (typeof module !== 'undefined' && module.exports) module.exports = DiaryEngin
   }
 
   /* ══════════ 주요 단어 ══════════ */
+  function vocabBookItem(base) {
+    if (!base) return null;
+    var b = loadBook();
+    return b[base] || null;
+  }
+  /* 아직 단어장에 없는 단어면 지금 일기에서 고른 단어로 단어장에 먼저 담아요 */
+  function ensureBookWord(base) {
+    if (!base) return null;
+    var b = loadBook();
+    if (b[base]) return b;
+    var it = null;
+    ((current && current.vocab) || []).forEach(function (v) { if (v && v.base === base) it = v; });
+    if (!it) return b;
+    var d = (dayInput && dayInput.value) || ymd(new Date());
+    b[base] = { base: base, head: it.head || base, note: it.note || null, pos: it.pos || '',
+                ko: it.ko || '', ex: it.ex || '', firstDate: d, lastDate: d, count: 1, learned: false };
+    saveBook(b);
+    return b;
+  }
+  function paintVocabLearned(onlyBase) {
+    var grid = $('vocabGrid');
+    if (!grid) return;
+    var b = loadBook();
+    Array.prototype.forEach.call(grid.querySelectorAll('.vcard'), function (card) {
+      var k = card.getAttribute('data-base');
+      if (!k || (onlyBase && k !== onlyBase)) return;
+      var on = !!(b[k] && b[k].learned);
+      card.classList.toggle('learned', on);
+      var btn = card.querySelector('[data-lr]');
+      if (btn) {
+        btn.textContent = on ? '↩ 다시 외우기' : '✓ 외웠어요';
+        btn.classList.toggle('on', on);
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      }
+    });
+  }
+  /* 첨삭 결과 카드에서 바로 외운 표시를 토글해요 (VSTORE에 즉시 저장) */
+  function toggleVocabLearned(base) {
+    if (!base) return;
+    var b = ensureBookWord(base);
+    if (!b || !b[base]) return;
+    b[base].learned = !b[base].learned;
+    saveBook(b);
+    paintVocabLearned(base);
+    renderBook();
+    toast(b[base].learned ? '✓ 외웠어요! 단어장에 초록색으로 담겼어 🍤' : '다시 외워 볼까? 🍤');
+  }
+
   function renderVocab(items) {
     var box = $('vocabBox'), grid = $('vocabGrid'), sub = $('vocabSub');
     grid.innerHTML = '';
@@ -2646,12 +2706,16 @@ if (typeof module !== 'undefined' && module.exports) module.exports = DiaryEngin
     box.classList.remove('hide');
     if (sub) {
       sub.textContent = items.length >= 3
-        ? '오늘 일기 문장에서 ' + items.length + '개를 골랐어! 듣고 따라 읽어 봐~'
-        : '오늘 일기 문장에서 ' + items.length + '개를 골랐어. 문장을 더 쓰면 단어도 더 모여~';
+        ? '오늘 일기 문장에서 ' + items.length + '개를 골랐어! 듣고 따라 읽고, ✓ 외웠어요를 눌러 봐~'
+        : '오늘 일기 문장에서 ' + items.length + '개를 골랐어. 문장을 더 쓰면 단어도 더 모여~ ✓ 외웠어요를 눌러 봐!';
     }
+    var book = loadBook();
     items.forEach(function (it, idx) {
       var card = document.createElement('div');
-      card.className = 'vcard' + (idx === 1 ? ' v2' : (idx === 2 ? ' v3' : ''));
+      var base = it.base || '';
+      var learned = !!(base && book[base] && book[base].learned);
+      card.className = 'vcard' + (idx === 1 ? ' v2' : (idx === 2 ? ' v3' : '')) + (learned ? ' learned' : '');
+      if (base) card.setAttribute('data-base', base);
       var h = '';
       h += '<div class="vtop"><span class="num">' + (idx + 1) + '</span><span class="w">' + esc(it.head) + '</span></div>';
       if (it.note) h += '<p class="note">' + esc(it.note) + '</p>';
@@ -2663,6 +2727,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = DiaryEngin
       h += '<div class="vbtns">' +
            '<button class="vbtn" data-say="' + esc(it.head) + '">🔊 발음</button>' +
            (exShown ? '<button class="vbtn ghost" data-sayex="' + esc(it.ex) + '">📢 문장</button>' : '') +
+           (base ? '<button class="vbtn learn' + (learned ? ' on' : '') + '" data-lr="' + esc(base) + '" aria-pressed="' + (learned ? 'true' : 'false') + '">' + (learned ? '↩ 다시 외우기' : '✓ 외웠어요') + '</button>' : '') +
            '</div>';
       card.innerHTML = h;
       grid.appendChild(card);
@@ -2672,6 +2737,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = DiaryEngin
     });
     Array.prototype.forEach.call(grid.querySelectorAll('[data-sayex]'), function (b) {
       b.addEventListener('click', function () { speakText(b.getAttribute('data-sayex'), 0.85); });
+    });
+    Array.prototype.forEach.call(grid.querySelectorAll('[data-lr]'), function (b) {
+      b.addEventListener('click', function () { toggleVocabLearned(b.getAttribute('data-lr')); });
     });
   }
 
@@ -2698,7 +2766,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = DiaryEngin
   $('micAgain').addEventListener('click', function () {
     var col = document.querySelector('.col-write');
     if (col) { try { col.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} }
-    setStatus('🎤 이어서 말해 보세요. 말한 내용이 위 글 뒤에 붙어요. 다 말하면 ✨ 다시 교정하기!', 'live');
+    setStatus('🎤 이어서 말해 보세요. 말한 내용이 위 글 뒤에 붙어요. 다 말하면 ✨ 다시 첨삭하기!', 'live');
     startRec();
   });
 
@@ -2838,7 +2906,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = DiaryEngin
     var body = $('dmBody');
     body.innerHTML = '';
     if (!list.length) {
-      body.innerHTML = '<p class="dempty">이 날은 아직 일기가 없어요. 🍤<br>영어로 말하거나 써서 <b>✨ 교정하기</b>를 누르면 이 날짜에 자동으로 저장되고, 달력에 동그라미가 찍혀요.</p>';
+      body.innerHTML = '<p class="dempty">이 날은 아직 일기가 없어요. 🍤<br>영어로 말하거나 써서 <b>✨ 첨삭하기</b>를 누르면 이 날짜에 자동으로 저장되고, 달력에 동그라미가 찍혀요.</p>';
       var b = document.createElement('button');
       b.className = 'primary';
       b.style.marginTop = '12px';
@@ -2936,7 +3004,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = DiaryEngin
     if (!scope.length) {
       entriesEl.innerHTML = '<p class="empty">' + (CAL.sel
         ? '이 날은 아직 일기가 없어요.'
-        : '아직 저장한 일기가 없어요.<br>일기를 쓰고 <b>✨ 교정하기</b>를 누르면 자동으로 저장돼요! 🍤') + '</p>';
+        : '아직 저장한 일기가 없어요.<br>일기를 쓰고 <b>✨ 첨삭하기</b>를 누르면 자동으로 저장돼요! 🍤') + '</p>';
       return;
     }
     scope.forEach(function (en) {
@@ -2997,7 +3065,19 @@ if (typeof module !== 'undefined' && module.exports) module.exports = DiaryEngin
     el.innerHTML = html;
   }
 
-  /* ── 내 단어장 ── */
+  /* ── 단어 외우기 (단어장) ── */
+  /* 상단 탭에 '외울 단어 N개' 배지를 보여 줘요 */
+  function updateBookTab(all) {
+    var el = $('bookTab');
+    if (!el) return;
+    if (!all) {
+      var b = loadBook();
+      all = Object.keys(b).map(function (k) { return b[k]; });
+    }
+    var todo = all.filter(function (v) { return !v.learned; }).length;
+    el.innerHTML = '📚 단어 외우기' +
+      (all.length ? ' <span class="tabnum' + (todo ? '' : ' done') + '" title="외울 단어 ' + todo + '개 / 모은 단어 ' + all.length + '개">' + todo + '</span>' : '');
+  }
   function renderBook() {
     var b = loadBook();
     if (!Object.keys(b).length) {
@@ -3017,6 +3097,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = DiaryEngin
     var all = Object.keys(b).map(function (k) { return b[k]; });
     var learned = all.filter(function (v) { return v.learned; });
     var todo = all.filter(function (v) { return !v.learned; });
+    updateBookTab(all);
     function lastCmp(x, y) { return (y.lastDate || '').localeCompare(x.lastDate || ''); }
     todo.sort(lastCmp);
     learned.sort(lastCmp);
@@ -3027,7 +3108,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = DiaryEngin
       '<span style="color:#75634F;font-size:13px">· 외운 단어 ' + learned.length + '개</span></div>' +
       '<div class="bar"><i style="width:' + pct + '%"></i></div>' +
       '<p style="margin:6px 0 0;font-size:12.5px;color:#75634F">' +
-        (all.length ? '"외웠어요 ✓"를 누르면 초록색으로 바뀌어! 천천히 다 외워 보자~' : '일기를 저장하면 일기 속 단어가 여기로 모여요!') + '</p>';
+        (all.length ? '"✓ 외웠어요"를 누르면 단어가 초록색으로 바뀌어! 천천히 다 외워 보자~' : '일기를 저장하면 일기 속 단어가 여기로 모여요!') + '</p>';
 
     var wrap = $('bookList');
     wrap.innerHTML = '';
@@ -3090,6 +3171,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = DiaryEngin
     b[base].learned = !b[base].learned;
     saveBook(b);
     renderBook();
+    paintVocabLearned(base);
     toast(b[base].learned ? '✓ 외웠어요! 정말 멋져~' : '다시 외워 볼까? 🍤');
   }
 
@@ -3116,6 +3198,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = DiaryEngin
   Array.prototype.forEach.call(document.querySelectorAll('#tabs .tab'), function (b) {
     b.addEventListener('click', function () { showView(b.getAttribute('data-view')); });
   });
+  /* 첨삭 결과의 '전체 단어장 보기' → 단어 외우기 탭으로 이동 */
+  var bookJumpBtn = $('bookJump');
+  if (bookJumpBtn) bookJumpBtn.addEventListener('click', function () { showView('book'); });
 
   $('calPrev').addEventListener('click', function () {
     CAL.m--; if (CAL.m < 0) { CAL.m = 11; CAL.y--; }
@@ -3137,8 +3222,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = DiaryEngin
     showView('write');
     queueDraft();
     setStatus(ds === ymd(new Date())
-      ? '✏️ 오늘 일기를 써 봐요! 말하거나 쓰고 ✨ 교정하기를 누르면 자동 저장돼요.'
-      : '✏️ ' + longLabel(ds) + ' 일기를 써 봐요. 교정하면 이 날짜로 저장돼요.');
+      ? '✏️ 오늘 일기를 써 봐요! 말하거나 쓰고 ✨ 첨삭하기를 누르면 자동 저장돼요.'
+      : '✏️ ' + longLabel(ds) + ' 일기를 써 봐요. 첨삭하면 이 날짜로 저장돼요.');
     ta.focus();
   }
 
@@ -3163,8 +3248,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = DiaryEngin
       showResult(res, { quiet: !!quiet });
     }
     setSaveState('', savedLabel(en.date));
-    fixBtn.textContent = '✨ 다시 교정하기';
-    if (!quiet) setStatus('📖 ' + longLabel(en.date) + ' 일기를 불러왔어요. 고쳐서 다시 교정하면 이 일기에 저장돼요.');
+    fixBtn.textContent = '✨ 다시 첨삭하기';
+    if (!quiet) setStatus('📖 ' + longLabel(en.date) + ' 일기를 불러왔어요. 고쳐서 다시 첨삭하면 이 일기에 저장돼요.');
   }
 
   /* ══════════ 시작 ══════════ */
@@ -3187,7 +3272,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = DiaryEngin
       if (d.stars) renderStars(d.stars);
       refreshCount();
       markDirty();
-      fixBtn.textContent = '✨ 교정하기';
+      fixBtn.textContent = '✨ 첨삭하기';
       setStatus('💾 쓰던 글을 그대로 불러왔어요 (자동 임시 저장). 이어서 말하거나 써도 돼요!');
       return;
     }
