@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#fff7e8">
 <!-- 배포할 때 publish-to-pages.sh 가 이 값을 판본 표시로 바꿔 넣습니다 (새 판본 자동 새로고침용). -->
-<meta name="board-build" content="16797aa0368f">
+<meta name="board-build" content="30d4eed4bdd7">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="용우네 대시보드">
 <title>용우네 대시보드</title>
@@ -251,6 +251,7 @@
     background: center / cover no-repeat;
     pointer-events: none;
   }
+  body[data-skin="forest-cabin"]::before { background-image: url("assets/skin-forest-cabin.jpg"); }
   body[data-skin="xmas-bed"]::before { background-image: url("assets/skin-xmas-bed.jpg"); }
   body[data-skin="xmas-tree"]::before { background-image: url("assets/skin-xmas-tree.jpg"); }
   body[data-skin="xmas-aurora"]::before { background-image: url("assets/skin-xmas-aurora.jpg"); }
@@ -2040,24 +2041,36 @@
     }
 
     .col { gap: 8px; min-height: 0; }
-    /* 1단락(용우): 할 일 · 미션 · 공부 기록 · 읽을 글 — 네 카드가 한 단락에 */
-    .col-yongwoo { grid-template-rows: auto minmax(0, 1fr) minmax(0, 1.17fr) minmax(0, .53fr) minmax(0, .46fr); }
-    /* 카드가 넷이라 용우 단락만 더 조인다: 퀘스트 줄 여백 · 저금통 · 아래 한 줄 */
-    .col-yongwoo .quest { padding: 1px 4px 1px; }
-    .col-yongwoo .quest-top { margin-bottom: 1px; }
-    .col-yongwoo .quest-bar { height: 5px; }
-    .col-yongwoo .card.todo .todo-foot,
-    .col-yongwoo .card.mission .todo-foot { display: none; }
-    .col-yongwoo .card.mission .piggy { padding: 0 4px 0 1px; gap: 2px; }
-    .col-yongwoo .card.mission .piggy-art { width: 22px; }
-    .col-yongwoo .card.mission .piggy-days { gap: 2px; }
-    .col-yongwoo .card.mission .piggy-day { width: 14px; height: 14px; font-size: 7px; }
-    .col-yongwoo .card.mission .piggy-line { font-size: 8px; }
-    .col-yongwoo .card.mission .piggy-line b { font-size: 10px; }
-    /* 엄마 단락: 할 일 + 일정 */
-    .col-mom { grid-template-rows: auto minmax(0, .9fr) minmax(0, 1.1fr); }
-    /* 3단락: 아빠 할 일 + 아빠 휴무일 */
-    .col-dad { grid-template-rows: auto minmax(0, 1fr) minmax(0, 1fr); }
+    /* 1단: 용우 할 일 + 용우 미션 / 2단: 공부 기록 + 읽을 글 / 3단: 엄마 · 아빠 */
+    .col-yongwoo { grid-template-rows: auto minmax(0, .92fr) minmax(0, 1.08fr); }
+    .col-study { grid-template-rows: auto minmax(0, .92fr) minmax(0, 1.08fr); }
+    .col-family { grid-template-rows: auto minmax(0, .74fr) minmax(0, 1.46fr) minmax(0, .74fr) minmax(0, 1.46fr); }
+    /* 3단은 카드가 넷이라 더 조인다 (엄마·아빠 할 일은 한두 줄 + 목록 스크롤) */
+    .col-family .card { padding: 5px 8px; }
+    .col-family .card-hint { display: none; }
+    .col-family .card.todo[data-who] { grid-template-columns: minmax(0, 1fr) 64px; gap: 2px 4px; }
+    .col-family .card.todo[data-who] .add-form { gap: 4px; }
+    .col-family .card.todo[data-who] .add-form input { min-height: 24px; padding: 0 6px; }
+    .col-family .card.todo[data-who] .add-form .btn { min-height: 24px; padding: 0 8px; font-size: 10px; }
+    .col-family .todo-main { min-height: 26px; }
+    .col-family .todo-text { font-size: 11px; }
+    .col-family .quest { padding: 2px 5px; }
+    .col-family .quest-top { display: none; }
+    .col-family .day-dots { display: none; }
+    .col-family .quest-bar { height: 5px; }
+    .col-family .card.todo[data-who] .todo-foot { display: none; }
+    .col-family .card.todo[data-who] .buddy { width: 54px; margin: 0 auto; }
+    /* 3단 달력 카드: 달력에 높이를 몰아주고 입력줄은 한 줄로 */
+    .col-family .card.schedule .mcal-events { max-height: 18px; }
+    .col-family .card.schedule .mcal-detail-head { gap: 4px; }
+    .col-family .card.schedule #eventForm { grid-template-columns: minmax(0, .95fr) minmax(0, 1.15fr) auto; gap: 3px; }
+    .col-family .card.schedule #eventForm input[type="text"] { grid-column: 1; grid-row: 1; }
+    .col-family .card.schedule #eventForm input[type="datetime-local"] { grid-column: 2; grid-row: 1; }
+    .col-family .card.schedule #eventForm .btn { grid-column: 3; grid-row: 1; }
+    .col-family .card.schedule #eventForm input { min-height: 24px; padding: 0 4px; }
+    .col-family .card.schedule #eventForm .btn { min-height: 24px; padding: 0 7px; font-size: 9.5px; }
+    .col-family .card.offdays .add-form input[type="date"] { min-height: 26px; }
+    .col-family .card.offdays .add-form .btn { min-height: 26px; padding: 0 8px; font-size: 10px; }
 
     .col-label {
       height: 13px;
@@ -2246,28 +2259,38 @@
 
     .page-foot { display: none; }
 
-    /* 이번 주 용우 공부 기록 — 한 단락 폭에 맞춰 조인다 */
-    .card.study { gap: 2px; }
-    .card.study .card-head { margin: 0; gap: 1px 5px; row-gap: 1px; }
-    .card.study .card-head h2 { font-size: 11.5px; }
-    .card.study .gift-label { display: none; }
-    .card.study .star-chip { display: none; }
-    .card.study .gift-btn { padding: 1px 5px; gap: 3px; font-size: 8.5px; }
-    .card.study .star-chip { padding: 1px 4px; font-size: 8px; }
-    .card.study .count { padding: 1px 4px; font-size: 8px; }
-    .study-week { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 3px; }
-    .study-day { gap: 1px; padding: 2px 4px 2px; border-radius: 7px; }
-    .study-day-head { gap: 2px; font-size: 7.5px; }
-    .study-day-head b { font-size: 9px; }
+    /* 이번 주 용우 공부 기록 — 요일별 한 줄씩 (월 → 일) */
+    .card.study { gap: 3px; }
+    .card.study .card-head { margin: 0 0 1px; gap: 2px 6px; row-gap: 2px; }
+    .card.study .card-head h2 { font-size: 12px; }
+    .card.study .gift-btn { padding: 1px 7px; gap: 4px; font-size: 9.5px; }
+    .card.study .star-chip { padding: 1px 5px; font-size: 9px; }
+    .card.study .count { padding: 1px 5px; font-size: 9px; }
+    .study-week { display: flex; flex-direction: column; gap: 3px; flex: 1 1 auto; min-height: 0; }
+    .study-day {
+      flex: 1 1 0;
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 7px;
+      padding: 3px 8px;
+      border-radius: 9px;
+      min-height: 0;
+    }
+    .study-day-head { flex: none; width: 46px; gap: 3px; font-size: 10px; line-height: 1.5; }
+    .study-day-head b { font-size: 12px; }
+    .study-day-head span { font-size: 9.5px; }
     .study-items {
-      flex-direction: column;
-      flex-wrap: nowrap;
-      gap: 1px;
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-content: flex-start;
+      gap: 3px;
       max-height: none;
       flex: 1 1 auto;
+      min-width: 0;
+      overflow: hidden;
     }
-    .study-item { padding: 0 3px; font-size: 7.5px; line-height: 1.2; border-radius: 4px; flex: none; }
-    .study-none { font-size: 7.5px; }
+    .study-item { padding: 0 7px; font-size: 9.5px; line-height: 1.5; border-radius: 7px; flex: none; }
+    .study-none { font-size: 9.5px; line-height: 1.5; }
 
     /* 읽어 볼 만한 글 — 단락 폭에 맞춘 입력줄 + 목록 */
     .card.reads { gap: 2px; }
@@ -2368,9 +2391,9 @@
     .col-label { display: none; }
     .col-head { height: 13px; }
     .diary-btn { height: 13px; padding: 0 6px; font-size: 8.5px; }
-    .col-yongwoo { grid-template-rows: 13px minmax(0, 1fr) minmax(0, 1.17fr) minmax(0, .53fr) minmax(0, .46fr); }
-    .col-mom { grid-template-rows: 13px minmax(0, 1fr) minmax(0, 1fr); }
-    .col-dad { grid-template-rows: 13px minmax(0, 1fr) minmax(0, 1fr); }
+    .col-yongwoo { grid-template-rows: 13px minmax(0, 1fr) minmax(0, 1fr); }
+    .col-study { grid-template-rows: 13px minmax(0, 1fr) minmax(0, 1fr); }
+    .col-family { grid-template-rows: 13px minmax(0, .74fr) minmax(0, 1.46fr) minmax(0, .74fr) minmax(0, 1.46fr); }
     .card { padding: 6px 8px; border-radius: 12px; }
     .cal-day { min-height: 0; font-size: 8px; line-height: 1.1; }
     .cal-pad { min-height: 0; }
@@ -2401,14 +2424,20 @@
     .hb-seed, .hb-fin { width: 18px; }
     .hill { display: none; }
 
-    .board { gap: 5px; }
-    .col { gap: 4px; }
+    /* 카드가 여섯이라 390px 높이에는 다 못 들어간다 → 3단은 그대로 두고 세로로 조금 내려 본다 */
+    html, body { height: auto; }
+    body { height: auto; min-height: 100dvh; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+    .page { height: auto; min-height: 100dvh; overflow: visible; }
+    .board { gap: 5px; grid-template-rows: auto; }
+    .col { gap: 4px; align-content: start; }
     .col-label { display: none; }
     .col-head { height: 12px; margin: 0; }
     .diary-btn { height: 12px; padding: 0 5px; font-size: 8px; gap: 2px; }
-    .col-yongwoo { grid-template-rows: 12px minmax(0, 1fr) minmax(0, 1fr) minmax(0, .68fr) minmax(0, .68fr); }
-    .col-mom { grid-template-rows: 12px minmax(0, .74fr) minmax(0, 1.26fr); }
-    .col-dad { grid-template-rows: 12px minmax(0, .74fr) minmax(0, 1.26fr); }
+    .col-yongwoo, .col-study, .col-family { grid-template-rows: none; }
+    .card.todo .todo-list, .card.mission .todo-list { max-height: 72px; }
+    .col-study .card.study .study-week { max-height: 128px; }
+    .col-family .card.schedule .mcal-grid,
+    .col-family .card.offdays .cal-grid { min-height: 96px; }
 
     .card { padding: 3px 5px; border-radius: 9px; }
     .card-head { margin-bottom: 1px; gap: 1px 4px; }
@@ -2463,12 +2492,13 @@
     .card.reads .card-head h2 { font-size: 9.5px; }
     .card.study .gift-btn { padding: 0 4px; font-size: 8px; }
     .card.study .count { font-size: 7.5px; }
-    .study-week { gap: 2px; }
-    .study-day { padding: 1px 2px; border-radius: 5px; }
-    .study-day-head { font-size: 6.5px; gap: 1px; }
+    /* 낮은 화면에서는 요일 칸을 4×2 격자로 접는다 */
+    .study-week { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 2px; }
+    .study-day { flex-direction: column; gap: 1px; padding: 1px 3px; border-radius: 5px; }
+    .study-day-head { width: auto; font-size: 6.5px; gap: 1px; }
     .study-day-head b { font-size: 7.5px; }
     .study-day-head span { display: none; }
-    .study-items { max-height: none; gap: 0; overflow: hidden; }
+    .study-items { max-height: none; gap: 0; overflow: hidden; flex-direction: column; flex-wrap: nowrap; }
     .study-item { padding: 0 2px; font-size: 6.5px; line-height: 1.3; border-radius: 3px; }
     .study-none { font-size: 6.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .card.reads .reads-form { gap: 1px; }
@@ -2498,6 +2528,11 @@
     #eventForm input[type="text"] { grid-column: 1; grid-row: 1; }
     #eventForm input[type="datetime-local"] { grid-column: 1 / -1; grid-row: 2; }
     #eventForm .btn { grid-column: 2; grid-row: 1; }
+    /* 좁은 3단 카드에서는 날짜 칸이 잘리지 않게 조금 더 준다 */
+    .col-family .card.schedule #eventForm { grid-template-columns: minmax(0, .55fr) minmax(0, 1.45fr) auto; }
+    .col-family .card.schedule #eventForm input[type="text"] { grid-column: 1; grid-row: 1; }
+    .col-family .card.schedule #eventForm input[type="datetime-local"] { grid-column: 2; grid-row: 1; }
+    .col-family .card.schedule #eventForm .btn { grid-column: 3; grid-row: 1; }
     #eventForm input { min-height: 19px; font-size: 16px; padding: 0 4px; }
     #eventForm .btn { min-height: 19px; padding: 0 6px; font-size: 8.5px; border-radius: 5px; }
     /* 달력 아래 '+ 일정 추가'는 늘 보이는 입력줄과 겹치므로 접는다 */
@@ -2901,13 +2936,13 @@
         <div class="buddy" id="buddy-yongwoo" aria-hidden="true">
           <svg class="buddy-svg" viewBox="0 0 120 155">
             <use class="super" href="#super-glow"></use>
-            <image class="form-img" href="assets/buddy-chiikawa.png" xlink:href="assets/buddy-chiikawa.png" x="0" y="0" width="120" height="155"></image>
-            <g class="wear wear-body"><circle cx="34" cy="126" r="6.5" fill="#ffe9a8" stroke="#4a4450" stroke-width="1.4"/><circle cx="86" cy="126" r="6.5" fill="#ffe9a8" stroke="#4a4450" stroke-width="1.4"/><rect x="36" y="118" width="48" height="27" rx="14.4" fill="#ffe9a8" stroke="#4a4450" stroke-width="1.5"/><path d="M53.0 118 q7 8 14 0" fill="none" stroke="#4a4450" stroke-width="1.4"/></g>
-            <g class="wear wear-shoes"><ellipse cx="48" cy="147" rx="10" ry="5.2" fill="#c98a1e" stroke="#4a4450" stroke-width="1.4"/><ellipse cx="72" cy="147" rx="10" ry="5.2" fill="#c98a1e" stroke="#4a4450" stroke-width="1.4"/></g>
-            <g class="wear wear-scarf"><path d="M43 114 q17 9 34 0" fill="none" stroke="#8fd6ff" stroke-width="7.5" stroke-linecap="round"/><path d="M65 117 l3 15 l9 -3 l-4 -14 z" fill="#8fd6ff" stroke="#4a4450" stroke-width="1.2" stroke-linejoin="round"/></g>
-            <g class="wear wear-gloves"><circle cx="34" cy="125" r="6.5" fill="#ffb3c8" stroke="#4a4450" stroke-width="1.4"/><circle cx="86" cy="125" r="6.5" fill="#ffb3c8" stroke="#4a4450" stroke-width="1.4"/></g>
-            <g class="wear wear-hat"><path d="M30 56 q0 -14 30 -14 q30 0 30 14 z" fill="#ffd36b" stroke="#4a4450" stroke-width="1.5" stroke-linejoin="round"/><rect x="28" y="52" width="64" height="7" rx="3.5" fill="#e0a520" stroke="#4a4450" stroke-width="1.3"/><circle cx="60" cy="39" r="4.4" fill="#fff0bd" stroke="#4a4450" stroke-width="1.2"/></g>
-            <g class="wear wear-glasses"><circle cx="48" cy="88" r="9" fill="rgba(255,255,255,.28)" stroke="#4a4450" stroke-width="2"/><circle cx="72" cy="88" r="9" fill="rgba(255,255,255,.28)" stroke="#4a4450" stroke-width="2"/><path d="M57 88 h6" stroke="#4a4450" stroke-width="2" stroke-linecap="round"/><path d="M39 88 h-7" stroke="#4a4450" stroke-width="2" stroke-linecap="round"/><path d="M81 88 h7" stroke="#4a4450" stroke-width="2" stroke-linecap="round"/></g>
+            <image class="form-img" href="assets/buddy-usagi.png" xlink:href="assets/buddy-usagi.png" x="0" y="0" width="120" height="155"></image>
+            <g class="wear wear-body"><circle cx="34" cy="128" r="6.5" fill="#b6ecd9" stroke="#4a4450" stroke-width="1.4"/><circle cx="86" cy="128" r="6.5" fill="#b6ecd9" stroke="#4a4450" stroke-width="1.4"/><rect x="36" y="120" width="48" height="26" rx="14.4" fill="#b6ecd9" stroke="#4a4450" stroke-width="1.5"/><path d="M53.0 120 q7 8 14 0" fill="none" stroke="#4a4450" stroke-width="1.4"/></g>
+            <g class="wear wear-shoes"><ellipse cx="48" cy="148" rx="10" ry="5.2" fill="#3f9d7c" stroke="#4a4450" stroke-width="1.4"/><ellipse cx="72" cy="148" rx="10" ry="5.2" fill="#3f9d7c" stroke="#4a4450" stroke-width="1.4"/></g>
+            <g class="wear wear-scarf"><path d="M43 116 q17 9 34 0" fill="none" stroke="#ff9fb2" stroke-width="7.5" stroke-linecap="round"/><path d="M65 119 l3 15 l9 -3 l-4 -14 z" fill="#ff9fb2" stroke="#4a4450" stroke-width="1.2" stroke-linejoin="round"/></g>
+            <g class="wear wear-gloves"><circle cx="34" cy="127" r="6.5" fill="#ffd166" stroke="#4a4450" stroke-width="1.4"/><circle cx="86" cy="127" r="6.5" fill="#ffd166" stroke="#4a4450" stroke-width="1.4"/></g>
+            <g class="wear wear-hat"><path d="M33 62 q0 -13 27 -13 q27 0 27 13 z" fill="#6fd0b0" stroke="#4a4450" stroke-width="1.5" stroke-linejoin="round"/><rect x="31" y="58" width="58" height="7" rx="3.5" fill="#43b18f" stroke="#4a4450" stroke-width="1.3"/><circle cx="60" cy="46" r="4.4" fill="#ffe9a8" stroke="#4a4450" stroke-width="1.2"/></g>
+            <g class="wear wear-glasses"><circle cx="49" cy="89" r="9" fill="rgba(255,255,255,.28)" stroke="#4a4450" stroke-width="2"/><circle cx="71" cy="89" r="9" fill="rgba(255,255,255,.28)" stroke="#4a4450" stroke-width="2"/><path d="M58 89 h4" stroke="#4a4450" stroke-width="2" stroke-linecap="round"/><path d="M40 89 h-7" stroke="#4a4450" stroke-width="2" stroke-linecap="round"/><path d="M80 89 h7" stroke="#4a4450" stroke-width="2" stroke-linecap="round"/></g>
           </svg>
         </div>
         <span class="quest-burst" id="questBurst-yongwoo" hidden aria-hidden="true"></span>
@@ -3027,6 +3062,11 @@
           <button class="btn btn-ghost" id="clearDone-mission" type="button" disabled>완료 지우기</button>
         </div>
       </section>
+    </div>
+
+    <!-- ══ 2단 · 공부 기록 + 읽어 볼 만한 글 ═══════════════ -->
+    <div class="col col-study">
+      <div class="col-head"><p class="col-label">공부 기록</p></div>
 
       <!-- 이번 주 용우 공부 기록 (월~일 · 주가 바뀌면 새로 시작) -->
       <section class="card study" id="studyCard" aria-labelledby="studyTitle">
@@ -3064,9 +3104,9 @@
       </section>
     </div>
 
-    <!-- ══ 2단락 · 엄마 ═══════════════════════════════ -->
-    <div class="col col-mom">
-      <div class="col-head"><p class="col-label">엄마</p></div>
+    <!-- ══ 3단 · 엄마(위) + 아빠(아래) ════════════════════ -->
+    <div class="col col-family">
+      <div class="col-head col-head-mom"><p class="col-label">엄마 · 아빠</p></div>
 
       <section class="card todo" id="todoCard-mom" data-who="mom" data-stage="1" aria-labelledby="todoTitle-mom">
         <span class="confetti" aria-hidden="true">
@@ -3165,12 +3205,6 @@
           <button class="btn btn-primary" type="submit">추가</button>
         </form>
       </section>
-
-    </div>
-
-    <!-- ══ 3단락 · 아빠 ═══════════════════════════════ -->
-    <div class="col col-dad">
-      <div class="col-head"><p class="col-label">아빠</p></div>
 
       <section class="card todo" id="todoCard-dad" data-who="dad" data-stage="1" aria-labelledby="todoTitle-dad">
         <span class="confetti" aria-hidden="true">
@@ -3345,7 +3379,11 @@
       <button class="history-close" id="skinClose" type="button" aria-label="스킨 고르기 닫기">×</button>
     </div>
     <div class="skin-grid" id="skinGrid" role="radiogroup" aria-label="배경 스킨">
-      <button class="skin-option is-selected" type="button" data-skin="default" role="radio" aria-checked="true">
+      <button class="skin-option is-selected" type="button" data-skin="forest-cabin" role="radio" aria-checked="true">
+        <span class="skin-thumb" style="background-image: url(&quot;assets/skin-forest-cabin.jpg&quot;)" aria-hidden="true"></span>
+        <span class="skin-name">🏕️ 숲속 오두막</span>
+      </button>
+      <button class="skin-option" type="button" data-skin="default" role="radio" aria-checked="false">
         <span class="skin-thumb skin-thumb-default" aria-hidden="true"></span>
         <span class="skin-name">✨ 기본 크림</span>
       </button>
@@ -6519,16 +6557,17 @@
 
   /* 🎨 스킨 — 이 기기에 고른 배경을 기억합니다 */
   var SKIN_KEY = 'familyBoard.skin.v1';
-  var SKIN_NAMES = ['default', 'xmas-bed', 'xmas-tree', 'xmas-aurora'];
+  var SKIN_NAMES = ['forest-cabin', 'default', 'xmas-bed', 'xmas-tree', 'xmas-aurora'];
+  var SKIN_DEFAULT = 'forest-cabin';   /* 고르지 않았을 때의 기본 배경 */
 
   function savedSkin() {
     var saved = '';
     try { saved = localStorage.getItem(SKIN_KEY) || ''; } catch (err) { saved = ''; }
-    return SKIN_NAMES.indexOf(saved) >= 0 ? saved : 'default';
+    return SKIN_NAMES.indexOf(saved) >= 0 ? saved : SKIN_DEFAULT;
   }
 
   function applySkin(name, remember) {
-    var skin = SKIN_NAMES.indexOf(name) >= 0 ? name : 'default';
+    var skin = SKIN_NAMES.indexOf(name) >= 0 ? name : SKIN_DEFAULT;
     if (document.body && document.body.setAttribute) document.body.setAttribute('data-skin', skin);
     var grid = document.getElementById('skinGrid');
     if (grid && grid.querySelectorAll) {
