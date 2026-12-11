@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#fff7e8">
 <!-- 배포할 때 publish-to-pages.sh 가 이 값을 판본 표시로 바꿔 넣습니다 (새 판본 자동 새로고침용). -->
-<meta name="board-build" content="cc4bf26762b5">
+<meta name="board-build" content="1fbaf2a70651">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="용우네 대시보드">
 <title>용우네 대시보드</title>
@@ -936,7 +936,6 @@
   .card.is-cleared .quest-fill { background: linear-gradient(90deg, #ffe08f, #ffbf3c); }
 
   /* ── 이번 주 용우 공부 기록 (월~일 · 주가 바뀌면 새로) ── */
-  .card.study, .card.reads { grid-column: 1 / -1; }
   .card.study { gap: 4px; }
 
   /* ── 읽어 볼 만한 글 ─────────────────────────────── */
@@ -1823,8 +1822,8 @@
     .count { font-size: 10px; padding: 3px 8px; }
   }
 
-  /* ══ 아이패드 한 화면 (가로, ≥960px) ═══════════════════ */
-  @media (min-width: 960px) {
+  /* ══ 아이패드 한 화면 (가로, ≥960px) · 휴대폰 가로도 같은 3단락 ══ */
+  @media (min-width: 960px), (orientation: landscape) and (min-width: 600px) and (max-height: 560px) {
     html, body { height: 100%; }
     body { height: 100dvh; overflow: hidden; font-size: 15px; }
 
@@ -1878,16 +1877,14 @@
       min-height: 0;
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      grid-template-rows: minmax(0, 1fr) auto;
+      grid-template-rows: minmax(0, 1fr);
       gap: 8px;
     }
 
-    .card.study { grid-column: 1 / 3; }
-    .card.reads { grid-column: 3 / 4; }
-
     .col { gap: 8px; min-height: 0; }
-    /* 1·2단락: 위 카드 + 아래 카드를 정확히 반씩 */
-    .col-yongwoo { grid-template-rows: auto minmax(0, .96fr) minmax(0, 1.04fr); }
+    /* 1단락(용우): 할 일 · 미션 · 공부 기록 · 읽을 글 — 네 카드가 한 단락에 */
+    .col-yongwoo { grid-template-rows: auto minmax(0, 1fr) minmax(0, 1fr) minmax(0, .56fr) minmax(0, .62fr); }
+    /* 엄마 단락: 할 일 + 일정 */
     .col-mom { grid-template-rows: auto minmax(0, .9fr) minmax(0, 1.1fr); }
     /* 3단락: 아빠 할 일 + 아빠 휴무일 */
     .col-dad { grid-template-rows: auto minmax(0, 1fr) minmax(0, 1fr); }
@@ -2076,6 +2073,41 @@
     .card.todo[data-who] .buddy-svg { filter: drop-shadow(0 4px 7px rgba(120, 104, 74, .14)); }
 
     .page-foot { display: none; }
+
+    /* 이번 주 용우 공부 기록 — 한 단락 폭에 맞춰 조인다 */
+    .card.study { gap: 2px; }
+    .card.study .card-head { margin: 0; gap: 1px 5px; row-gap: 1px; }
+    .card.study .card-head h2 { font-size: 11.5px; }
+    .card.study .gift-btn { padding: 1px 5px; gap: 3px; font-size: 8.5px; }
+    .card.study .star-chip { padding: 1px 4px; font-size: 8px; }
+    .card.study .count { padding: 1px 4px; font-size: 8px; }
+    .study-week { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
+    .study-day { gap: 1px; padding: 2px 3px 2px; border-radius: 7px; }
+    .study-day-head { gap: 2px; font-size: 7.5px; }
+    .study-day-head b { font-size: 9px; }
+    .study-items {
+      flex-direction: column;
+      flex-wrap: nowrap;
+      gap: 1px;
+      max-height: none;
+      flex: 1 1 auto;
+    }
+    .study-item { padding: 0 3px; font-size: 7.5px; border-radius: 4px; }
+    .study-none { font-size: 7.5px; }
+
+    /* 읽어 볼 만한 글 — 단락 폭에 맞춘 입력줄 + 목록 */
+    .card.reads { gap: 2px; }
+    .card.reads .card-head { margin: 0; }
+    .card.reads .card-head h2 { font-size: 11.5px; }
+    .card.reads .reads-form { gap: 2px; margin: 0; }
+    .card.reads .reads-form input { height: 19px; font-size: 10px; border-radius: 6px; }
+    .card.reads .reads-form .btn { padding: 0 8px; font-size: 9.5px; border-radius: 6px; }
+    .card.reads .reads-list { margin-top: 1px; gap: 2px; }
+    .card.reads .reads-item { padding: 1px 4px; border-radius: 6px; }
+    .card.reads .reads-title { font-size: 9.5px; }
+    .card.reads .reads-note { font-size: 8px; }
+    .card.reads .reads-item .icon-btn { width: 14px; height: 14px; font-size: 10px; }
+    .card.reads .empty { margin: 0; padding: 3px 5px; font-size: 8.5px; line-height: 1.3; }
 
     /* 미션 카드: 주중 5일 저금통 줄 */
     .card.mission {
@@ -2690,8 +2722,8 @@
           </h2>
           <span class="star-chip" id="studyStars">⭐ 0</span>
           <span class="count" id="studyCount" aria-live="polite">이번 주 0일</span>
-          <button class="gift-btn" id="giftBtn" type="button" title="별 100개를 모으면 선물이 기다리고 있어요">
-            <span aria-hidden="true">🎁</span> 별 100개 모으면 선물!
+          <button class="gift-btn" id="giftBtn" type="button" title="별 100개를 모으면 선물이 기다리고 있어요" aria-label="별 100개 모으면 선물">
+            <span aria-hidden="true">🎁</span> <span class="gift-label">별 100개 모으면 선물!</span>
             <b id="giftProgress">0/100</b>
           </button>
         </div>
