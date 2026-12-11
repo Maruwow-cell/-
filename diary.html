@@ -142,7 +142,6 @@
   .ghost{background:#FDF8F2;color:#6B5946;border-color:#E4D3BE;font-weight:700;box-shadow:none}
   .ghost:active{transform:none}
   #resetBtn{background:#FFF4F8;border-color:#F3C9D8;color:#8C3550}
-  #sampleBtn{background:#F4EEFF;border-color:#D3C4F5;color:#5C4590}
   .sm{font-size:13px;padding:7px 11px;border-width:2px;border-radius:11px}
   .btnrow button.gpt{
     flex:1 1 100%;font-size:17.5px;padding:13px 20px;
@@ -184,10 +183,20 @@
   .wkcell{border:2px solid #F0DCA8;border-radius:11px;background:#FFFDF4;text-align:center;padding:5px 0 4px;font-size:10.5px;font-weight:800;color:#9A7A2A;line-height:1.25;min-width:0;overflow:hidden}
   .wkcell b{display:block;font-size:13px;line-height:1.1;color:#D6C08C}
   .wkcell.on{background:linear-gradient(160deg,#FFE1A6,#FFC768);border-color:#E0A63C;color:#7A4208}
-  .wkcell.on b{color:#B03A16}
+  .wkcell.on b{color:#B03A16;font-size:15px;line-height:1.15}
+  .wkcell .wcn{font-size:8.5px;font-weight:900;color:#8E2445;vertical-align:2px;margin-left:1px}
   .wkcell.today{box-shadow:inset 0 0 0 2px #C13A63}
   .stnote{margin:9px 0 0;font-size:12.5px;font-weight:700;color:#6B5946;line-height:1.5;text-align:center}
   .stnote b{color:#A9710A;font-size:14px}
+  /* 📊 카운트 — 원래 일기 단어 수 ↔ 다시 써본 글 단어 수 나란히 */
+  .wccmp{display:grid;gap:6px;margin-top:9px}
+  .wcrow{display:flex;align-items:center;gap:7px;padding:6px 10px;border:2px solid #F0DCA8;border-radius:12px;background:linear-gradient(150deg,#FFFDF3,#FFF6DC);font-size:12px;font-weight:900;color:#7A5306;min-width:0}
+  .wcrow .k{margin-right:auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:900}
+  .wcrow b{font-family:var(--eng);font-size:21px;line-height:1;color:#A9710A;flex:none}
+  .wcrow .u{font-style:normal;font-size:11.5px;font-weight:800;color:#6B5946;flex:none}
+  .wcrow.rw{border-color:#B7A4F0;background:linear-gradient(150deg,#F8F5FF,#EEE8FF);color:#4A3579}
+  .wcrow.rw b{color:#5C3E9E}
+  .wcrow.rw .u{color:#6B5A96}
 
   /* ── 다시 써보자 ── */
   #rewriteCard h2{color:#4A3579}
@@ -206,6 +215,14 @@
   textarea#rewriteTa:focus{border-color:#9C82E0;box-shadow:0 0 0 4px rgba(199,182,245,.45)}
   textarea#rewriteTa::placeholder{color:#AFA192;font-family:var(--kr)}
   .rwrow{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:9px}
+  /* ✍️ 다시 써보자 — 다시 쓴 글 단어 수를 크게 */
+  .rwcount{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin-top:10px;padding:8px 12px;border:2.5px solid #B7A4F0;border-radius:15px;background:linear-gradient(150deg,#F4EFFF,#E9F3FE);box-shadow:0 3px 0 rgba(92,62,158,.10)}
+  .rwcount .big{display:inline-flex;align-items:baseline;gap:5px;font-size:13px;font-weight:900;color:#4A3579;min-width:0}
+  .rwcount .big b{font-family:var(--eng);font-size:32px;line-height:1;color:#5C3E9E;font-weight:900}
+  .rwcount .big .u{font-size:13px;font-weight:900;color:#3F2E6B}
+  .rwcount .sub{display:inline-flex;align-items:baseline;gap:3px;font-size:11.5px;font-weight:800;color:#6B5946;white-space:nowrap}
+  .rwcount .sub b{font-family:var(--eng);font-size:16px;color:#4A3579;line-height:1}
+  .rwcount .sub .u{font-size:11px;font-weight:800;color:#75634F}
   .rwc{display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:900;color:#4A3579;background:linear-gradient(135deg,#F1ECFF,#EAF4FE);border:2px solid #B7A4F0;white-space:nowrap}
   .rwc b{font-family:var(--eng);font-size:16px;color:#5C3E9E;line-height:1}
   .rwc .d{color:#9C8FB8}
@@ -257,21 +274,19 @@
   .calcell.empty{border-color:transparent;background:transparent;cursor:default}
   .calcell.has{background:linear-gradient(160deg,#FFF9E4,#FFFBEF);border-color:#F2DFB6}
   .calcell .cn{position:relative;z-index:2;font-size:13px;font-weight:800;line-height:1;color:#6B5946}
-  .calcell.has .cn{color:#8E2445;font-size:15px;font-weight:900}
-  .calcell .ring{position:absolute;left:2%;top:2%;width:96%;height:96%;pointer-events:none;overflow:visible}
-  .calcell .ring path{fill:none;stroke:#E2486F;stroke-width:4.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:300;animation:ringdraw .65s ease-out both}
-  .calcell .ring.r2 path{stroke:#EE9A2A;stroke-width:3.2;opacity:.9;animation:none;stroke-dasharray:none}
-  @keyframes ringdraw{from{stroke-dashoffset:300}to{stroke-dashoffset:0}}
+  /* 날짜 숫자는 도장 위 왼쪽에 작게 — 도장(🍤)이 칸 가운데에 크게 찍혀요 */
+  .calcell.has .cn{position:absolute;left:4px;top:2px;z-index:3;font-size:11px;font-weight:900;color:#9C3A12;text-shadow:0 1px 0 #FFFDF6,0 0 3px #FFFDF6,0 0 3px #FFFDF6}
+  .calcell .stamp{position:absolute;inset:0;display:grid;place-items:center;z-index:1;pointer-events:none}
+  .calcell .stamp i{font-style:normal;font-size:clamp(21px,3.6vw,33px);line-height:1;transform:rotate(-14deg);filter:drop-shadow(0 1px 0 rgba(255,255,255,.9)) drop-shadow(0 2px 2px rgba(150,80,20,.28));animation:stampin .42s cubic-bezier(.2,1.55,.4,1) both}
+  @keyframes stampin{0%{transform:rotate(-14deg) scale(2.2);opacity:0}55%{opacity:1}100%{transform:rotate(-14deg) scale(1);opacity:1}}
   .calcell .cnt{position:absolute;right:2px;top:2px;z-index:3;font-size:9px;font-weight:900;color:#fff;background:#E2486F;border-radius:999px;min-width:13px;height:13px;line-height:13px;text-align:center;padding:0 2px;box-shadow:0 0 0 1.5px #FFF9E4}
   .calcell.today{box-shadow:0 0 0 2.5px #E4638A}
   .calcell.has.today{background:linear-gradient(160deg,#FFEFE2,#FFF6EE)}
   .calcell.sel{border-color:#7A5BC0;background:#EBE3FF}
   .callegend{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:10px 0 0;font-size:12px;color:#6B5946}
   .callegend .lg{display:inline-flex;align-items:center;gap:5px;font-weight:700}
-  .callegend .sw{width:20px;height:20px;border:2px solid var(--line);border-radius:6px;background:#FFFDF9;display:inline-grid;place-items:center;position:relative}
-  .callegend .sw svg{width:100%;height:100%;overflow:visible}
-  .callegend .sw path{fill:none;stroke:#E2486F;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
-  .callegend .sw .n{font-size:9px;font-weight:900;color:#8E2445;z-index:2}
+  .callegend .sw{width:24px;height:24px;border:2px solid var(--line);border-radius:6px;background:#FFFDF9;display:inline-grid;place-items:center;position:relative}
+  .callegend .sw .ebi{font-size:16px;line-height:1;transform:rotate(-12deg)}
   .calbar{margin-top:9px}
   .calbar .track{height:11px;border-radius:999px;background:#F1ECFF;overflow:hidden;border:1.5px solid #D6C9F5}
   .calbar .track i{display:block;height:100%;background:linear-gradient(90deg,#FFA6C0,#FFD25E,#7FD5AE,#8FC7F6,#B7A4F0);border-radius:999px;transition:width .4s}
@@ -420,11 +435,9 @@
 
         <div class="btnrow">
           <button type="button" class="gpt" id="gptBtn">🤖 ChatGPT로 다듬기</button>
-          <button type="button" class="primary" id="saveBtn">💾 저장하기</button>
           <button type="button" class="ghost reset" id="resetBtn">🔄 다시 쓰기</button>
-          <button type="button" class="ghost" id="sampleBtn">예시로 해보기</button>
         </div>
-        <p class="autonote"><span>💾</span><span>쓰는 동안 <b>자동으로 임시 저장</b>되고, <b>🤖 ChatGPT로 다듬기</b>를 누르면 <b>일기장에 저장한 뒤</b> ChatGPT가 열려요. <b>☁️ 다른 기기와도 자동으로 맞춰져요!</b></span></p>
+        <p class="autonote"><span>🍤</span><span>쓰는 동안 <b>자동으로 일기장에 저장</b>돼서 달력에 <b>새우튀김 도장</b>이 찍혀요. <b>🤖 ChatGPT로 다듬기</b>를 누르면 저장한 뒤 ChatGPT가 열려요. <b>☁️ 다른 기기와도 자동으로 맞춰져요!</b></span></p>
 
         <div class="saverow">
           <span class="starlbl">⭐ 오늘의 스티커</span>
@@ -456,6 +469,12 @@
           <div class="stat lav"><b id="stChars">0</b><span>글자</span></div>
         </div>
 
+        <!-- ✏️ 쓴 일기 단어 수 ↔ ✍️ 다시 써본 글 단어 수 -->
+        <div class="wccmp" id="wcCmp">
+          <div class="wcrow"><span class="k">✏️ 이 일기 워드 카운트</span><b id="stWordsA">0</b><span class="u">단어</span></div>
+          <div class="wcrow rw"><span class="k">📝 다시 써보기 워드 카운트</span><b id="stRwWords">0</b><span class="u">단어</span></div>
+        </div>
+
         <div class="statgrid two">
           <div class="stat big fire"><b id="stTotal">0</b><span>🔥 지금까지 쓴 일기 (편)</span></div>
           <div class="stat big pink"><b id="stWeek">0</b><span>이번 주 (편)</span></div>
@@ -469,10 +488,12 @@
         <h2><span class="em">✍️</span> 다시 써보자</h2>
         <p class="rwhint"><img class="ebi" src="assets/ebi-tempura.png" alt="">ChatGPT가 고쳐 준 문장을 보고, <b>내 손으로 다시</b> 써 보자! 다 쓰면 <b>🔊 듣기</b>로 들어 보고 <b>💾 저장</b>해요.</p>
         <textarea id="rewriteTa" lang="en" spellcheck="false" autocapitalize="sentences" autocomplete="off" placeholder="ChatGPT가 고쳐 준 문장을 여기에 다시 써 봐요..."></textarea>
-        <div class="rwrow">
-          <span class="rwc"><b id="rwWords">0</b> 단어 <span class="d">·</span> <b id="rwSents">0</b> 문장 <span class="d">·</span> <b id="rwChars">0</b> 글자</span>
+        <div class="rwcount" id="rwCount">
+          <span class="big">📝 다시 써보기 <b id="rwWords">0</b><span class="u">단어</span></span>
+          <span class="sub"><b id="rwSents">0</b><span class="u">문장</span></span>
+          <span class="sub"><b id="rwChars">0</b><span class="u">자</span></span>
         </div>
-        <div class="btnrow">
+        <div class="rwrow">
           <button type="button" id="rwSpeak">🔊 듣기</button>
           <button type="button" id="rwSave">💾 다시 쓴 글 저장</button>
           <span class="rwstate gone" id="rwState">아직 저장 전</span>
@@ -496,14 +517,14 @@
       <div class="calwd"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
       <div class="calgrid" id="calGrid"></div>
       <div class="callegend">
-        <span class="lg"><span class="sw"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M52 16 C72 14 86 30 86 50 C86 71 71 86 50 86 C29 86 14 70 14 50 C14 30 28 16 50 16 C60 16 68 19 76 24"/></svg><span class="n">11</span></span> 일기 쓴 날 (동그라미)</span>
+        <span class="lg"><span class="sw"><span class="ebi" aria-hidden="true">🍤</span></span> 일기 쓴 날 (새우튀김 도장)</span>
         <span class="lg"><span style="display:inline-block;width:13px;height:13px;border-radius:999px;background:#E2536B"></span> 2편 이상 쓴 날</span>
       </div>
       <div class="calbar">
         <div class="track"><i id="calBarFill" style="width:0%"></i></div>
         <div class="calgoal"><span id="calBarText">이번 달 0일</span><span id="calBarGoal">목표 20일</span></div>
       </div>
-      <p class="calhint">🦐 동그라미가 그려진 날을 누르면 그날 쓴 일기를 한눈에 볼 수 있어요.</p>
+      <p class="calhint">🍤 새우튀김 도장이 찍힌 날을 누르면 그날 쓴 일기를 한눈에 볼 수 있어요.</p>
     </section>
 
     <section class="card">
@@ -863,12 +884,16 @@
     $('stWords').textContent = c.w;
     $('stSents').textContent = c.s;
     $('stChars').textContent = c.c;
+    var a = $('stWordsA');
+    if (a) a.textContent = c.w;
   }
   function refreshRewriteCount() {
     var c = defCount(rewriteTa.value);
     $('rwWords').textContent = c.w;
     $('rwSents').textContent = c.s;
     $('rwChars').textContent = c.c;
+    var r = $('stRwWords');
+    if (r) r.textContent = c.w;
   }
 
   /* ══════════ 음성 받아쓰기 ══════════
@@ -912,6 +937,7 @@
     }
     interimText = '';
     setMicUI(false);
+    if (ta.value.trim()) queueAutoSave();   // 말한 일기는 조용히 일기장에 담아 둬요
   }
 
   function startRec() {
@@ -1192,27 +1218,17 @@
     if (wantListen || recState === 'listening') baseText = ta.value;
     queueDraft();
     markDirty();
+    queueAutoSave();
   });
+  ta.addEventListener('blur', function () { if (autoTimer) autoSaveNow(); });
   rewriteTa.addEventListener('input', function () {
     refreshRewriteCount();
     queueDraft();
     markRwDirty();
   });
 
-  $('saveBtn').addEventListener('click', function () {
-    var raw = ta.value.trim();
-    if (!raw) { toast('먼저 일기를 써 주세요!'); ta.focus(); return; }
-    var date = dayInput.value || ymd(new Date());
-    saveEntry();
-    saveDraft();
-    setSaveState('', savedLabel(date));
-    setStatus('✅ ' + longLabel(date) + ' 일기장에 저장했어요! 달력에 동그라미가 찍혔어 🍤', '');
-    toast('⭐ ' + mdLabel(date) + ' 일기 저장! 카운트도 올라갔어 🍤');
-    renderAll();
-  });
-
   /* ══════════ 🤖 ChatGPT로 다듬기 ══════════
-     ① 지금 일기를 먼저 저장해요 (달력 동그라미·카운트가 바로 갱신)
+     ① 지금 일기를 먼저 저장해요 (달력 새우튀김 도장·카운트가 바로 갱신)
      ② 초4 눈높이 요청문을 복사하고 chatgpt.com/?q=… 를 열어요 */
   function gptPrompt(raw) {
     return '초등학교 4학년(11살) 용우가 쓴 영어 일기야.\n' +
@@ -1352,13 +1368,38 @@
   }
   resetBtn.addEventListener('click', function () { resetTap(); });
 
-  /* ══════════ 예시 ══════════ */
-  $('sampleBtn').addEventListener('click', function () {
-    ta.value = 'yesterday i go to school and eat pizza it was very fun';
-    refreshCount();
-    queueDraft();
-    markDirty();
-    setStatus('예시 문장을 넣었어요. 🤖 ChatGPT로 다듬기를 눌러 봐요!');
+  /* ══════════ 자동 저장 ══════════
+     '저장하기' 버튼이 없어도, 일기를 쓰다가 잠깐 멈추거나 마이크를 멈추면
+     그 글이 그날 일기로 조용히 담겨 달력에 새우튀김 도장(🍤)이 찍혀요. */
+  var autoTimer = null;
+  function queueAutoSave() {
+    if (autoTimer) clearTimeout(autoTimer);
+    autoTimer = setTimeout(autoSaveNow, 2600);
+  }
+  function autoSaveNow() {
+    if (autoTimer) { clearTimeout(autoTimer); autoTimer = null; }
+    var raw = ta.value.trim();
+    if (!raw) return;
+    if (!dayInput.value) dayInput.value = ymd(new Date());
+    var date = dayInput.value;
+    var en = savedId ? findEntry(savedId) : null;
+    if (en && en.date === date && String(en.text || '').trim() === raw) {
+      setSaveState('', savedLabel(date));
+      return;
+    }
+    saveEntry();
+    saveDraft();
+    setSaveState('', savedLabel(date));
+    if (!(wantListen || recState === 'listening')) {
+      setStatus('✅ ' + longLabel(date) + ' 일기장에 담았어요! 달력에 새우튀김 도장이 쾅 🍤', '');
+    }
+    refreshStats();
+    renderCalendar();
+    renderEntryList();
+  }
+  window.addEventListener('pagehide', autoSaveNow);
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden') autoSaveNow();
   });
 
   /* ══════════ ⭐ 스티커 ══════════ */
@@ -1421,8 +1462,12 @@
       var d = new Date(base.getFullYear(), base.getMonth(), base.getDate() + i);
       var k = ymd(d);
       var n = byDate[k] || 0;
-      html += '<div class="wkcell' + (n ? ' on' : '') + (k === tstr ? ' today' : '') + '">' +
-              '<b>' + (n ? n : '·') + '</b>' + DAYS[d.getDay()] + '</div>';
+      var mark = n
+        ? '🍤' + (n > 1 ? '<i class="wcn">' + n + '</i>' : '')
+        : '·';
+      html += '<div class="wkcell' + (n ? ' on' : '') + (k === tstr ? ' today' : '') + '"' +
+              (n ? ' title="' + mdLabel(k) + ' 일기 ' + n + '편"' : '') + '>' +
+              '<b>' + mark + '</b>' + DAYS[d.getDay()] + '</div>';
     }
     el.innerHTML = html;
   }
@@ -1455,10 +1500,8 @@
   var CAL = { y: today.getFullYear(), m: today.getMonth(), sel: null };
   var GOAL = 20;
 
-  function ringSvg(cls) {
-    return '<svg class="ring' + (cls ? ' ' + cls : '') + '" viewBox="0 0 100 100" aria-hidden="true">' +
-           '<path pathLength="300" d="M52 7 C73 5 93 25 93 49 C93 73 74 93 50 93 C26 93 6 73 6 49 C6 26 25 7 49 6 C61 5.5 71 9 80 15"/>' +
-           '</svg>';
+  function stampHTML() {
+    return '<span class="stamp" aria-hidden="true"><i>🍤</i></span>';
   }
 
   function renderCalendar() {
@@ -1489,7 +1532,7 @@
         cell.setAttribute('role', 'button');
         cell.setAttribute('tabindex', '0');
         cell.setAttribute('aria-label', (CAL.m + 1) + '월 ' + d + '일' + (has.length ? ' 일기 ' + has.length + '편 보기' : ' 일기 없음'));
-        cell.innerHTML = (has.length ? ringSvg() + (has.length > 1 ? ringSvg('r2') : '') : '') +
+        cell.innerHTML = (has.length ? stampHTML() : '') +
           '<span class="cn">' + d + '</span>' +
           (has.length > 1 ? '<span class="cnt">' + has.length + '</span>' : '');
         cell.addEventListener('click', function () {
@@ -1507,7 +1550,7 @@
 
     var st = streak();
     $('calStat').innerHTML =
-      '<span class="pill">⭕ 이번 달 ' + monthDays + '일</span>' +
+      '<span class="pill">🍤 이번 달 ' + monthDays + '일</span>' +
       '<span class="pill">이번 달 ' + (function () {
         var n = 0; for (var k in map) { var dd2 = parseYmd(k); if (dd2 && dd2.getFullYear() === CAL.y && dd2.getMonth() === CAL.m) n += map[k].length; } return n;
       })() + '편</span>' +
@@ -1517,7 +1560,7 @@
 
     var pct = Math.min(100, Math.round(monthDays / GOAL * 100));
     $('calBarFill').style.width = pct + '%';
-    $('calBarText').textContent = '이번 달 ' + monthDays + '일 동그라미';
+    $('calBarText').textContent = '이번 달 ' + monthDays + '일 새우튀김 도장 🍤';
     $('calBarGoal').textContent = monthDays >= GOAL ? '🎉 목표 20일 달성!' : '목표 20일까지 ' + (GOAL - monthDays) + '일';
   }
 
@@ -1564,7 +1607,7 @@
     var body = $('dmBody');
     body.innerHTML = '';
     if (!list.length) {
-      body.innerHTML = '<p class="dempty">이 날은 아직 일기가 없어요. 🍤<br>영어로 말하거나 써서 저장하면 이 날짜에 담기고, 달력에 동그라미가 찍혀요.</p>';
+      body.innerHTML = '<p class="dempty">이 날은 아직 일기가 없어요. 🍤<br>영어로 말하거나 써서 담으면 이 날짜에 저장되고, 달력에 새우튀김 도장이 찍혀요.</p>';
       var b = document.createElement('button');
       b.className = 'primary';
       b.style.marginTop = '12px';
@@ -1663,7 +1706,7 @@
     if (!scope.length) {
       entriesEl.innerHTML = '<p class="empty">' + (CAL.sel
         ? '이 날은 아직 일기가 없어요.'
-        : '아직 저장한 일기가 없어요.<br>일기를 쓰고 <b>💾 저장하기</b>를 누르면 자동으로 담겨요! 🍤') + '</p>';
+        : '아직 저장한 일기가 없어요.<br>일기를 말하거나 쓰면 자동으로 담겨요! 🍤') + '</p>';
       return;
     }
     scope.forEach(function (en) {
