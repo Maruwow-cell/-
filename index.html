@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#fff7e8">
 <!-- 배포할 때 publish-to-pages.sh 가 이 값을 판본 표시로 바꿔 넣습니다 (새 판본 자동 새로고침용). -->
-<meta name="board-build" content="260e33b042eb">
+<meta name="board-build" content="208d1fd0cd5f">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="용우네 대시보드">
 <title>용우네 대시보드</title>
@@ -6638,7 +6638,14 @@
     QUEST_PREFIXES.forEach(function (prefix) {
       questDaysOf(prefix).forEach(function (d) { all[d] = true; });
     });
-    questLogDates(state.questLog).forEach(function (d) { all[d] = true; });
+    questLogDates(state.questLog).forEach(function (d) {
+      /* 기록을 다 지워 '고친 시각'만 남은 날은 달성 기록으로 치지 않습니다 */
+      var day = state.questLog[d] || {};
+      var hasTitles = STUDY_LOG_PREFIXES.some(function (prefix) {
+        return Array.isArray(day[prefix]) && day[prefix].length > 0;
+      });
+      if (hasTitles) all[d] = true;
+    });
 
     var dates = Object.keys(all).sort().reverse();
     body.textContent = '';
