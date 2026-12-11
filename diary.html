@@ -690,8 +690,11 @@
     if (remoteFp !== mergedFp) queuePush(500);
   }
 
-  /* 다른 기기에서 받아 온 오늘 일기가 있는데 화면이 비어 있으면 그 일기를 열어요 */
+  /* 다른 기기에서 받아 온 오늘 일기가 있는데 화면이 비어 있으면, 이번에 한 번만 그 일기를 열어요 */
+  var adoptTried = false;
   function maybeAdoptToday() {
+    if (adoptTried) return;
+    adoptTried = true;
     try {
       if (savedId || editingId) return;
       if (ta.value.trim() || rewriteTa.value.trim()) return;
@@ -699,7 +702,7 @@
       var mine = loadAll().filter(function (e) {
         return e.date === key && String(e.savedAt || '').slice(0, 10) === key;
       });
-      if (mine.length === 1) {
+      if (mine.length) {
         openEntry(mine[0].id, true);
         setStatus('📖 오늘 저장한 일기를 불러왔어요. 이어서 고치거나 🔄 다시 쓰기로 새 일기를 써요!');
       }
