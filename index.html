@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#fff7e8">
 <!-- 배포할 때 publish-to-pages.sh 가 이 값을 판본 표시로 바꿔 넣습니다 (새 판본 자동 새로고침용). -->
-<meta name="board-build" content="1fbaf2a70651">
+<meta name="board-build" content="a955a784b5a2">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="용우네 대시보드">
 <title>용우네 대시보드</title>
@@ -1883,7 +1883,20 @@
 
     .col { gap: 8px; min-height: 0; }
     /* 1단락(용우): 할 일 · 미션 · 공부 기록 · 읽을 글 — 네 카드가 한 단락에 */
-    .col-yongwoo { grid-template-rows: auto minmax(0, 1fr) minmax(0, 1fr) minmax(0, .56fr) minmax(0, .62fr); }
+    .col-yongwoo { grid-template-rows: auto minmax(0, 1.04fr) minmax(0, 1.06fr) minmax(0, .48fr) minmax(0, .45fr); }
+    /* 카드가 넷이라 용우 단락만 더 조인다: 퀘스트 줄 · 저금통 · 머리글 */
+    .col-yongwoo .quest { padding: 2px 5px 2px; }
+    .col-yongwoo .quest-top { margin-bottom: 2px; }
+    .col-yongwoo .quest-badge { padding: 1px 6px; font-size: 11px; }
+    .col-yongwoo .streak-chip { padding: 1px 5px; font-size: 10px; }
+    .col-yongwoo .quest-bar { height: 4px; }
+    .col-yongwoo .day-dots { height: 14px; gap: 3px; margin-top: 1px; }
+    .col-yongwoo .day-dot { width: 14px; height: 14px; font-size: 8px; }
+    .col-yongwoo .card.mission .piggy { padding: 1px 5px 1px 2px; gap: 3px; }
+    .col-yongwoo .card.mission .piggy-art { width: 24px; }
+    .col-yongwoo .card.mission .piggy-day { width: 16px; height: 16px; font-size: 8px; }
+    .col-yongwoo .card.mission .piggy-line { font-size: 8px; }
+    .col-yongwoo .card.mission .piggy-line b { font-size: 10px; }
     /* 엄마 단락: 할 일 + 일정 */
     .col-mom { grid-template-rows: auto minmax(0, .9fr) minmax(0, 1.1fr); }
     /* 3단락: 아빠 할 일 + 아빠 휴무일 */
@@ -2078,6 +2091,8 @@
     .card.study { gap: 2px; }
     .card.study .card-head { margin: 0; gap: 1px 5px; row-gap: 1px; }
     .card.study .card-head h2 { font-size: 11.5px; }
+    .card.study .gift-label { display: none; }
+    .card.study .star-chip { display: none; }
     .card.study .gift-btn { padding: 1px 5px; gap: 3px; font-size: 8.5px; }
     .card.study .star-chip { padding: 1px 4px; font-size: 8px; }
     .card.study .count { padding: 1px 4px; font-size: 8px; }
@@ -2207,6 +2222,134 @@
     .card.offdays .add-form input[type="date"] { min-height: 26px; }
     .card.offdays .add-form .btn { min-height: 26px; }
     .card.offdays .add-form { flex-wrap: nowrap; }
+  }
+
+  /* 휴대폰 가로(예: 844×390): 같은 3단락을 한 화면에 담는다 */
+  @media (orientation: landscape) and (min-width: 600px) and (max-height: 560px) {
+    .page { padding: 4px 6px calc(4px + env(safe-area-inset-bottom)); gap: 4px; }
+    .hero { padding: 2px 8px; border-radius: 10px; gap: 6px; }
+    .hero-text h1 { font-size: 10.5px; }
+    .hero-date { font-size: 17px; }
+    .hero-clock { font-size: 10px; }
+    .hero-when { padding: 0; font-size: 8.5px; gap: 4px; }
+    .hero-score .qs { padding: 1px 5px; font-size: 8px; }
+    .history-pill { padding: 0 5px; font-size: 7.5px; }
+    .hero-buddies { gap: 0; }
+    .hb { width: 19px; }
+    .hb-seed, .hb-fin { width: 18px; }
+    .hill { display: none; }
+
+    .board { gap: 5px; }
+    .col { gap: 4px; }
+    .col-label { display: none; }
+    .col-yongwoo { grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) minmax(0, .72fr) minmax(0, .72fr); }
+    .col-mom { grid-template-rows: minmax(0, .82fr) minmax(0, 1.18fr); }
+    .col-dad { grid-template-rows: minmax(0, .82fr) minmax(0, 1.18fr); }
+
+    .card { padding: 3px 5px; border-radius: 9px; }
+    .card-head { margin-bottom: 1px; gap: 1px 4px; }
+    .card-head h2 { font-size: 10px; gap: 4px; }
+    .icon-chip { width: 14px; height: 14px; border-radius: 4px; }
+    .icon-chip svg { width: 9px; height: 9px; }
+    .count { padding: 0 4px; font-size: 7.5px; }
+    .evo-label { padding: 1px 5px; font-size: 8.5px; }
+
+    /* 할 일·미션 카드: 입력줄 + 목록 한두 줄 + 퀘스트 줄만 */
+    .card.mission,
+    .card.todo[data-who] {
+      grid-template-columns: minmax(0, 1fr) 46px;
+      grid-template-rows: auto auto minmax(0, 1fr) auto;
+      grid-template-areas:
+        "head  head"
+        "form  buddy"
+        "list  buddy"
+        "quest buddy";
+      gap: 2px 4px;
+    }
+    .card.todo[data-who] .add-form,
+    .card.mission .add-form { gap: 3px; }
+    .card.todo[data-who] .add-form input,
+    .card.mission .add-form input { min-height: 22px; font-size: 16px; padding: 0 5px; border-radius: 6px; }
+    .card.todo[data-who] .add-form .btn,
+    .card.mission .add-form .btn { min-height: 22px; padding: 0 6px; font-size: 9px; border-radius: 6px; }
+    .todo-main { min-height: 22px; padding: 1px 0; }
+    .todo-main input[type="checkbox"] { width: 14px; height: 14px; }
+    .todo-text { font-size: 9.5px; }
+    .todo-item .icon-btn { width: 14px; height: 14px; font-size: 10px; margin-top: 4px; }
+    .card.todo[data-who] .buddy,
+    .card.mission .buddy { grid-row: 2 / 5; grid-column: 2 / 3; margin: 0 auto; }
+    .card.mission .piggy { display: none; }
+    .card.todo[data-who] .quest,
+    .card.mission .quest { grid-area: quest; grid-column: 1 / 2; padding: 1px 3px 2px; border-radius: 6px; }
+    .card.todo[data-who] .quest-top,
+    .card.mission .quest-top { margin-bottom: 1px; gap: 2px; flex-wrap: nowrap; overflow: hidden; }
+    .quest-badge { padding: 0 4px; font-size: 8.5px; border-width: 1px; }
+    .streak-chip { padding: 0 4px; font-size: 8px; }
+    .quest-bar { height: 3px; }
+    .card.todo[data-who] .day-dots,
+    .card.mission .day-dots { display: none; }
+    .card.todo[data-who] .todo-foot,
+    .card.mission .todo-foot { display: none; }
+
+    /* 공부 기록 + 읽을 글 */
+    .card.study { gap: 1px; }
+    .card.study .card-head,
+    .card.reads .card-head { margin: 0; gap: 1px 4px; }
+    .card.study .card-head h2,
+    .card.reads .card-head h2 { font-size: 9.5px; }
+    .card.study .gift-btn { padding: 0 4px; font-size: 8px; }
+    .card.study .count { font-size: 7.5px; }
+    .study-week { gap: 2px; }
+    .study-day { padding: 1px 2px; border-radius: 5px; }
+    .study-day-head { font-size: 6.5px; gap: 1px; }
+    .study-day-head b { font-size: 7.5px; }
+    .study-day-head span { display: none; }
+    .study-items { max-height: none; gap: 0; }
+    .study-item { padding: 0 2px; font-size: 6.5px; line-height: 1.3; border-radius: 3px; }
+    .study-none { font-size: 6.5px; }
+    .card.reads .reads-form { gap: 1px; }
+    .card.reads .reads-form input { height: 17px; font-size: 9px; border-radius: 5px; }
+    .card.reads .reads-form .btn { padding: 0 6px; font-size: 8.5px; border-radius: 5px; }
+    .card.reads .reads-list { gap: 1px; }
+    .card.reads .reads-item { padding: 0 3px; border-radius: 5px; }
+    .card.reads .reads-title { font-size: 8.5px; }
+    .card.reads .reads-note { font-size: 7px; }
+    .card.reads .reads-item .icon-btn { width: 12px; height: 12px; font-size: 9px; }
+    .card.reads .empty { display: none; }
+
+    /* 일정(달력) 카드 */
+    .card.schedule { gap: 2px; }
+    .mcal { padding: 1px 3px; border-radius: 7px; }
+    .mcal-nav { width: 13px; height: 13px; font-size: 9px; border-radius: 4px; }
+    .mcal-month { font-size: 8px; }
+    .mcal-week { font-size: 6px; }
+    .mcal-day { font-size: 7.5px; border-radius: 4px; }
+    .mcal-dots { min-height: 2px; }
+    .mcal-dot { width: 2px; height: 2px; }
+    .mcal-events { display: none; }
+    .mcal-detail-date { font-size: 7.5px; }
+    .mcal-add { min-height: 13px; padding: 0 4px; font-size: 7px; border-radius: 4px; }
+    .badge.sage { padding: 0 3px; font-size: 6.5px; }
+    #eventForm { gap: 2px; }
+    #eventForm input { min-height: 19px; font-size: 16px; }
+    #eventForm .btn { min-height: 19px; padding: 0 6px; font-size: 8.5px; border-radius: 5px; }
+
+    /* 아빠 휴무일 카드 */
+    .card.offdays { gap: 3px; }
+    .offday-body { gap: 4px; }
+    .cal { padding: 2px 3px; border-radius: 7px; }
+    .cal-nav { width: 13px; height: 13px; font-size: 9px; border-radius: 4px; }
+    .cal-month { font-size: 8px; }
+    .cal-week { font-size: 6px; }
+    .cal-day { font-size: 7.5px; border-radius: 4px; }
+    .offday-list .row { padding: 1px 3px; gap: 3px; border-radius: 5px; }
+    .offday-list .event-title { font-size: 7.5px; }
+    .dday-chip { min-width: 20px; height: 12px; padding: 0 2px; font-size: 7px; border-radius: 4px; }
+    .offday-list .icon-btn { width: 12px; height: 12px; font-size: 9px; }
+    .card.offdays .add-form { gap: 3px; }
+    .card.offdays .add-form input[type="date"] { min-height: 22px; padding: 0 4px; border-radius: 6px; }
+    .card.offdays .add-form .btn { min-height: 22px; padding: 0 6px; font-size: 9px; border-radius: 6px; }
+    .card.offdays .hint { font-size: 7.5px; }
   }
 
   @media (prefers-reduced-motion: reduce) {

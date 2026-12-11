@@ -2211,8 +2211,10 @@ if (typeof module !== 'undefined' && module.exports) module.exports = DiaryEngin
 
   /* ── 예전에 저장된 일기를 새 규칙(원문 유지·일기 속 단어)으로 다시 정리 ──
      아이가 쓴 원문(text)은 그대로 두고, 첨삭문·코멘트·단어만 새 엔진으로 다시 만들어요. */
+  var BACKUP_KEY = 'yongwoo-diary-backup-2026-12-11';
   function migrateEntries() {
     var list = loadAll(), changed = false;
+    var before = JSON.stringify(list), bookBefore = JSON.stringify(loadBook());
     for (var i = 0; i < list.length; i++) {
       var en = list[i];
       if (!en || typeof en.text !== 'string' || !en.text.trim()) continue;
@@ -2231,6 +2233,13 @@ if (typeof module !== 'undefined' && module.exports) module.exports = DiaryEngin
       } catch (e) {}
     }
     if (!changed) return false;
+    /* 되돌릴 수 있게, 바꾸기 전 기록을 한 번만 따로 보관해요 (기기 안에만 저장) */
+    try {
+      if (!localStorage.getItem(BACKUP_KEY)) {
+        localStorage.setItem(BACKUP_KEY, before);
+        localStorage.setItem(BACKUP_KEY + '-vocab', bookBefore);
+      }
+    } catch (e) {}
     saveAll(list);
     rebuildBook(list);
     return true;
