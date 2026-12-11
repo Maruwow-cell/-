@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#fff7e8">
 <!-- 배포할 때 publish-to-pages.sh 가 이 값을 판본 표시로 바꿔 넣습니다 (새 판본 자동 새로고침용). -->
-<meta name="board-build" content="44c39316a390">
+<meta name="board-build" content="ed7876214937">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="용우네 대시보드">
 <title>용우네 대시보드</title>
@@ -7145,8 +7145,11 @@
       wkHead.className = 'study-wk-head';
       var tag = document.createElement('span');
       tag.className = 'tag';
-      tag.textContent = wkKeys.indexOf(thisWeekStart) >= 0 ? '이번 주'
-        : (wkKeys[0] < thisWeekStart ? '지난주' : '다음 주');
+      var wkDiff = Math.round((Date.parse(wkKeys[0]) - Date.parse(thisWeekStart)) / 604800000);
+      tag.textContent = wkDiff === 0 ? '이번 주'
+        : wkDiff === -1 ? '지난주'
+        : wkDiff === 1 ? '다음 주'
+        : (wkDiff < 0 ? (-wkDiff) + '주 전' : wkDiff + '주 뒤');
       wkHead.appendChild(tag);
       var sumEl = document.createElement('span');
       sumEl.className = 'sum';
