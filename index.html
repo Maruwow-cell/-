@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#fff7e8">
+<!-- 배포할 때 publish-to-pages.sh 가 이 값을 판본 표시로 바꿔 넣습니다 (새 판본 자동 새로고침용). -->
+<meta name="board-build" content="dev">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="용우네 대시보드">
 <title>용우네 대시보드</title>
@@ -3290,6 +3292,8 @@
   /* ── 올리기 ─────────────────────────────────────────── */
   function pushUnit(unit) {
     if (!SYNC_ENABLED) return;
+    /* 휴무일은 '이 기기에서 직접 더하거나 지운 날짜'만 반영해야 하므로 따로 올립니다. */
+    if (unit === 'offDays') { pushOffDays(); return; }
     var value = unitValue(unit);
     if (!value) return;
     var fp = fingerprint(unit);
@@ -3328,6 +3332,66 @@
     }
   }
 
+  /* 휴무일 올리기: 서버 목록을 먼저 받아, 이 기기에서 직접 더한 날짜만 얹고
+     직접 지운 날짜는 빼서 통째로 맞춥니다. 옛 목록이 남은 기기가 서버를
+     덮어써 지워진 날짜가 되살아나는 일을 막는 자리입니다. */
+  function pushOffDays() {
+    if (!SYNC_ENABLED) return;
+    if (!hasOffDayIntent()) {
+      /* 이 기기에서 휴무일을 고친 게 아니면 올릴 것이 없습니다. 화면만 서버에 맞춥니다. */
+      delete syncDirty.offDays;
+      if (syncTimers.offDays) { clearTimeout(syncTimers.offDays); syncTimers.offDays = null; }
+      settleSyncStatus();
+      return;
+    }
+    var fp = fingerprint('offDays');
+    syncPending++;
+    settleSyncStatus();
+    fetch(SYNC_BASE + '/offDays.json', { cache: 'no-store' }).then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    }).then(function (remote) {
+      var items = mergeOffDays(listItems(remote), state.offDays);
+      return fetch(SYNC_BASE + '/offDays.json', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ items: items, at: Date.now() }),
+        cache: 'no-store',
+        keepalive: true
+      }).then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      }).then(function () {
+        return items;
+      });
+    }).then(function (items) {
+      syncPending = Math.max(0, syncPending - 1);
+      /* 방금 맞춘 목록을 이 기기 화면에도 그대로 반영합니다. */
+      if (!sameJSON(state.offDays, items)) {
+        syncApplying++;
+        try {
+          state.offDays = items;
+          writeJSON(STORE_KEYS.offDays, state.offDays);
+          render();
+        } finally {
+          syncApplying--;
+        }
+      }
+      syncSeen.offDays = JSON.stringify(items);
+      delete syncDirty.offDays;
+      clearOffDayIntent();
+      settleSyncStatus();
+    }).catch(function () {
+      syncPending = Math.max(0, syncPending - 1);
+      syncDirty.offDays = true;
+      renderSyncStatus('offline');
+      setTimeout(function () {
+        if (syncDirty.offDays) pushOffDays();
+      }, 20000);
+      settleSyncStatus();
+    });
+  }
+
   /* 앱을 나기며 남은 것을 지금 보냅니다 (keepalive 라 전송이 마저 끝남) */
   function flushDirtyNow() {
     if (!SYNC_ENABLED) return;
@@ -3358,6 +3422,11 @@
      달성 기록(questDays·questLog·미션·용우 할 일)은 기다리지 않고 바로 올립니다. */
   function markChanged(unit) {
     if (!SYNC_ENABLED) return;
+    /* 휴무일은 사용자가 직접 더하거나 지웠을 때만 올립니다 (자동 정리·옛 목록 제외). */
+    if (unit === 'offDays' && !hasOffDayIntent()) {
+      delete syncDirty[unit];
+      return;
+    }
     /* 마지막으로 알고 있는 값과 같으면 올릴 것이 없습니다(다른 칸을 덮어쓰지 않게). */
     if (syncSeen[unit] === fingerprint(unit)) {
       delete syncDirty[unit];
@@ -3445,8 +3514,10 @@
       return true;
     }
     if (unit === 'offDays') {
-      /* 원격에 지난 날짜가 남아 있어도 받지 않습니다 (기기마다 스스로 정리하는 몫). */
+      /* 원격에 지난 날짜가 남아 있어도 받지 않습니다 (기기마다 스스로 정리하는 몫).
+         이 기기에서 방금 직접 더한 날짜는 아직 못 올렸어도 잃지 않습니다. */
       var offDays = pruneOffDayKeys(normalizeOffDays(listItems(payload)));
+      if (hasOffDayIntent()) offDays = mergeOffDays(listItems(payload), state.offDays);
       if (sameJSON(state.offDays, offDays)) return false;
       state.offDays = offDays;
       writeJSON(STORE_KEYS.offDays, state.offDays);
@@ -3510,8 +3581,13 @@
     }
     var local = unitValue(unit);
     if (!local) return remoteValue;
-    var merged = mergeListThreeWay(unit, listItems(remoteValue), listItems(local));
-    if (unit === 'offDays') merged = pruneOffDayKeys(merged);
+    var merged;
+    if (unit === 'offDays') {
+      /* 휴무일은 세 갈래 합치기 대신 '서버 + 직접 고친 것' 규칙으로 맞춥니다. */
+      merged = mergeOffDays(listItems(remoteValue), state.offDays);
+    } else {
+      merged = mergeListThreeWay(unit, listItems(remoteValue), listItems(local));
+    }
     return {
       items: merged,
       at: Date.now()
@@ -3648,15 +3724,209 @@
       if (!syncStreamOpen || !syncReady) pullAll();
     }, 30000);
 
-    /* 화면을 다시 켜면(아이패드/아이폰) 바로 최신으로 맞춥니다. */
+    /* 화면을 다시 켜면(아이패드/아이폰) 새 판본 확인·스트림 재연결·최신 값 받기를 한꺼번에. */
     document.addEventListener('visibilitychange', function () {
-      if (!document.hidden) pullAll();
+      if (!document.hidden) wakeBoard('visibility');
     });
 
     if (typeof window.addEventListener === 'function') {
       window.addEventListener('online', function () {
-        if (!syncStream) openStream();
-        pullAll();
+        wakeBoard('online');
+      });
+    }
+  }
+
+  /* 스트림이 끊긴 채(iOS 가 백그라운드에서 정지시킨 경우 등) 남아 있으면 새로 붙입니다. */
+  function restartStream() {
+    if (!SYNC_ENABLED) return;
+    if (syncStreamOpen) return;
+    var OPEN = 1, CONNECTING = 0;
+    if (syncStream && (syncStream.readyState === OPEN || syncStream.readyState === CONNECTING)) return;
+    if (syncStream) {
+      try { syncStream.close(); } catch (err) { /* 이미 닫혔으면 그냥 넘어갑니다 */ }
+      syncStream = null;
+    }
+    openStream();
+  }
+
+  /* 화면으로 돌아올 때: 새 판본 확인 + 스트림 재연결 + 서버 최신 값 바로 받기 */
+  function wakeBoard(reason) {
+    if (typeof document !== 'undefined' && document.visibilityState === 'hidden') return;
+    checkForNewBuild(reason);
+    restartStream();
+    pullAll();
+  }
+
+  /* ═══════════════════════════════════════════════════════
+     새 판본 자동 새로고침
+
+     오래 열어 둔 탭·기기가 옛 코드로 계속 돌면 그동안 고친 규칙이 적용되지 않은 채
+     서버를 덮어쓸 수 있습니다. 그래서 배포본에 박아 둔 판본 표시를 가볍게 확인해서
+     새 판본이 올라와 있으면 사용자가 새로고침을 누르지 않아도 스스로 새로 받습니다.
+     · 아이폰·아이패드 Safari(탭 전환·홈 화면 앱 복귀), 갤럭시 Chrome, PC 브라우저 공통:
+       visibilitychange · pageshow(뒤로가기 캐시 복원 포함) · focus · online · 5분 주기
+     · 캐시를 타지 않도록 no-store + 매번 다른 주소로 확인합니다.
+     · 작성 중인 입력(할 일·미션·일정 제목)이 있으면 그 입력이 끝날 때까지 미룹니다.
+     · 내용은 이미 localStorage·서버에 저장되므로 새로고침으로 잃는 것이 없습니다.
+     ═══════════════════════════════════════════════════════ */
+  var BOARD_BUILD = (function () {
+    try {
+      var meta = document.querySelector ? document.querySelector('meta[name="board-build"]') : null;
+      var value = meta ? String(meta.getAttribute('content') || '') : '';
+      return value === '' || value === 'dev' ? '' : value;   /* 로컬 미리보기는 확인 안 함 */
+    } catch (err) {
+      return '';
+    }
+  })();
+  var BUILD_URL = 'version.json';
+  var BUILD_RELOAD_KEY = 'familyBoard.reloadForBuild.v1';
+  var buildCheck = { busy: false, at: 0, pending: '' };
+
+  /* 작성 중인 입력이 있는지 (자동 새로고침으로 날아가면 안 되는 것) */
+  function inputInProgress() {
+    var ids = ['todoInput-yongwoo', 'todoInput-mom', 'todoInput-dad', 'missionInput', 'eventTitle'];
+    var i, el;
+    for (i = 0; i < ids.length; i++) {
+      el = document.getElementById(ids[i]);
+      if (el && String(el.value || '').trim() !== '') return true;
+    }
+    var active = document.activeElement;
+    if (!active || active === document.body) return false;
+    var tag = String(active.tagName || '').toUpperCase();
+    if (tag !== 'INPUT' && tag !== 'TEXTAREA') return false;
+    var type = String(active.type || '').toLowerCase();
+    if (type === 'date' || type === 'datetime-local' || type === 'time') {
+      return String(active.value || '').trim() !== '';
+    }
+    return false;
+  }
+
+  /* 아직 못 올린 변경이 있으면 새로고침을 미룹니다(방금 누른 체크가 날아가지 않게). */
+  function syncBusy() {
+    if (syncPending > 0) return true;
+    for (var unit in syncDirty) {
+      if (Object.prototype.hasOwnProperty.call(syncDirty, unit)) return true;
+    }
+    return false;
+  }
+
+  function readReloadMarker() {
+    try {
+      return readJSON(BUILD_RELOAD_KEY, null);
+    } catch (err) {
+      return null;
+    }
+  }
+
+  function writeReloadMarker(value) {
+    try {
+      if (value === null) window.localStorage.removeItem(BUILD_RELOAD_KEY);
+      else window.localStorage.setItem(BUILD_RELOAD_KEY, JSON.stringify(value));
+    } catch (err) {
+      /* 저장이 막힌 환경에서는 그냥 넘어갑니다. */
+    }
+  }
+
+  /* 지금 화면의 판본과 서버의 판본이 같으니, 새로고침 표시를 지웁니다. */
+  function clearReloadMarker() {
+    var marker = readReloadMarker();
+    if (marker) writeReloadMarker(null);
+  }
+
+  /* 새 판본으로 새로 받기. 두 번까지는 그냥 새로고침, 그래도 옛 화면이면
+     주소에 표시를 붙여 브라우저·중간 캐시를 확실히 건너뜁니다. */
+  function reloadForBuild(build) {
+    var marker = readReloadMarker();
+    var tries = marker && marker.build === build ? Number(marker.tries || 0) : 0;
+    if (tries >= 3) return;   /* 세 번 시도해도 그대로면 5분 뒤 확인에서 다시 */
+    writeReloadMarker({ build: build, tries: tries + 1, at: Date.now() });
+    try {
+      if (tries === 0) {
+        location.reload();
+      } else {
+        location.replace(
+          location.pathname + '?_v=' + encodeURIComponent(build) + (location.hash || '')
+        );
+      }
+    } catch (err) {
+      try { location.href = location.href; } catch (err2) { /* 새로고침이 막힌 환경 */ }
+    }
+  }
+
+  /* 주소에 붙인 판본 표시(_v)는 새로 받은 뒤 지워 둡니다. */
+  function stripBuildParam() {
+    try {
+      var search = String(location.search || '');
+      if (search.indexOf('_v=') < 0) return;
+      var parts = search.replace(/^\?/, '').split('&').filter(function (part) {
+        return part && part.indexOf('_v=') !== 0;
+      });
+      if (typeof window.history === 'undefined' || !window.history.replaceState) return;
+      window.history.replaceState(null, '', location.pathname + (parts.length ? '?' + parts.join('&') : '') + (location.hash || ''));
+    } catch (err) {
+      /* 주소를 못 다듬어도 동작에는 지장이 없습니다. */
+    }
+  }
+
+  function checkForNewBuild(reason) {
+    if (!BOARD_BUILD || typeof fetch !== 'function') return;
+    if (typeof document !== 'undefined' && document.visibilityState === 'hidden') return;
+    if (buildCheck.busy) return;
+    var now = Date.now();
+    if (now - buildCheck.at < 1000) return;   /* 연달아 부르지 않게 */
+    buildCheck.at = now;
+    buildCheck.busy = true;
+    var url = BUILD_URL + '?b=' + encodeURIComponent(BOARD_BUILD) + '&t=' + now;
+    fetch(url, { cache: 'no-store', credentials: 'same-origin' }).then(function (res) {
+      return res.ok ? res.json() : null;
+    }).then(function (info) {
+      buildCheck.busy = false;
+      var build = info && (info.build || info.version);
+      if (!build || String(build) === BOARD_BUILD) {
+        buildCheck.pending = '';
+        clearReloadMarker();
+        return;
+      }
+      buildCheck.pending = String(build);
+      if (inputInProgress() || syncBusy()) {
+        /* 지금 쓰는 중 → 조금 뒤에 다시 (입력이 끝나면 바로) */
+        setTimeout(function () {
+          if (buildCheck.pending) checkForNewBuild('retry');
+        }, 15000);
+        return;
+      }
+      reloadForBuild(String(build));
+    }).catch(function () {
+      buildCheck.busy = false;   /* 인터넷이 없거나 파일이 없으면 다음에 다시 */
+    });
+  }
+
+  function startRefreshWatch() {
+    stripBuildParam();
+    if (!BOARD_BUILD) return;
+    /* 첫 화면이 다 그려진 뒤 한 번 */
+    setTimeout(function () { checkForNewBuild('start'); }, 2500);
+    /* 5분마다 (화면이 보일 때만) */
+    setInterval(function () {
+      if (typeof document !== 'undefined' && document.visibilityState === 'hidden') return;
+      checkForNewBuild('interval');
+    }, 5 * 60 * 1000);
+
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden) checkForNewBuild('visibility');
+    });
+    document.addEventListener('focusout', function () {
+      if (buildCheck.pending) checkForNewBuild('focusout');
+    });
+    document.addEventListener('input', function () {
+      if (buildCheck.pending) checkForNewBuild('input');
+    });
+    if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+      window.addEventListener('focus', function () { checkForNewBuild('focus'); });
+      window.addEventListener('online', function () { checkForNewBuild('online'); });
+      window.addEventListener('pageshow', function () {
+        /* 뒤로가기 캐시(bfcache)로 되살아난 화면도 새 판본을 확인하고 최신 값을 받습니다. */
+        wakeBoard('pageshow');
       });
     }
   }
@@ -4774,6 +5044,98 @@
     renderCalendar();
   }
 
+  /* ── 휴무일 '이 기기에서 직접 고친 것' 표시 ──────────────
+     휴무일은 사용자가 달력이나 목록에서 직접 더하거나 지울 때만 서버로 올립니다.
+     이 기기에 옛 목록이 남아 있어도(오래 열어 둔 탭, 다른 기기가 지운 날짜 등)
+     사용자가 누르지 않은 날짜는 어떤 경우에도 서버로 되살아나지 않습니다. */
+  var OFFDAY_INTENT_KEY = 'familyBoard.offDaysIntent.v1';
+  var offDayIntent = (function () {
+    var saved = readJSON(OFFDAY_INTENT_KEY, null);
+    var intent = { added: {}, removed: {} };
+    if (saved && typeof saved === 'object' && !Array.isArray(saved)) {
+      if (saved.added && typeof saved.added === 'object') intent.added = saved.added;
+      if (saved.removed && typeof saved.removed === 'object') intent.removed = saved.removed;
+    }
+    return intent;
+  })();
+
+  function saveOffDayIntent() {
+    try {
+      window.localStorage.setItem(OFFDAY_INTENT_KEY, JSON.stringify(offDayIntent));
+    } catch (err) {
+      /* 저장이 막힌 환경에서는 이번 화면에서만 기억합니다. */
+    }
+  }
+
+  function hasOffDayIntent() {
+    var key;
+    for (key in offDayIntent.added) {
+      if (Object.prototype.hasOwnProperty.call(offDayIntent.added, key)) return true;
+    }
+    for (key in offDayIntent.removed) {
+      if (Object.prototype.hasOwnProperty.call(offDayIntent.removed, key)) return true;
+    }
+    return false;
+  }
+
+  /* kind: 'added' | 'removed' */
+  function noteOffDayIntent(key, kind) {
+    var other = kind === 'added' ? 'removed' : 'added';
+    offDayIntent[kind][key] = true;
+    delete offDayIntent[other][key];
+    saveOffDayIntent();
+  }
+
+  function clearOffDayIntent() {
+    offDayIntent = { added: {}, removed: {} };
+    saveOffDayIntent();
+  }
+
+  /* 서버 목록이 뼈대입니다.
+     · 이 기기에서 지운 날짜는 뺍니다.
+     · 이 기기에서 사용자가 직접 더한 날짜만 넣습니다.
+     그 밖의 날짜(옛 코드가 남긴 목록, 다른 기기가 지운 날짜)는 절대 되살리지 않습니다.
+     이미 서버에 반영된 표시는 지워 둡니다. */
+  function mergeOffDays(remoteItems, localItems) {
+    var remote = pruneOffDayKeys(normalizeOffDays(remoteItems));
+    var local = pruneOffDayKeys(normalizeOffDays(localItems));
+    var out = [];
+    var seen = {};
+    var changedIntent = false;
+    var i, key;
+
+    for (i = 0; i < remote.length; i++) {
+      key = remote[i];
+      if (seen[key]) continue;
+      if (offDayIntent.removed[key]) {
+        /* 아직 서버에서 지워지지 않았습니다 — 지금 올릴 때 빼야 하니 표시를 남깁니다. */
+        continue;
+      }
+      seen[key] = true;
+      out.push(key);
+    }
+    for (i = 0; i < local.length; i++) {
+      key = local[i];
+      if (seen[key]) continue;
+      if (!offDayIntent.added[key]) continue;   /* 사용자가 이 기기에서 더한 날짜만 */
+      seen[key] = true;
+      out.push(key);
+    }
+    out.sort();
+
+    /* 서버에 이미 있는 '더함' 표시와, 서버에 없는 '지움' 표시는 몫을 다했습니다. */
+    for (key in offDayIntent.added) {
+      if (!Object.prototype.hasOwnProperty.call(offDayIntent.added, key)) continue;
+      if (remote.indexOf(key) >= 0) { delete offDayIntent.added[key]; changedIntent = true; }
+    }
+    for (key in offDayIntent.removed) {
+      if (!Object.prototype.hasOwnProperty.call(offDayIntent.removed, key)) continue;
+      if (remote.indexOf(key) < 0) { delete offDayIntent.removed[key]; changedIntent = true; }
+    }
+    if (changedIntent) saveOffDayIntent();
+    return out;
+  }
+
   function addOffDay(value) {
     var d = parseLocal(value);
     if (!d) {
@@ -4793,6 +5155,7 @@
 
     state.offDays.push(key);
     state.offDays.sort();
+    noteOffDayIntent(key, 'added');      /* 사용자가 직접 더한 날짜만 서버로 올립니다 */
     writeJSON(STORE_KEYS.offDays, state.offDays);
 
     state.calYear = d.getFullYear();
@@ -4808,6 +5171,7 @@
     state.offDays = state.offDays.filter(function (item) {
       return item !== key;
     });
+    noteOffDayIntent(key, 'removed');     /* 사용자가 직접 지운 날짜만 서버에서 빼냅니다 */
     writeJSON(STORE_KEYS.offDays, state.offDays);
     showOffdayHint('');
     renderOffDays();
@@ -5803,6 +6167,9 @@
 
   /* 다른 기기와 실시간으로 맞추기 시작 */
   startSync();
+
+  /* 새 판본이 올라오면 스스로 새로 받기 시작 (5분마다 + 화면으로 돌아올 때마다) */
+  startRefreshWatch();
 
   /* 시계 갱신, 날짜가 바뀌면 보드 전체 다시 그리기 */
   var lastDayKey = dateKey(new Date());
