@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#fff7e8">
 <!-- 배포할 때 publish-to-pages.sh 가 이 값을 판본 표시로 바꿔 넣습니다 (새 판본 자동 새로고침용). -->
-<meta name="board-build" content="30384d3fbd2a">
+<meta name="board-build" content="237eb8f22578">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="용우네 대시보드">
 <title>용우네 대시보드</title>
@@ -871,6 +871,7 @@
   .card[data-level="5"] .buddy-svg .wear-gloves,
   .card[data-level="5"] .buddy-svg .wear-scarf,
   .card[data-level="5"] .buddy-svg .wear-glasses { display: inline; }
+  #todoCard-yongwoo .buddy-svg .wear, #missionCard .buddy-svg .wear { display: none !important; }
 
   /* 5일(주간 진화 완성)에만 무지개 오라 */
   .card[data-level="5"] .buddy-svg .super { display: inline; }
@@ -3588,6 +3589,14 @@
     4: 'Lv.4 장갑',
     5: 'Lv.5 완성!'
   };
+  var USAGI_LEVEL_LABEL = {
+    0: 'Lv.1 시작',
+    1: 'Lv.1 바람개비',
+    2: 'Lv.2 사과',
+    3: 'Lv.3 별요술봉',
+    4: 'Lv.4 자전거',
+    5: 'Lv.5 꽃밭!'
+  };
 
   var STAGE_LABEL = {
     1: 'Lv.1 모자!',
@@ -6296,10 +6305,23 @@
     card.setAttribute('data-week', String(weekCount));    if (cleared) card.classList.add('is-cleared');
     else card.classList.remove('is-cleared');
 
+    if (prefix === 'yongwoo' || prefix === 'mission') {
+      var uImg = card.querySelector('.buddy-svg .form-img');
+      if (uImg) {
+        var uSrc = 'assets/buddy-usagi-lv' + level + '.png';
+        if (uImg.getAttribute('href') !== uSrc) {
+          uImg.setAttribute('href', uSrc);
+          uImg.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', uSrc);
+        }
+      }
+    }
     if (label) {
-      label.textContent = LEVEL_LABEL[level] || LEVEL_LABEL[0];
+      var lblMap = (prefix === 'yongwoo' || prefix === 'mission') ? USAGI_LEVEL_LABEL : LEVEL_LABEL;
+      label.textContent = lblMap[level] || lblMap[0];
       label.setAttribute('title', '이번 주 ' + weekCount + '일 달성 · ' +
-        (weeklyDone ? '주 5일 모두 해내 최종 진화 완성!' : '1일 모자 · 2일 옷 · 3일 신발 · 4일 장갑·스카프 · 5일 최종 진화'));
+        ((prefix === 'yongwoo' || prefix === 'mission')
+          ? (weeklyDone ? '주 5일 모두 해내 꽃밭 우사기 완성!' : '1일 바람개비 · 2일 사과 · 3일 별요술봉 · 4일 자전거 · 5일 꽃밭 우사기')
+          : (weeklyDone ? '주 5일 모두 해내 최종 진화 완성!' : '1일 모자 · 2일 옷 · 3일 신발 · 4일 장갑·스카프 · 5일 최종 진화')));
     }
 
     /* 🔥 이번 주 · 연속 달성 배지 */
