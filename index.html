@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#fff7e8">
 <!-- 배포할 때 publish-to-pages.sh 가 이 값을 판본 표시로 바꿔 넣습니다 (새 판본 자동 새로고침용). -->
-<meta name="board-build" content="dev">
+<meta name="board-build" content="33ac8fb60e92">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="용우네 대시보드">
 <title>용우네 대시보드</title>
@@ -87,9 +87,7 @@
     overflow: hidden;
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas:
-      "text side"
-      "wx   wx";
+    grid-template-areas: "text side";
     align-items: center;
     gap: 10px 12px;
     padding: 22px 24px 20px;
@@ -194,81 +192,6 @@
   }
   .hero-date .y { align-self: flex-start; margin-top: .08em; font-size: .4em; font-weight: 800; letter-spacing: 0; color: #b3946f; }
   .hero-date .wd { font-size: .54em; font-weight: 900; letter-spacing: -.02em; color: #8f6c45; }
-
-  /* ── 날씨 (머리글) ──────────────────────────────────── */
-  .weather {
-    grid-area: wx;
-    position: relative;
-    z-index: 1;
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-    min-width: 0;
-    padding: 8px 14px 8px 11px;
-    border: 1px solid #ffe0b4;
-    border-radius: 18px;
-    background: linear-gradient(180deg, #fffdf7 0%, #fff9ec 100%);
-    box-shadow: 0 3px 10px rgba(170, 130, 70, .09);
-    font-family: inherit;
-    color: #6b4c2b;
-    text-align: left;
-    cursor: pointer;
-    justify-self: start;
-  }
-  .weather:hover { border-color: #ffd396; }
-  .weather[data-state="error"] { border-color: #ecdfd0; }
-  .wx-icon { font-size: 30px; line-height: 1; flex: none; filter: drop-shadow(0 2px 3px rgba(160, 130, 70, .16)); }
-  .wx-main { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; min-width: 0; }
-  .wx-temp { display: inline-flex; align-items: flex-start; font-size: 34px; line-height: 1; font-weight: 900; letter-spacing: -.045em; color: #5b4227; font-variant-numeric: tabular-nums; }
-  .wx-temp .deg { font-size: .46em; font-weight: 900; color: #a98a63; margin-top: .16em; }
-  .wx-label { font-size: 12px; font-weight: 850; line-height: 1.25; letter-spacing: -.01em; color: #8a6a47; white-space: nowrap; }
-  .wx-meta { display: flex; flex-direction: column; gap: 1px; font-size: 10.5px; font-weight: 700; line-height: 1.3; color: #9a7f5d; letter-spacing: -.01em; }
-  .wx-meta b { font-weight: 900; color: #7a5a37; font-variant-numeric: tabular-nums; }
-  .wx-dust { display: inline-flex; align-items: center; gap: 3px; }
-  .wx-dust .dot { width: 6px; height: 6px; border-radius: 50%; background: #cfc6b8; flex: none; }
-  .wx-dust[data-grade="좋음"] .dot { background: #4fb894; }
-  .wx-dust[data-grade="보통"] .dot { background: #6aa8e8; }
-  .wx-dust[data-grade="나쁨"] .dot { background: #ef8b6b; }
-  .wx-dust[data-grade="매우나쁨"] .dot { background: #b95a86; }
-  .wx-place { display: inline-flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 800; color: #b0946e; white-space: nowrap; }
-  .wx-place::before { content: "\1F4CD"; font-size: 9px; }
-
-  .wx-pop {
-    position: fixed;
-    z-index: 70;
-    width: 232px;
-    max-width: calc(100vw - 24px);
-    padding: 11px 11px 9px;
-    border: 1px solid #ffe0b4;
-    border-radius: 18px;
-    background: #fffdf8;
-    box-shadow: 0 18px 44px rgba(120, 100, 70, .22);
-    font-size: 12px;
-    color: var(--ink);
-  }
-  .wx-pop-title { margin: 0 0 7px; padding: 0 2px; font-size: 10.5px; font-weight: 900; letter-spacing: .04em; color: #b0946e; }
-  .wx-pop-list { display: grid; gap: 3px; }
-  .wx-opt {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    width: 100%;
-    min-height: 30px;
-    padding: 4px 9px;
-    border: 1px solid transparent;
-    border-radius: 9px;
-    background: #fdfaf4;
-    font-family: inherit;
-    font-size: 12px;
-    font-weight: 800;
-    color: #7a5a37;
-    text-align: left;
-    cursor: pointer;
-  }
-  .wx-opt[aria-pressed="true"] { border-color: #ffd08a; background: #fff5df; color: #a9721a; }
-  .wx-opt .tick { margin-left: auto; font-size: 10px; color: #d79a2c; }
-  .wx-pop-foot { margin: 8px 2px 0; font-size: 9.5px; line-height: 1.35; color: #b3a48f; }
-  .wx-geo { margin-top: 7px; display: flex; align-items: center; justify-content: center; gap: 5px; width: 100%; min-height: 30px; border: 1px dashed #ecd8ba; border-radius: 9px; background: #fff; font-family: inherit; font-size: 11.5px; font-weight: 850; color: #9a7b52; cursor: pointer; }
 
   /* ── 미션 카드: 주중 5일 저금통 ─────────────────────── */
   .piggy {
@@ -701,9 +624,9 @@
   /* ── 버디 캐릭터 ────────────────────────────────────── */
   .buddy {
     position: absolute;
-    top: -8px;
-    right: 8px;
-    width: 66px;
+    top: -12px;
+    right: 6px;
+    width: 104px;
     pointer-events: none;
   }
 
@@ -717,7 +640,10 @@
   }
 
   .evo-label {
-    flex: none;
+    flex: 0 1 auto;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
     padding: 3px 9px;
     border-radius: 999px;
     border: 1px solid var(--accent-line);
@@ -730,31 +656,39 @@
   }
 
   .card.mission .card-head,
-  .card.todo[data-who] .card-head { padding-right: 92px; }
+  .card.todo[data-who] .card-head { padding-right: 112px; }
 
   /* 단계별 진화: 1단계 아기 → 2단계 성장 → 3단계 완전 진화 (+ 3일 연속 슈퍼) */
   /* 이번 주 달성 일수(0~7일)만큼 반짝이가 붙은 버디 — 한 장씩만 보입니다 */
-  .buddy-svg use.s0,
-  .buddy-svg use.s1,
-  .buddy-svg use.s2,
-  .buddy-svg use.s3,
-  .buddy-svg use.s4,
-  .buddy-svg use.s5,
-  .buddy-svg use.s6,
-  .buddy-svg use.s7,
+  /* 진화 5단계: 주 5일(월~금) 하루 해낼 때마다 옷을 한 가지씩 입습니다.
+     1일 모자 → 2일 옷 → 3일 신발 → 4일 장갑·스카프 → 5일 안경 + 최종 진화 반짝임 */
+  .buddy-svg .wear,
   .buddy-svg .super { display: none; }
 
-  .card[data-week="0"] .buddy-svg use.s0 { display: inline; }
-  .card[data-week="1"] .buddy-svg use.s1 { display: inline; }
-  .card[data-week="2"] .buddy-svg use.s2 { display: inline; }
-  .card[data-week="3"] .buddy-svg use.s3 { display: inline; }
-  .card[data-week="4"] .buddy-svg use.s4 { display: inline; }
-  .card[data-week="5"] .buddy-svg use.s5 { display: inline; }
-  .card[data-week="6"] .buddy-svg use.s6 { display: inline; }
-  .card[data-week="7"] .buddy-svg use.s7 { display: inline; }
+  .card[data-level="1"] .buddy-svg .wear-hat,
+  .card[data-level="2"] .buddy-svg .wear-hat { display: inline; }
 
-  /* 7일(주간 진화 완성)에만 무지개 오라 */
-  .card[data-week="7"] .buddy-svg .super { display: inline; }
+  .card[data-level="2"] .buddy-svg .wear-body { display: inline; }
+
+  .card[data-level="3"] .buddy-svg .wear-body,
+  .card[data-level="3"] .buddy-svg .wear-hat,
+  .card[data-level="3"] .buddy-svg .wear-shoes { display: inline; }
+
+  .card[data-level="4"] .buddy-svg .wear-body,
+  .card[data-level="4"] .buddy-svg .wear-hat,
+  .card[data-level="4"] .buddy-svg .wear-shoes,
+  .card[data-level="4"] .buddy-svg .wear-gloves,
+  .card[data-level="4"] .buddy-svg .wear-scarf { display: inline; }
+
+  .card[data-level="5"] .buddy-svg .wear-body,
+  .card[data-level="5"] .buddy-svg .wear-hat,
+  .card[data-level="5"] .buddy-svg .wear-shoes,
+  .card[data-level="5"] .buddy-svg .wear-gloves,
+  .card[data-level="5"] .buddy-svg .wear-scarf,
+  .card[data-level="5"] .buddy-svg .wear-glasses { display: inline; }
+
+  /* 5일(주간 진화 완성)에만 무지개 오라 */
+  .card[data-level="5"] .buddy-svg .super { display: inline; }
 
   .card[data-stage="2"] .buddy-svg { transform: scale(1.05); filter: drop-shadow(0 0 12px rgba(255, 214, 120, .75)); }
   .card[data-stage="3"] .buddy-svg { transform: scale(1.1); filter: drop-shadow(0 0 16px rgba(255, 202, 84, .9)); }
@@ -945,9 +879,10 @@
 
   .quest-top {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
+    gap: 6px;
     margin-bottom: 7px;
   }
 
@@ -1000,96 +935,190 @@
 
   .card.is-cleared .quest-fill { background: linear-gradient(90deg, #ffe08f, #ffbf3c); }
 
-  /* ── 아빠는 지금 ────────────────────────────────────── */
-  .status-now {
-    margin: 4px 0 0;
-    font-size: clamp(30px, 3.8vw, 40px);
+  /* ── 이번 주 용우 공부 기록 (월~일 · 주가 바뀌면 새로) ── */
+  .card.study, .card.reads { grid-column: 1 / -1; }
+  .card.study { gap: 4px; }
+
+  /* ── 읽어 볼 만한 글 ─────────────────────────────── */
+  .card.reads { gap: 4px; }
+  .card.reads .card-hint { display: none; }
+  .card.reads .add-form.reads-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; gap: 3px; align-items: stretch; flex: none; }
+  .card.reads .reads-form input { min-height: 0; height: 24px; padding: 0 8px; border-radius: 7px; font-size: 10.5px; }
+  .card.reads .reads-form .btn { min-height: 0; height: auto; padding: 0 9px; font-size: 10.5px; border-radius: 7px; }
+  .reads-form #readsTitleInput { grid-column: 1 / 2; }
+  .reads-form #readsNoteInput { grid-column: 1 / 2; }
+  .reads-form .btn { grid-column: 2 / 3; grid-row: 1 / 3; align-self: stretch; }
+  .reads-form input { min-height: 24px; padding: 2px 8px; border-radius: 8px; font-size: 11px; }
+  .reads-list { margin: 2px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 3px; overflow-y: auto; min-height: 0; flex: 1 1 auto; }
+  .reads-item { display: flex; align-items: flex-start; gap: 4px; padding: 3px 5px; border: 1px solid #f1ebdf; border-radius: 8px; background: #fffdfa; }
+  .reads-main { min-width: 0; flex: 1 1 auto; }
+  .reads-title { display: block; font-size: 11px; font-weight: 900; color: #4a4032; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .reads-note { display: block; font-size: 9.5px; font-weight: 700; color: #9a8d78; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-decoration: none; }
+  .reads-note.is-link { color: #4a86c8; text-decoration: underline; }
+  .reads-item .icon-btn { width: 16px; height: 16px; font-size: 11px; margin-top: 1px; opacity: .55; }
+  .card.study .card-head { margin-bottom: 0; }
+  .study-week {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 6px;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+  .study-day {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-height: 0;
+    padding: 4px 6px 5px;
+    border: 1px solid #f1ebdf;
+    border-radius: 11px;
+    background: #fffdfa;
+    overflow: hidden;
+  }
+  .study-day.is-today { border-color: #ffd08a; background: #fffaf0; box-shadow: inset 0 0 0 1px #ffe6b4; }
+  .study-day.is-future { opacity: .5; }
+  .study-day-head {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    font-size: 10px;
     font-weight: 900;
-    line-height: 1.1;
-    letter-spacing: -.035em;
-    color: var(--amber-deep);
+    letter-spacing: -.01em;
+    color: #a1927b;
+  }
+  .study-day-head b { font-size: 12px; color: #6b4526; }
+  .study-day.is-today .study-day-head b { color: #c8831a; }
+  .study-items { display: flex; flex-wrap: wrap; gap: 2px; align-content: flex-start; overflow: hidden; max-height: 58px; }
+  .study-item {
+    max-width: 100%;
+    padding: 1px 6px;
+    border-radius: 7px;
+    border: 1px solid #ffe7b6;
+    background: #fff6de;
+    color: #8a6a2a;
+    font-size: 9.5px;
+    font-weight: 800;
+    line-height: 1.35;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .study-item.is-more { border-color: #e7dfd0; background: #f3efe6; color: #8d8272; }
+  .study-none { font-size: 9.5px; font-weight: 700; color: #c6bcaa; }
+
+  .gift-btn {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border: 1px solid #ffdca6;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #fff8e8, #ffeed1);
+    color: #a9721a;
+    font: inherit;
+    font-size: 10.5px;
+    font-weight: 900;
+    letter-spacing: -.01em;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .gift-btn b { font-variant-numeric: tabular-nums; color: #8d5d0c; }
+  .gift-btn:hover { border-color: #ffcb74; }
+  .gift-btn.is-ready {
+    border-color: #f0bb45;
+    background: linear-gradient(180deg, #fff6c9, #ffc93c);
+    color: #6d4a08;
+    box-shadow: 0 0 0 2px rgba(255, 208, 94, .35);
   }
 
-  .status-now.is-empty { color: var(--ink-faint); letter-spacing: 0; }
-
-  .card.status[data-current="집"] .status-now { color: var(--mint-deep); }
-  .card.status[data-current="도크"] .status-now { color: var(--sky-deep); }
-
-  .status-sub {
-    margin: 5px 0 0;
-    font-size: 13.5px;
-    font-weight: 700;
-    color: var(--ink-soft);
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(22px + env(safe-area-inset-bottom));
+    z-index: 90;
+    transform: translateX(-50%);
+    max-width: min(560px, calc(100vw - 32px));
+    padding: 11px 16px;
+    border: 1px solid #ffdca6;
+    border-radius: 16px;
+    background: #fffdf8;
+    box-shadow: 0 14px 34px rgba(120, 100, 70, .24);
+    color: #6b4a22;
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.4;
+    text-align: center;
     word-break: keep-all;
   }
 
-  .status-picker {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px;
-    margin-top: 13px;
+  /* ── 별 선물 보기 ─────────────────────────────────── */
+  .gift-panel { width: min(520px, 100%); }
+  .gift-progress-box {
+    margin-top: 12px;
+    padding: 10px 12px;
+    border: 1px solid #ffe6b4;
+    border-radius: 16px;
+    background: #fffdf4;
+    flex: none;
   }
-
-  .status-btn {
-    display: grid;
-    justify-items: center;
-    gap: 2px;
-    min-height: 78px;
-    padding: 9px 6px 8px;
-    border: 1.5px solid #f0e6d4;
-    border-radius: 18px;
+  .gift-stars { margin: 0; font-size: 22px; font-weight: 900; letter-spacing: -.02em; color: #c8831a; font-variant-numeric: tabular-nums; }
+  .gift-stars b { font-size: 1.12em; }
+  .gift-stars span { font-size: 13px; color: #b0946e; }
+  .gift-bar { display: block; height: 9px; margin-top: 6px; border-radius: 999px; background: #f3e9d4; overflow: hidden; }
+  .gift-fill { display: block; height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, #ffe08f, #ffbf3c); transition: width .4s ease; }
+  .gift-status { margin: 7px 0 0; font-size: 12px; font-weight: 800; color: #8a6a2a; word-break: keep-all; }
+  .gift-list {
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    overflow-y: auto;
+    min-height: 0;
+  }
+  .gift-list li {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 11px;
+    border: 1px solid #f4ecdd;
+    border-radius: 13px;
     background: #fff;
-    color: var(--ink-soft);
-    font: inherit;
-    cursor: pointer;
-    transition: border-color .16s ease, background-color .16s ease, box-shadow .16s ease, transform .12s ease;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #6b4a22;
+    word-break: keep-all;
   }
-
-  .status-btn svg { width: 25px; height: 25px; color: #bfae94; }
-
-  .st-label {
-    font-size: 15px;
-    font-weight: 900;
-    letter-spacing: -.02em;
-    color: var(--ink);
-  }
-
-  .st-sub {
+  .gift-no {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    background: #fff4d8;
+    border: 1px solid #ffe0a8;
+    color: #b0821a;
     font-size: 10px;
-    font-weight: 700;
-    color: var(--ink-faint);
-    letter-spacing: -.01em;
+    font-weight: 900;
   }
+  .gift-emoji { flex: none; font-size: 17px; line-height: 1; }
+  .gift-name { min-width: 0; }
+  .gift-foot { margin: 12px 0 0; font-size: 10.5px; font-weight: 700; color: var(--ink-faint); text-align: center; flex: none; }
 
-  .status-btn:hover { background: #fffdf7; border-color: #ffe0ac; }
-  .status-btn:active { transform: translateY(1px); }
-
-  .status-btn[data-status="일"][aria-pressed="true"] {
-    border-color: var(--amber);
-    background: linear-gradient(180deg, #fff9e8, #fff1ce);
-    box-shadow: 0 8px 18px rgba(227, 168, 62, .22);
+  /* 좁은 화면: 주간 기록은 한 줄에 네 칸씩 */
+  @media (max-width: 719px) {
+    .study-week { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
+    .study-day { padding: 4px 5px 5px; }
+    .study-day-head { font-size: 9px; gap: 3px; }
+    .study-day-head b { font-size: 11px; }
+    .study-item { font-size: 9px; padding: 1px 5px; }
+    .study-none { font-size: 9px; }
+    .gift-btn { font-size: 9.5px; padding: 2px 8px; }
   }
-
-  .status-btn[data-status="일"][aria-pressed="true"] svg,
-  .status-btn[data-status="일"][aria-pressed="true"] .st-label { color: var(--amber-deep); }
-
-  .status-btn[data-status="집"][aria-pressed="true"] {
-    border-color: var(--mint);
-    background: linear-gradient(180deg, #f1fcf7, #e2f8ee);
-    box-shadow: 0 8px 18px rgba(79, 184, 148, .22);
-  }
-
-  .status-btn[data-status="집"][aria-pressed="true"] svg,
-  .status-btn[data-status="집"][aria-pressed="true"] .st-label { color: var(--mint-deep); }
-
-  .status-btn[data-status="도크"][aria-pressed="true"] {
-    border-color: var(--sky);
-    background: linear-gradient(180deg, #f2f9ff, #e3f1ff);
-    box-shadow: 0 8px 18px rgba(106, 168, 232, .22);
-  }
-
-  .status-btn[data-status="도크"][aria-pressed="true"] svg,
-  .status-btn[data-status="도크"][aria-pressed="true"] .st-label { color: var(--sky-deep); }
 
   /* ── 아빠 휴무일 + 미니 달력 ────────────────────────── */
   .offday-body { display: flex; flex-direction: column; min-height: 0; }
@@ -1751,7 +1780,7 @@
     .page { padding: 14px 13px calc(30px + env(safe-area-inset-bottom)); gap: 12px; }
     .hero {
       grid-template-columns: minmax(0, 1fr);
-      grid-template-areas: "text" "wx" "side";
+      grid-template-areas: "text" "side";
       justify-items: center;
       text-align: center;
       padding: 16px 14px 14px;
@@ -1771,8 +1800,6 @@
     .hb-fin { width: 60px; }
     .hero-when { font-size: 12px; padding: 0; }
     .hero-line1, .hero-line2 { justify-content: center; }
-    .weather { justify-self: stretch; justify-content: center; }
-    .wx-main { align-items: flex-start; }
     .piggy { margin-top: 2px; }
     .piggy-note { display: none; }
     .history-modal { padding: 10px; align-items: flex-end; }
@@ -1782,13 +1809,11 @@
     .card { padding: 16px 14px 14px; border-radius: 20px; }
     .card-hint { font-size: 12px; }
     .add-form .btn-primary { flex: 1 1 100%; }
-    .status-btn { min-height: 72px; }
-    .st-sub { display: none; }
-    .buddy { width: 58px; top: 0; }
+    .buddy { width: 76px; top: -4px; right: 4px; }
     .card[data-stage="3"] .buddy-svg { transform: scale(1.04); }
     .card[data-super="1"] .buddy-svg { transform: scale(1.06); }
     .card.mission .card-head,
-    .card.todo[data-who] .card-head { padding-right: 78px; }
+    .card.todo[data-who] .card-head { padding-right: 96px; }
     .card.mission .card-hint,
     .card.todo[data-who] .card-hint { padding-right: 62px; }
     .evo-label { font-size: 9px; padding: 2px 6px; }
@@ -1834,13 +1859,6 @@
     .hero-date .y { display: none; }
     .hero-date .wd { font-size: .56em; }
     .hero-clock { font-size: 14px; }
-    .weather { padding: 2px 9px 2px 6px; gap: 6px; border-radius: 12px; justify-self: auto; }
-    .wx-icon { font-size: 24px; }
-    .wx-temp { font-size: 26px; }
-    .wx-label { font-size: 10px; }
-    .wx-meta { font-size: 8.5px; }
-    .wx-dust .dot { width: 5px; height: 5px; }
-    .wx-place { font-size: 8.5px; }
     .history-pill { padding: 1px 7px; font-size: 9px; }
     .hero-side { flex-direction: row; align-items: center; gap: 10px; }
     .hero-score { align-items: center; }
@@ -1853,19 +1871,26 @@
     .cloud, .spark { display: none; }
 
     /* ② 보드: 세 단락(용우 | 엄마 | 아빠)이 나란히 */
+    .page { padding: 12px 14px calc(12px + env(safe-area-inset-bottom)); gap: 8px; }
+
     .board {
       flex: 1 1 auto;
       min-height: 0;
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-rows: minmax(0, 1fr) auto;
       gap: 8px;
     }
 
+    .card.study { grid-column: 1 / 3; }
+    .card.reads { grid-column: 3 / 4; }
+
     .col { gap: 8px; min-height: 0; }
     /* 1·2단락: 위 카드 + 아래 카드를 정확히 반씩 */
-    .col-yongwoo, .col-mom { grid-template-rows: auto minmax(0, 1fr) minmax(0, 1fr); }
-    /* 3단락: 아빠 할 일 + (아빠는 지금 · 아빠 휴무일) */
-    .col-dad { grid-template-rows: auto minmax(0, 1fr) auto minmax(0, .8fr); }
+    .col-yongwoo { grid-template-rows: auto minmax(0, .96fr) minmax(0, 1.04fr); }
+    .col-mom { grid-template-rows: auto minmax(0, .9fr) minmax(0, 1.1fr); }
+    /* 3단락: 아빠 할 일 + 아빠 휴무일 */
+    .col-dad { grid-template-rows: auto minmax(0, 1fr) minmax(0, 1fr); }
 
     .col-label {
       height: 13px;
@@ -1885,7 +1910,7 @@
       border-radius: 14px;
       overflow: hidden;
     }
-    .card-head { margin-bottom: 2px; gap: 3px 6px; flex-wrap: nowrap; }
+    .card-head { margin-bottom: 2px; gap: 3px 6px; flex-wrap: wrap; row-gap: 2px; }
     .card-head h2 { font-size: 13px; gap: 6px; }
     .icon-chip { width: 20px; height: 20px; border-radius: 6px; box-shadow: 0 1px 3px rgba(120, 104, 74, .08); }
     .icon-chip svg { width: 12px; height: 12px; }
@@ -1894,16 +1919,6 @@
     .card-hint { margin: 0 0 3px; font-size: 9.5px; line-height: 1.3; }
     .empty { margin: 2px 0 0; padding: 5px 7px; font-size: 9.5px; line-height: 1.4; border-radius: 8px; }
 
-    /* 아빠는 지금 */
-    .card.status { justify-content: flex-start; gap: 0; }
-    .card.status .card-hint { display: none; }
-    .status-now { margin: auto 0 0; font-size: 31px; }
-    .status-sub { margin: 2px 0 0; font-size: 11px; }
-    .status-picker { margin: 7px 0 auto; gap: 7px; }
-    .status-btn { min-height: 56px; padding: 5px 4px 4px; border-radius: 14px; gap: 0; }
-    .status-btn svg { width: 20px; height: 20px; }
-    .st-label { font-size: 13.5px; }
-    .st-sub { font-size: 8.5px; }
 
     /* 아빠 휴무일 */
     .card.offdays { gap: 5px; }
@@ -1949,9 +1964,9 @@
     .card.schedule .card-hint { display: none; }
     .mcal { margin: 0; padding: 2px 4px 2px; border-radius: 10px; flex: 1 1 auto; min-height: 0; }
     .mcal-bar { margin-bottom: 0; }
-    .mcal-nav { width: 16px; height: 16px; font-size: 10px; border-radius: 5px; }
+    .mcal-nav { width: 15px; height: 15px; font-size: 10px; border-radius: 5px; }
     .mcal-month { font-size: 9.5px; }
-    .mcal-week { font-size: 7.5px; gap: 1px; margin-bottom: 0; line-height: 1.1; }
+    .mcal-week { font-size: 7.5px; gap: 1px; margin-bottom: 0; line-height: 1.05; }
     .mcal-grid { gap: 1px; flex: 1 1 auto; min-height: 0; grid-auto-rows: minmax(0, 1fr); }
     .mcal-day { min-height: 0; gap: 0; padding: 0; justify-content: center; font-size: 9px; border-radius: 5px; }
     .mcal-day.is-today { box-shadow: inset 0 0 0 1.5px #ffcf7a; }
@@ -1960,12 +1975,12 @@
     .mcal-dots { min-height: 4px; gap: 1px; }
     .mcal-dot { width: 3px; height: 3px; }
     .mcal-dot.more { font-size: 6px; }
-    .mcal-detail { display: flex; flex-direction: column; min-height: 0; flex: none; }
-    .mcal-detail-head { margin: 0; gap: 4px; }
-    .mcal-detail-date { font-size: 9px; }
+    .mcal-detail { display: flex; flex-direction: column; min-height: 0; flex: none; gap: 0; }
+    .mcal-detail-head { margin: 0; gap: 4px; min-height: 0; }
+    .mcal-detail-date { font-size: 9px; line-height: 1.2; }
     .badge.sage { padding: 0 4px; font-size: 7.5px; }
     .mcal-add { min-height: 16px; padding: 0 5px; font-size: 8px; border-radius: 5px; }
-    .mcal-events { gap: 2px; max-height: 40px; flex: none; min-height: 0; }
+    .mcal-events { gap: 2px; max-height: 22px; flex: none; min-height: 0; }
     .mcal-day-empty { margin: 0; padding: 2px 5px; font-size: 8.5px; border-radius: 6px; }
     .event-list { gap: 3px; }
     .row { padding: 3px 6px; gap: 6px; border-radius: 8px; }
@@ -1979,8 +1994,8 @@
     #eventForm input[type="text"] { grid-column: 1; grid-row: 1; }
     #eventForm .btn { grid-column: 2; grid-row: 1; }
     #eventForm input[type="datetime-local"] { grid-column: 1 / -1; grid-row: 2; }
-    #eventForm input { min-height: 26px; min-width: 0; padding: 2px 6px; border-radius: 8px; font-size: 16px; flex: none; width: 100%; }
-    #eventForm .btn { min-height: 26px; padding: 0 8px; font-size: 10.5px; border-radius: 8px; }
+    #eventForm input { min-height: 21px; min-width: 0; padding: 0 5px; border-radius: 8px; font-size: 16px; flex: none; width: 100%; }
+    #eventForm .btn { min-height: 21px; padding: 0 8px; font-size: 10.5px; border-radius: 8px; }
     .mcal-events .row { padding: 1px 5px; gap: 5px; border-radius: 7px; }
     .mcal-events .time { min-width: 26px; }
     .mcal-events .time .s { font-size: 9.5px; }
@@ -1993,7 +2008,7 @@
     .card.mission,
     .card.todo[data-who] {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 60px;
+      grid-template-columns: minmax(0, 1fr) 92px;
       grid-template-rows: auto auto minmax(0, 1fr) auto auto;
       grid-template-areas:
         "head  head"
@@ -2032,13 +2047,15 @@
     .todo-item .icon-btn { width: 18px; height: 18px; font-size: 12px; margin-top: 6px; }
     .todo-item .icon-btn::after { inset: -6px; }
     .card.mission .quest,
-    .card.todo[data-who] .quest { grid-area: quest; margin: 0; padding: 3px 6px 4px; border-radius: 9px; }
-    .quest-top { margin-bottom: 4px; gap: 6px; flex-wrap: wrap; }
-    .quest-badge { padding: 3px 10px; font-size: 14px; border-width: 1.5px; }
-    .quest-count { font-size: 14px; }
-    .quest-bar { height: 8px; }
-    .streak-chip { padding: 2px 8px; font-size: 12.5px; line-height: 1.35; }
-    .day-dots { margin-top: 5px; height: 22px; gap: 5px; }
+    .card.todo[data-who] .quest { grid-area: quest; grid-column: 1 / 2; margin: 0; padding: 2px 5px 3px; border-radius: 9px; }
+    .quest-top { margin-bottom: 3px; gap: 3px 4px; flex-wrap: wrap; }
+    .quest-badge { padding: 2px 8px; font-size: 14px; border-width: 1.5px; }
+    .quest-count { font-size: 13px; }
+    /* 좁은 카드: 진행 개수는 머리글의 '남은 할 일 N개'가 이미 보여 줍니다 */
+    .card.mission .quest-count, .card.todo[data-who] .quest-count { display: none; }
+    .quest-bar { height: 6px; }
+    .streak-chip { padding: 1px 7px; font-size: 12px; line-height: 1.3; }
+    .day-dots { margin-top: 2px; height: 18px; gap: 4px; }
     .day-dot { width: 18px; height: 18px; font-size: 9px; }
     .quest-burst { padding: 4px 9px; font-size: 10px; }
     .card.mission .todo-foot,
@@ -2071,13 +2088,15 @@
         "quest quest"
         "foot  foot";
     }
-    .card.mission .piggy { grid-area: piggy; margin: 2px 0 0; padding: 1px 7px 1px 4px; gap: 6px; border-radius: 9px; }
-    .card.mission .piggy-art { width: 42px; }
+    .card.mission .piggy { grid-area: piggy; grid-column: 1 / 2; margin: 0; padding: 0 6px 0 2px; gap: 4px; border-radius: 9px; }
+    .card.mission .buddy { grid-row: 2 / 6; grid-column: 2 / 3; }
+    .card.todo[data-who] .buddy { grid-row: 2 / 5; grid-column: 2 / 3; }
+    .card.mission .piggy-art { width: 30px; }
     .card.mission .piggy-body-text { gap: 1px; }
     .card.mission .piggy-days { gap: 3px; }
-    .card.mission .piggy-day { width: 22px; height: 22px; font-size: 11px; }
+    .card.mission .piggy-day { width: 19px; height: 19px; font-size: 10px; }
     .card.mission .piggy-day.is-today { outline-width: 1.5px; outline-offset: 1px; }
-    .card.mission .piggy-line { font-size: 9px; gap: 2px; }
+    .card.mission .piggy-line { font-size: 8.5px; gap: 2px; }
     .card.mission .piggy-line b { font-size: 11px; }
     .card.mission .piggy-badge { padding: 1px 6px; font-size: 8.5px; }
     .card.mission .piggy-note { display: none; }
@@ -2103,17 +2122,33 @@
   }
 
   /* 아이패드 가로라도 높이가 낮으면(사파리 툴바 등) 더 조인다 */  @media (min-width: 960px) and (max-height: 700px) {
+    .card.study, .card.reads { padding: 4px 8px 5px; }
+    .study-day { padding: 2px 4px 3px; gap: 1px; }
+    .study-day-head { font-size: 8.5px; }
+    .study-day-head b { font-size: 10px; }
+    .study-items { max-height: 15px; gap: 1px; }
+    .study-item { font-size: 8px; padding: 0 4px; line-height: 1.3; }
+    .study-none { font-size: 8px; }
+    .gift-btn { font-size: 9px; padding: 1px 6px; }
+    .card.reads .reads-form input { height: 19px; font-size: 10px; }
+    .card.reads .empty { display: none; }
+    .card.reads .reads-list { margin-top: 1px; }
+    .card.reads .reads-item { padding: 2px 4px; }
+    .mcal-events { display: none; }
+    .mcal-grid { row-gap: 0; }
+    .card.reads .empty { margin: 0; padding: 2px 5px; font-size: 9px; line-height: 1.3; }
+    .mcal-detail-date { font-size: 8.5px; }
+    .reads-title { font-size: 10px; }
+    .reads-note { font-size: 8.5px; }
+    .mcal-events { max-height: 24px; }
+    #eventForm input { min-height: 20px; }
+    #eventForm .btn { min-height: 20px; }
+
     .page { padding: 7px 10px; gap: 6px; }
     .hero { padding: 4px 12px; }
     .hero-text h1 { font-size: 13px; }
     .hero-date { font-size: 26px; }
     .hero-clock { font-size: 13px; }
-    .weather { padding: 1px 8px 1px 5px; gap: 5px; }
-    .wx-icon { font-size: 21px; }
-    .wx-temp { font-size: 23px; }
-    .wx-label { font-size: 9.5px; }
-    .wx-meta { font-size: 8px; }
-    .wx-place { font-size: 8px; }
     .piggy { padding: 2px 7px 2px 4px; gap: 6px; }
     .piggy-art { width: 46px; }
     .piggy-day { width: 18px; height: 18px; font-size: 9px; }
@@ -2126,14 +2161,8 @@
     .col { gap: 6px; }
     .col-label { display: none; }
     .col-yongwoo, .col-mom { grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); }
-    .col-dad { grid-template-rows: minmax(0, 1fr) auto minmax(0, .8fr); }
+    .col-dad { grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); }
     .card { padding: 6px 8px; border-radius: 12px; }
-    .status-now { font-size: 23px; }
-    .status-sub { font-size: 10px; }
-    .status-picker { margin: 5px 0 auto; gap: 5px; }
-    .status-btn { min-height: 42px; }
-    .status-btn svg { width: 17px; height: 17px; }
-    .st-label { font-size: 12px; }
     .cal-day { min-height: 0; font-size: 8px; line-height: 1.1; }
     .cal-pad { min-height: 0; }
     .mcal-day { font-size: 8.5px; }
@@ -2166,7 +2195,7 @@
     </linearGradient>
 
     <!-- 🐭 치이카와 친구들 버디 — 이번 주(월~일) 달성 일수 0~7일 만큼 머리 위 반짝이가 붙고,
-         7일이면 왕관과 무지개 오라가 함께 뜹니다. 그림은 assets/buddy-*.png (투명 PNG) -->
+         5일(월~금)이면 왕관과 무지개 오라가 함께 뜹니다. 그림은 assets/buddy-*.png (투명 PNG) -->
     <!-- 우사기 · usagi -->
     <symbol id="buddy-usagi-0" viewBox="0 0 120 155">
       <ellipse cx="60" cy="150" rx="25" ry="4" fill="#e7ddc8" opacity=".55"/>
@@ -2451,6 +2480,11 @@
       <path d="M12.5 7h7M12.5 15h7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
     </symbol>
 
+    <symbol id="icon-book" viewBox="0 0 24 24">
+      <path d="M5 4.5h6.5a2.5 2.5 0 0 1 2.5 2.5v12a2 2 0 0 0-2-2H5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      <path d="M19 4.5h-3.5a2.5 2.5 0 0 0-2.5 2.5v12a2 2 0 0 1 2-2h4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+    </symbol>
+
     <symbol id="icon-star" viewBox="0 0 24 24">
       <path d="M12 3.4l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9-5.3-2.9-5.3 2.9 1.1-5.9L3.5 9.6l5.9-.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
     </symbol>
@@ -2477,26 +2511,6 @@
         <span class="hero-clock" id="todayClock"></span>
       </div>
       <p class="hero-sub">오늘도 우리 가족 모두 화이팅!</p>
-    </div>
-
-    <button class="weather" id="weatherBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="wxPop" title="눌러서 날씨 동네를 바꿉니다">
-      <span class="wx-icon" id="wxIcon" aria-hidden="true">🌥️</span>
-      <span class="wx-main">
-        <span class="wx-temp"><b id="wxTemp">—</b><span class="deg" aria-hidden="true">°</span></span>
-        <span class="wx-label" id="wxLabel">날씨 불러오는 중</span>
-      </span>
-      <span class="wx-meta">
-        <span class="wx-hilo">최고 <b id="wxHi">–</b> · 최저 <b id="wxLo">–</b></span>
-        <span class="wx-dust" id="wxDust"><span class="dot" aria-hidden="true"></span><span id="wxDustText">미세먼지 –</span></span>
-      </span>
-      <span class="wx-place" id="wxPlace">부평구 산곡동</span>
-    </button>
-
-    <div class="wx-pop" id="wxPop" hidden role="dialog" aria-label="날씨 동네 고르기">
-      <p class="wx-pop-title">날씨 볼 동네</p>
-      <div class="wx-pop-list" id="wxPopList"></div>
-      <button class="wx-geo" id="wxGeoBtn" type="button">📍 지금 위치로 찾기</button>
-      <p class="wx-pop-foot" id="wxPopFoot">동네를 고르면 이 기기에 저장됩니다.</p>
     </div>
 
     <div class="hero-side">
@@ -2540,14 +2554,13 @@
         <div class="buddy" id="buddy-yongwoo" aria-hidden="true">
           <svg class="buddy-svg" viewBox="0 0 120 155">
             <use class="super" href="#super-glow"></use>
-            <use class="form s0" href="#buddy-chiikawa-0"></use>
-            <use class="form s1" href="#buddy-chiikawa-1"></use>
-            <use class="form s2" href="#buddy-chiikawa-2"></use>
-            <use class="form s3" href="#buddy-chiikawa-3"></use>
-            <use class="form s4" href="#buddy-chiikawa-4"></use>
-            <use class="form s5" href="#buddy-chiikawa-5"></use>
-            <use class="form s6" href="#buddy-chiikawa-6"></use>
-            <use class="form s7" href="#buddy-chiikawa-7"></use>
+            <image class="form-img" href="assets/buddy-chiikawa.png" xlink:href="assets/buddy-chiikawa.png" x="0" y="0" width="120" height="155"></image>
+            <g class="wear wear-body"><circle cx="34" cy="126" r="6.5" fill="#ffe9a8" stroke="#4a4450" stroke-width="1.4"/><circle cx="86" cy="126" r="6.5" fill="#ffe9a8" stroke="#4a4450" stroke-width="1.4"/><rect x="36" y="118" width="48" height="27" rx="14.4" fill="#ffe9a8" stroke="#4a4450" stroke-width="1.5"/><path d="M53.0 118 q7 8 14 0" fill="none" stroke="#4a4450" stroke-width="1.4"/></g>
+            <g class="wear wear-shoes"><ellipse cx="48" cy="147" rx="10" ry="5.2" fill="#c98a1e" stroke="#4a4450" stroke-width="1.4"/><ellipse cx="72" cy="147" rx="10" ry="5.2" fill="#c98a1e" stroke="#4a4450" stroke-width="1.4"/></g>
+            <g class="wear wear-scarf"><path d="M43 114 q17 9 34 0" fill="none" stroke="#8fd6ff" stroke-width="7.5" stroke-linecap="round"/><path d="M65 117 l3 15 l9 -3 l-4 -14 z" fill="#8fd6ff" stroke="#4a4450" stroke-width="1.2" stroke-linejoin="round"/></g>
+            <g class="wear wear-gloves"><circle cx="34" cy="125" r="6.5" fill="#ffb3c8" stroke="#4a4450" stroke-width="1.4"/><circle cx="86" cy="125" r="6.5" fill="#ffb3c8" stroke="#4a4450" stroke-width="1.4"/></g>
+            <g class="wear wear-hat"><path d="M30 56 q0 -14 30 -14 q30 0 30 14 z" fill="#ffd36b" stroke="#4a4450" stroke-width="1.5" stroke-linejoin="round"/><rect x="28" y="52" width="64" height="7" rx="3.5" fill="#e0a520" stroke="#4a4450" stroke-width="1.3"/><circle cx="60" cy="39" r="4.4" fill="#fff0bd" stroke="#4a4450" stroke-width="1.2"/></g>
+            <g class="wear wear-glasses"><circle cx="48" cy="88" r="9" fill="rgba(255,255,255,.28)" stroke="#4a4450" stroke-width="2"/><circle cx="72" cy="88" r="9" fill="rgba(255,255,255,.28)" stroke="#4a4450" stroke-width="2"/><path d="M57 88 h6" stroke="#4a4450" stroke-width="2" stroke-linecap="round"/><path d="M39 88 h-7" stroke="#4a4450" stroke-width="2" stroke-linecap="round"/><path d="M81 88 h7" stroke="#4a4450" stroke-width="2" stroke-linecap="round"/></g>
           </svg>
         </div>
         <span class="quest-burst" id="questBurst-yongwoo" hidden aria-hidden="true"></span>
@@ -2598,14 +2611,13 @@
         <div class="buddy" id="buddy-mission" aria-hidden="true">
           <svg class="buddy-svg" viewBox="0 0 120 155">
             <use class="super" href="#super-glow"></use>
-            <use class="form s0" href="#buddy-usagi-0"></use>
-            <use class="form s1" href="#buddy-usagi-1"></use>
-            <use class="form s2" href="#buddy-usagi-2"></use>
-            <use class="form s3" href="#buddy-usagi-3"></use>
-            <use class="form s4" href="#buddy-usagi-4"></use>
-            <use class="form s5" href="#buddy-usagi-5"></use>
-            <use class="form s6" href="#buddy-usagi-6"></use>
-            <use class="form s7" href="#buddy-usagi-7"></use>
+            <image class="form-img" href="assets/buddy-usagi.png" xlink:href="assets/buddy-usagi.png" x="0" y="0" width="120" height="155"></image>
+            <g class="wear wear-body"><circle cx="34" cy="128" r="6.5" fill="#b6ecd9" stroke="#4a4450" stroke-width="1.4"/><circle cx="86" cy="128" r="6.5" fill="#b6ecd9" stroke="#4a4450" stroke-width="1.4"/><rect x="36" y="120" width="48" height="26" rx="14.4" fill="#b6ecd9" stroke="#4a4450" stroke-width="1.5"/><path d="M53.0 120 q7 8 14 0" fill="none" stroke="#4a4450" stroke-width="1.4"/></g>
+            <g class="wear wear-shoes"><ellipse cx="48" cy="148" rx="10" ry="5.2" fill="#3f9d7c" stroke="#4a4450" stroke-width="1.4"/><ellipse cx="72" cy="148" rx="10" ry="5.2" fill="#3f9d7c" stroke="#4a4450" stroke-width="1.4"/></g>
+            <g class="wear wear-scarf"><path d="M43 116 q17 9 34 0" fill="none" stroke="#ff9fb2" stroke-width="7.5" stroke-linecap="round"/><path d="M65 119 l3 15 l9 -3 l-4 -14 z" fill="#ff9fb2" stroke="#4a4450" stroke-width="1.2" stroke-linejoin="round"/></g>
+            <g class="wear wear-gloves"><circle cx="34" cy="127" r="6.5" fill="#ffd166" stroke="#4a4450" stroke-width="1.4"/><circle cx="86" cy="127" r="6.5" fill="#ffd166" stroke="#4a4450" stroke-width="1.4"/></g>
+            <g class="wear wear-hat"><path d="M33 62 q0 -13 27 -13 q27 0 27 13 z" fill="#6fd0b0" stroke="#4a4450" stroke-width="1.5" stroke-linejoin="round"/><rect x="31" y="58" width="58" height="7" rx="3.5" fill="#43b18f" stroke="#4a4450" stroke-width="1.3"/><circle cx="60" cy="46" r="4.4" fill="#ffe9a8" stroke="#4a4450" stroke-width="1.2"/></g>
+            <g class="wear wear-glasses"><circle cx="49" cy="89" r="9" fill="rgba(255,255,255,.28)" stroke="#4a4450" stroke-width="2"/><circle cx="71" cy="89" r="9" fill="rgba(255,255,255,.28)" stroke="#4a4450" stroke-width="2"/><path d="M58 89 h4" stroke="#4a4450" stroke-width="2" stroke-linecap="round"/><path d="M40 89 h-7" stroke="#4a4450" stroke-width="2" stroke-linecap="round"/><path d="M80 89 h7" stroke="#4a4450" stroke-width="2" stroke-linecap="round"/></g>
           </svg>
         </div>
         <span class="quest-burst" id="questBurst-mission" hidden aria-hidden="true"></span>
@@ -2695,14 +2707,13 @@
         <div class="buddy" id="buddy-mom" aria-hidden="true">
           <svg class="buddy-svg" viewBox="0 0 120 155">
             <use class="super" href="#super-glow"></use>
-            <use class="form s0" href="#buddy-pink-0"></use>
-            <use class="form s1" href="#buddy-pink-1"></use>
-            <use class="form s2" href="#buddy-pink-2"></use>
-            <use class="form s3" href="#buddy-pink-3"></use>
-            <use class="form s4" href="#buddy-pink-4"></use>
-            <use class="form s5" href="#buddy-pink-5"></use>
-            <use class="form s6" href="#buddy-pink-6"></use>
-            <use class="form s7" href="#buddy-pink-7"></use>
+            <image class="form-img" href="assets/buddy-mom-pink.png" xlink:href="assets/buddy-mom-pink.png" x="0" y="0" width="120" height="155"></image>
+            <g class="wear wear-body"><circle cx="33" cy="130" r="6.5" fill="#ffd9e2" stroke="#4a4450" stroke-width="1.4"/><circle cx="87" cy="130" r="6.5" fill="#ffd9e2" stroke="#4a4450" stroke-width="1.4"/><rect x="35" y="122" width="50" height="26" rx="15.0" fill="#ffd9e2" stroke="#4a4450" stroke-width="1.5"/><path d="M53.0 122 q7 8 14 0" fill="none" stroke="#4a4450" stroke-width="1.4"/></g>
+            <g class="wear wear-shoes"><ellipse cx="48" cy="149" rx="10" ry="5.2" fill="#c9758f" stroke="#4a4450" stroke-width="1.4"/><ellipse cx="72" cy="149" rx="10" ry="5.2" fill="#c9758f" stroke="#4a4450" stroke-width="1.4"/></g>
+            <g class="wear wear-scarf"><path d="M43 118 q17 9 34 0" fill="none" stroke="#b6ecd9" stroke-width="7.5" stroke-linecap="round"/><path d="M65 121 l3 15 l9 -3 l-4 -14 z" fill="#b6ecd9" stroke="#4a4450" stroke-width="1.2" stroke-linejoin="round"/></g>
+            <g class="wear wear-gloves"><circle cx="33" cy="129" r="6.5" fill="#ffd36b" stroke="#4a4450" stroke-width="1.4"/><circle cx="87" cy="129" r="6.5" fill="#ffd36b" stroke="#4a4450" stroke-width="1.4"/></g>
+            <g class="wear wear-hat"><path d="M32 64 q0 -13 28 -13 q28 0 28 13 z" fill="#ffb3c8" stroke="#4a4450" stroke-width="1.5" stroke-linejoin="round"/><rect x="30" y="60" width="60" height="7" rx="3.5" fill="#e88aa5" stroke="#4a4450" stroke-width="1.3"/><circle cx="60" cy="48" r="4.4" fill="#fff0f4" stroke="#4a4450" stroke-width="1.2"/></g>
+            <g class="wear wear-glasses"><circle cx="48" cy="90" r="9" fill="rgba(255,255,255,.28)" stroke="#4a4450" stroke-width="2"/><circle cx="72" cy="90" r="9" fill="rgba(255,255,255,.28)" stroke="#4a4450" stroke-width="2"/><path d="M57 90 h6" stroke="#4a4450" stroke-width="2" stroke-linecap="round"/><path d="M39 90 h-7" stroke="#4a4450" stroke-width="2" stroke-linecap="round"/><path d="M81 90 h7" stroke="#4a4450" stroke-width="2" stroke-linecap="round"/></g>
           </svg>
         </div>
         <span class="quest-burst" id="questBurst-mom" hidden aria-hidden="true"></span>
@@ -2736,7 +2747,7 @@
         <div class="card-head">
           <h2 id="scheduleTitle">
             <span class="icon-chip"><svg aria-hidden="true"><use href="#icon-calendar"></use></svg></span>
-            내 트레이스 일정
+            일정
           </h2>
           <span class="count" id="scheduleCount"></span>
         </div>
@@ -2800,14 +2811,13 @@
         <div class="buddy" id="buddy-dad" aria-hidden="true">
           <svg class="buddy-svg" viewBox="0 0 120 155">
             <use class="super" href="#super-glow"></use>
-            <use class="form s0" href="#buddy-hachware-0"></use>
-            <use class="form s1" href="#buddy-hachware-1"></use>
-            <use class="form s2" href="#buddy-hachware-2"></use>
-            <use class="form s3" href="#buddy-hachware-3"></use>
-            <use class="form s4" href="#buddy-hachware-4"></use>
-            <use class="form s5" href="#buddy-hachware-5"></use>
-            <use class="form s6" href="#buddy-hachware-6"></use>
-            <use class="form s7" href="#buddy-hachware-7"></use>
+            <image class="form-img" href="assets/buddy-hachware.png" xlink:href="assets/buddy-hachware.png" x="0" y="0" width="120" height="155"></image>
+            <g class="wear wear-body"><circle cx="31" cy="130" r="6.5" fill="#bcd8f5" stroke="#4a4450" stroke-width="1.4"/><circle cx="89" cy="130" r="6.5" fill="#bcd8f5" stroke="#4a4450" stroke-width="1.4"/><rect x="33" y="122" width="54" height="26" rx="16.2" fill="#bcd8f5" stroke="#4a4450" stroke-width="1.5"/><path d="M53.0 122 q7 8 14 0" fill="none" stroke="#4a4450" stroke-width="1.4"/></g>
+            <g class="wear wear-shoes"><ellipse cx="48" cy="150" rx="10" ry="5.2" fill="#3f6fa8" stroke="#4a4450" stroke-width="1.4"/><ellipse cx="72" cy="150" rx="10" ry="5.2" fill="#3f6fa8" stroke="#4a4450" stroke-width="1.4"/></g>
+            <g class="wear wear-scarf"><path d="M43 118 q17 9 34 0" fill="none" stroke="#ff9fb2" stroke-width="7.5" stroke-linecap="round"/><path d="M65 121 l3 15 l9 -3 l-4 -14 z" fill="#ff9fb2" stroke="#4a4450" stroke-width="1.2" stroke-linejoin="round"/></g>
+            <g class="wear wear-gloves"><circle cx="31" cy="129" r="6.5" fill="#ffd36b" stroke="#4a4450" stroke-width="1.4"/><circle cx="89" cy="129" r="6.5" fill="#ffd36b" stroke="#4a4450" stroke-width="1.4"/></g>
+            <g class="wear wear-hat"><path d="M31 52 q0 -14 29 -14 q29 0 29 14 z" fill="#8fb8e8" stroke="#4a4450" stroke-width="1.5" stroke-linejoin="round"/><rect x="29" y="48" width="62" height="7" rx="3.5" fill="#5f8fc4" stroke="#4a4450" stroke-width="1.3"/><circle cx="60" cy="35" r="4.4" fill="#e8f2ff" stroke="#4a4450" stroke-width="1.2"/></g>
+            <g class="wear wear-glasses"><circle cx="48" cy="85" r="9" fill="rgba(255,255,255,.28)" stroke="#4a4450" stroke-width="2"/><circle cx="72" cy="85" r="9" fill="rgba(255,255,255,.28)" stroke="#4a4450" stroke-width="2"/><path d="M57 85 h6" stroke="#4a4450" stroke-width="2" stroke-linecap="round"/><path d="M39 85 h-7" stroke="#4a4450" stroke-width="2" stroke-linecap="round"/><path d="M81 85 h7" stroke="#4a4450" stroke-width="2" stroke-linecap="round"/></g>
           </svg>
         </div>
         <span class="quest-burst" id="questBurst-dad" hidden aria-hidden="true"></span>
@@ -2833,37 +2843,6 @@
         <div class="todo-foot">
           <span class="foot-note" id="doneInfo-dad">완료 0개</span>
           <button class="btn btn-ghost" id="clearDone-dad" type="button" disabled>완료 지우기</button>
-        </div>
-      </section>
-
-      <!-- ── 아빠는 지금 ─────────────────────────────── -->
-      <section class="card status" id="statusCard" data-current="none" aria-labelledby="statusTitle">
-        <div class="card-head">
-          <h2 id="statusTitle">
-            <span class="icon-chip"><svg aria-hidden="true"><use href="#icon-home"></use></svg></span>
-            아빠는 지금
-          </h2>
-          <span class="count" id="statusStamp" aria-live="polite"></span>
-        </div>
-        <p class="card-hint">오늘은 어떤 하루인가요?</p>
-        <p class="status-now is-empty" id="statusNow">—</p>
-        <p class="status-sub" id="statusSub">아래 버튼에서 아빠 상태를 골라 주세요.</p>
-        <div class="status-picker" id="statusPicker" role="group" aria-label="아빠는 지금">
-          <button class="status-btn" type="button" data-status="일" aria-pressed="false">
-            <svg aria-hidden="true"><use href="#icon-brief"></use></svg>
-            <span class="st-label">일</span>
-            <span class="st-sub">회사에서 일해요</span>
-          </button>
-          <button class="status-btn" type="button" data-status="집" aria-pressed="false">
-            <svg aria-hidden="true"><use href="#icon-home"></use></svg>
-            <span class="st-label">집</span>
-            <span class="st-sub">집에 있어요</span>
-          </button>
-          <button class="status-btn" type="button" data-status="도크" aria-pressed="false">
-            <svg aria-hidden="true"><use href="#icon-boat"></use></svg>
-            <span class="st-label">도크</span>
-            <span class="st-sub">도크에 있어요</span>
-          </button>
         </div>
       </section>
 
@@ -2907,6 +2886,40 @@
       </section>
     </div>
 
+    <!-- 이번 주 용우 공부 기록 (월~일 · 주가 바뀌면 새로 시작) -->
+    <section class="card study" id="studyCard" aria-labelledby="studyTitle">
+      <div class="card-head">
+        <h2 id="studyTitle">
+          <span class="icon-chip"><svg aria-hidden="true"><use href="#icon-book"></use></svg></span>
+          이번 주 용우 공부 기록
+        </h2>
+        <span class="star-chip" id="studyStars">⭐ 0</span>
+        <span class="count" id="studyCount" aria-live="polite">이번 주 0일</span>
+        <button class="gift-btn" id="giftBtn" type="button" title="별 100개를 모으면 선물이 기다리고 있어요">
+          <span aria-hidden="true">🎁</span> 별 100개 모으면 선물!
+          <b id="giftProgress">0/100</b>
+        </button>
+      </div>
+      <div class="study-week" id="studyWeek" role="list" aria-label="이번 주 요일별 공부 기록"></div>
+    </section>
+
+    <!-- 읽어 볼 만한 글 (직접 적어 두고 기기끼리 함께 봐요) -->
+    <section class="card reads" id="readsCard" aria-labelledby="readsTitle">
+      <div class="card-head">
+        <h2 id="readsTitle">
+          <span class="icon-chip"><svg aria-hidden="true"><use href="#icon-book"></use></svg></span>
+          읽어 볼 만한 글
+        </h2>
+        <span class="count" id="readsCount">0개</span>
+      </div>
+      <form class="add-form flush reads-form" id="readsForm" autocomplete="off">
+        <input type="text" id="readsTitleInput" name="readsTitleInput" placeholder="제목" maxlength="80" aria-label="읽어 볼 글 제목">
+        <input type="text" id="readsNoteInput" name="readsNoteInput" placeholder="링크나 한 줄 메모" maxlength="240" aria-label="링크나 메모">
+        <button class="btn btn-primary" type="submit">추가</button>
+      </form>
+      <ul class="reads-list" id="readsList"></ul>
+      <p class="empty" id="readsEmpty" hidden>아직 적어 둔 글이 없어요. 읽어 볼 글을 적어 두세요.</p>
+    </section>
   </main>
 
   <p class="page-foot">
@@ -2917,6 +2930,36 @@
   <noscript>
     <p class="empty">이 보드를 쓰려면 브라우저에서 자바스크립트를 켜 주세요.</p>
   </noscript>
+</div>
+
+<div class="toast" id="giftToast" role="status" aria-live="polite" hidden></div>
+
+<!-- ══ 별 선물 보기 (모달) ═══════════════════════════════════════ -->
+<div class="history-modal" id="giftModal" hidden>
+  <div class="history-backdrop" id="giftBackdrop"></div>
+  <div class="history-panel gift-panel" role="dialog" aria-modal="true" aria-labelledby="giftTitle">
+    <div class="history-head">
+      <h2 id="giftTitle">🎁 별 100개 모으면 선물!</h2>
+      <p class="history-sub" id="giftSub">100개를 모은 날, 아래 다섯 가지 중에서 하나를 골라요.</p>
+      <button class="history-close" id="giftClose" type="button" aria-label="선물 보기 닫기">×</button>
+    </div>
+
+    <div class="gift-progress-box">
+      <p class="gift-stars">⭐ <b id="giftStarNow">0</b> <span>/ 100개</span></p>
+      <span class="gift-bar"><span class="gift-fill" id="giftFill"></span></span>
+      <p class="gift-status" id="giftStatus"></p>
+    </div>
+
+    <ol class="gift-list">
+      <li><span class="gift-no">1</span><span class="gift-emoji" aria-hidden="true">🧸</span><span class="gift-name">갖고 싶은 장난감 · 치이카와·포켓몬 굿즈 1개</span></li>
+      <li><span class="gift-no">2</span><span class="gift-emoji" aria-hidden="true">🍗</span><span class="gift-name">치킨·피자처럼 내가 고르는 특식 외식</span></li>
+      <li><span class="gift-no">3</span><span class="gift-emoji" aria-hidden="true">🎮</span><span class="gift-name">주말 자유 게임 시간 보너스 쿠폰</span></li>
+      <li><span class="gift-no">4</span><span class="gift-emoji" aria-hidden="true">🎬</span><span class="gift-name">엄마·아빠와 영화관 + 팝콘 데이트</span></li>
+      <li><span class="gift-no">5</span><span class="gift-emoji" aria-hidden="true">💰</span><span class="gift-name">특별 용돈 보너스 (또는 비밀 소원권 1장)</span></li>
+    </ol>
+
+    <p class="gift-foot">⭐ 타자연습 한 번 = 별 1개 · 용우 할 일 하루 완성 = 별 1개</p>
+  </div>
 </div>
 
 <!-- ══ 지난 날 달성 기록 (모달) ═════════════════════════════════ -->
@@ -2969,6 +3012,7 @@
 
   var STORE_KEYS = {
     events: 'familyBoard.events.v1',
+    reads: 'familyBoard.reads.v1',
     todos: 'familyBoard.todos.v2',
     todosLegacy: 'familyBoard.todos.v1',
     missions: 'familyBoard.missions.v1',
@@ -3001,10 +3045,21 @@
   var DOT_CLASSES = ['c1', 'c2', 'c3', 'c4', 'c5'];
   var MISSION_STARS = 10;
 
+  var LEVEL_LABEL = {
+    0: 'Lv.1 시작',
+    1: 'Lv.1 모자',
+    2: 'Lv.2 옷',
+    3: 'Lv.3 신발',
+    4: 'Lv.4 장갑',
+    5: 'Lv.5 완성!'
+  };
+
   var STAGE_LABEL = {
-    1: 'Lv.1 파트너',
-    2: 'Lv.2 진화!',
-    3: 'Lv.3 최종 진화!'
+    1: 'Lv.1 모자!',
+    2: 'Lv.2 옷!',
+    3: 'Lv.3 신발!',
+    4: 'Lv.4 장갑·스카프!',
+    5: 'Lv.5 최종 진화!'
   };
 
   /* 3일마다 한 단계 더 큰 연속 보너스 */
@@ -3059,15 +3114,15 @@
   var SYNC_DB = SYNC_BASE + '.json';
   var SYNC_TODO_UNITS = ['todos/yongwoo', 'todos/mom', 'todos/dad'];
   var SYNC_QUEST_UNITS = ['questDays/mission', 'questDays/yongwoo', 'questDays/mom', 'questDays/dad'];
-  var SYNC_LIST_UNITS = ['missions', 'offDays', 'events'];
+  var SYNC_LIST_UNITS = ['missions', 'offDays', 'events', 'reads'];
   var SYNC_UNITS = SYNC_TODO_UNITS.concat(SYNC_LIST_UNITS).concat(SYNC_QUEST_UNITS)
-    .concat(['dadStatus', 'questLog', 'momAuto']);
+    .concat(['questLog', 'momAuto']);
   var SYNC_STORE_UNITS = {};
   SYNC_STORE_UNITS[STORE_KEYS.todos] = SYNC_TODO_UNITS;
   SYNC_STORE_UNITS[STORE_KEYS.missions] = ['missions'];
-  SYNC_STORE_UNITS[STORE_KEYS.dadStatus] = ['dadStatus'];
   SYNC_STORE_UNITS[STORE_KEYS.offDays] = ['offDays'];
   SYNC_STORE_UNITS[STORE_KEYS.events] = ['events'];
+  SYNC_STORE_UNITS[STORE_KEYS.reads] = ['reads'];
   SYNC_STORE_UNITS[STORE_KEYS.questDays] = SYNC_QUEST_UNITS;
   SYNC_STORE_UNITS[STORE_KEYS.questLog] = ['questLog'];
   SYNC_STORE_UNITS[STORE_KEYS.momAuto] = ['momAuto'];
@@ -3170,6 +3225,7 @@
     if (unit === 'missions') return listPayload(state.missions);
     if (unit === 'offDays') return listPayload(state.offDays);
     if (unit === 'events') return listPayload(state.customEvents);
+    if (unit === 'reads') return listPayload(state.reads);
     if (unit === 'dadStatus') return { value: state.dadStatus.value, at: state.dadStatus.at };
     if (unit === 'momAuto') return { value: state.momAuto.month, at: state.momAuto.at };
     if (unit === 'questLog') return { days: state.questLog, at: Date.now() };
@@ -3185,6 +3241,7 @@
     if (unit === 'missions') return JSON.stringify(state.missions);
     if (unit === 'offDays') return JSON.stringify(state.offDays);
     if (unit === 'events') return JSON.stringify(state.customEvents);
+    if (unit === 'reads') return JSON.stringify(state.reads);
     if (unit === 'dadStatus') return JSON.stringify([state.dadStatus.value, state.dadStatus.at]);
     if (unit === 'momAuto') return JSON.stringify([state.momAuto.month, state.momAuto.at]);
     if (unit === 'questLog') return JSON.stringify(state.questLog);
@@ -3476,7 +3533,7 @@
       return questWho('questDays/' + parts[1]) ? 'questDays/' + parts[1] : null;
     }
     if (parts.length !== 1) return null;
-    if (SYNC_LIST_UNITS.indexOf(parts[0]) >= 0 || parts[0] === 'dadStatus' || parts[0] === 'momAuto') return parts[0];
+    if (SYNC_LIST_UNITS.indexOf(parts[0]) >= 0 || parts[0] === 'momAuto') return parts[0];
     if (parts[0] === 'questLog') return 'questLog';
     return null;
   }
@@ -3528,6 +3585,13 @@
       if (sameJSON(state.customEvents, events)) return false;
       state.customEvents = events;
       writeJSON(STORE_KEYS.events, state.customEvents);
+      return true;
+    }
+    if (unit === 'reads') {
+      var reads = normalizeReads(listItems(payload));
+      if (sameJSON(state.reads, reads)) return false;
+      state.reads = reads;
+      writeJSON(STORE_KEYS.reads, state.reads);
       return true;
     }
     if (unit === 'questLog') {
@@ -3612,6 +3676,7 @@
           /* 다음 합치기의 기준은 '서버에서 받은 그대로'입니다. 합친 값을 기준으로 삼으면
              그 값을 올리지 못한 사이 다음 번에 지운 것이 도로 살아납니다. */
           syncSeen[unit] = JSON.stringify(fromServer.items);
+          if (unit === 'offDays') settleOffDayIntent(fromServer.items);
         } else {
           rememberUnit(unit);
         }
@@ -3784,7 +3849,8 @@
 
   /* 작성 중인 입력이 있는지 (자동 새로고침으로 날아가면 안 되는 것) */
   function inputInProgress() {
-    var ids = ['todoInput-yongwoo', 'todoInput-mom', 'todoInput-dad', 'missionInput', 'eventTitle'];
+    var ids = ['todoInput-yongwoo', 'todoInput-mom', 'todoInput-dad', 'missionInput', 'eventTitle',
+      'readsTitleInput', 'readsNoteInput'];
     var i, el;
     for (i = 0; i < ids.length; i++) {
       el = document.getElementById(ids[i]);
@@ -4185,6 +4251,21 @@
     return Array.isArray(day.mission) ? day.mission : [];
   }
 
+  /* 읽어 볼 만한 글: 제목 + 링크/메모 */
+  function normalizeReads(list) {
+    if (!Array.isArray(list)) return [];
+    return list.filter(function (item) {
+      return item && typeof item.title === 'string' && String(item.title).trim() !== '';
+    }).map(function (item) {
+      return {
+        id: String(item.id || newId('rd')),
+        title: String(item.title).trim().slice(0, 80),
+        note: String(item.note || '').trim().slice(0, 240),
+        at: typeof item.at === 'number' ? item.at : 0
+      };
+    });
+  }
+
   function normalizeEvents(list) {
     if (!Array.isArray(list)) return [];
     return list.filter(function (item) {
@@ -4201,6 +4282,7 @@
 
   var state = {
     customEvents: normalizeEvents(readJSON(STORE_KEYS.events, [])),
+    reads: normalizeReads(readJSON(STORE_KEYS.reads, [])),
     todos: loadTodos(),
     missions: normalizeChecklistItems(readJSON(STORE_KEYS.missions, [])),
     questDays: loadQuestDays(),
@@ -4513,264 +4595,6 @@
     document.getElementById('todayClock').textContent = formatClock(now);
   }
 
-  /* ── 실시간 날씨 (Open-Meteo · API 키 없이) ──────────── */
-  var WEATHER_STORE = 'familyBoard.weather.v2';
-  var WEATHER_TTL = 10 * 60 * 1000;
-
-  /* 기본은 릴리님 동네(인천 부평구 산곡동). 날씨를 누르면 다른 동네로 바뀔 수 있습니다. */
-  var WEATHER_LOCATIONS = [
-    { id: 'sangok', name: '인천 부평구 산곡동', short: '부평구 산곡동', lat: 37.5069, lon: 126.7076 },
-    { id: 'incheon', name: '인천 남동구 구월동', short: '인천 구월동', lat: 37.4490, lon: 126.7010 },
-    { id: 'seoul', name: '서울', short: '서울', lat: 37.5665, lon: 126.9780 },
-    { id: 'bucheon', name: '부천', short: '부천', lat: 37.5035, lon: 126.7660 },
-    { id: 'suwon', name: '수원', short: '수원', lat: 37.2636, lon: 127.0286 }
-  ];
-
-  /* WMO 날씨 코드 → [아이콘, 한글] */
-  var WMO_NOW = {
-    0: ['☀️', '맑음'], 1: ['🌤️', '대체로 맑음'], 2: ['⛅', '구름 조금'], 3: ['☁️', '흐림'],
-    45: ['🌫️', '안개'], 48: ['🌫️', '안개'],
-    51: ['🌦️', '이슬비'], 53: ['🌦️', '이슬비'], 55: ['🌧️', '이슬비'],
-    56: ['🌧️', '어는 이슬비'], 57: ['🌧️', '어는 이슬비'],
-    61: ['🌧️', '비'], 63: ['🌧️', '비'], 65: ['🌧️', '강한 비'],
-    66: ['🌧️', '어는 비'], 67: ['🌧️', '어는 비'],
-    71: ['❄️', '눈'], 73: ['❄️', '눈'], 75: ['❄️', '많은 눈'], 77: ['❄️', '싸락눈'],
-    80: ['🌦️', '소나기'], 81: ['🌧️', '소나기'], 82: ['⛈️', '강한 소나기'],
-    85: ['🌨️', '소나기눈'], 86: ['🌨️', '소나기눈'],
-    95: ['⛈️', '천둥번개'], 96: ['⛈️', '천둥번개'], 99: ['⛈️', '천둥번개']
-  };
-
-  var weather = { loc: null, data: null, at: 0, busy: false, stale: false, timer: null };
-
-  function weatherLocById(id) {
-    for (var i = 0; i < WEATHER_LOCATIONS.length; i++) {
-      if (WEATHER_LOCATIONS[i].id === id) return WEATHER_LOCATIONS[i];
-    }
-    return null;
-  }
-
-  function loadWeather() {
-    var saved = readJSON(WEATHER_STORE, null);
-    if (saved && saved.loc && isFinite(saved.loc.lat) && isFinite(saved.loc.lon)) {
-      weather.loc = saved.loc;
-      if (saved.data && saved.at) {
-        weather.data = saved.data;
-        weather.at = saved.at;
-      }
-    }
-    if (!weather.loc) weather.loc = WEATHER_LOCATIONS[0];
-  }
-
-  function saveWeather() {
-    writeJSON(WEATHER_STORE, { loc: weather.loc, data: weather.data, at: weather.at });
-  }
-
-  function dustGrade(pm10, pm25) {
-    function g10(v) { return v <= 30 ? 0 : (v <= 80 ? 1 : (v <= 150 ? 2 : 3)); }
-    function g25(v) { return v <= 15 ? 0 : (v <= 35 ? 1 : (v <= 75 ? 2 : 3)); }
-    var g = -1;
-    if (typeof pm10 === 'number' && isFinite(pm10)) g = Math.max(g, g10(pm10));
-    if (typeof pm25 === 'number' && isFinite(pm25)) g = Math.max(g, g25(pm25));
-    return g < 0 ? '' : ['좋음', '보통', '나쁨', '매우나쁨'][g];
-  }
-
-  function renderWeather() {
-    var loc = weather.loc || WEATHER_LOCATIONS[0];
-    var d = weather.data;
-    var placeEl = document.getElementById('wxPlace');
-    var icon = document.getElementById('wxIcon');
-    var temp = document.getElementById('wxTemp');
-    var label = document.getElementById('wxLabel');
-    var hi = document.getElementById('wxHi');
-    var lo = document.getElementById('wxLo');
-    var dust = document.getElementById('wxDust');
-    var dustText = document.getElementById('wxDustText');
-    var btn = document.getElementById('weatherBtn');
-
-    if (placeEl) placeEl.textContent = loc.short || loc.name;
-
-    if (!d) {
-      if (icon) icon.textContent = '🌥️';
-      if (temp) temp.textContent = '—';
-      if (label) label.textContent = weather.busy ? '날씨 불러오는 중' : '날씨 정보 없음';
-      if (hi) hi.textContent = '–';
-      if (lo) lo.textContent = '–';
-      if (dust) { dust.setAttribute('data-grade', ''); dust.setAttribute('title', ''); }
-      if (dustText) dustText.textContent = '미세먼지 –';
-      if (btn) btn.setAttribute('data-state', weather.busy ? 'loading' : 'error');
-      return;
-    }
-
-    var look = WMO_NOW[d.code] || ['🌥️', '구름'];
-    if (icon) icon.textContent = look[0];
-    if (temp) temp.textContent = String(Math.round(d.temp)) + '';
-    if (label) {
-      label.textContent = look[1] + (weather.stale ? ' · 최근' : '') +
-        (typeof d.feels === 'number' && Math.abs(d.feels - d.temp) >= 2 ? ' · 체감 ' + Math.round(d.feels) + '°' : '');
-    }
-    if (hi) hi.textContent = typeof d.hi === 'number' ? Math.round(d.hi) + '°' : '–';
-    if (lo) lo.textContent = typeof d.lo === 'number' ? Math.round(d.lo) + '°' : '–';
-
-    var grade = dustGrade(d.pm10, d.pm25);
-    if (dust) {
-      dust.setAttribute('data-grade', grade);
-      dust.setAttribute('title', 'PM10 ' + (typeof d.pm10 === 'number' ? Math.round(d.pm10) : '–') +
-        ' · PM2.5 ' + (typeof d.pm25 === 'number' ? Math.round(d.pm25) : '–') + ' ㎍/㎥');
-    }
-    if (dustText) dustText.textContent = grade ? '미세 ' + grade : '미세먼지 –';
-    if (btn) btn.setAttribute('data-state', 'ok');
-  }
-
-  function wxGetJSON(url) {
-    return new Promise(function (resolve, reject) {
-      var ctrl = null;
-      try { if (typeof AbortController === 'function') ctrl = new AbortController(); } catch (err) { ctrl = null; }
-      var timer = setTimeout(function () {
-        if (ctrl) { try { ctrl.abort(); } catch (err) {} }
-        reject(new Error('timeout'));
-      }, 9000);
-      fetch(url, { cache: 'no-store', signal: ctrl ? ctrl.signal : undefined })
-        .then(function (res) {
-          if (!res.ok) throw new Error('http ' + res.status);
-          return res.json();
-        })
-        .then(function (json) { clearTimeout(timer); resolve(json); })
-        .catch(function (err2) { clearTimeout(timer); reject(err2); });
-    });
-  }
-
-  function fetchWeather(force) {
-    if (typeof fetch !== 'function' || weather.busy) return;
-    if (!force && weather.data && (Date.now() - weather.at) < WEATHER_TTL) {
-      weather.stale = false;
-      renderWeather();
-      return;
-    }
-    var loc = weather.loc || WEATHER_LOCATIONS[0];
-    var base = '?latitude=' + loc.lat + '&longitude=' + loc.lon + '&timezone=Asia%2FSeoul';
-    var nowUrl = 'https://api.open-meteo.com/v1/forecast' + base +
-      '&current=temperature_2m,apparent_temperature,weather_code' +
-      '&daily=temperature_2m_max,temperature_2m_min&forecast_days=1';
-    var airUrl = 'https://air-quality-api.open-meteo.com/v1/air-quality' + base + '&current=pm10,pm2_5';
-
-    weather.busy = true;
-    if (!weather.data) renderWeather();
-
-    var quiet = function () { return null; };
-    Promise.all([wxGetJSON(nowUrl).catch(quiet), wxGetJSON(airUrl).catch(quiet)])
-      .then(function (res) {
-        weather.busy = false;
-        var nowJson = res[0];
-        if (!nowJson || !nowJson.current || typeof nowJson.current.temperature_2m !== 'number') {
-          /* 받지 못하면 지난번 날씨를 '최근'으로 남긴다 (처음이면 깔끔한 빈 상태) */
-          weather.stale = !!weather.data;
-          renderWeather();
-          return;
-        }
-        var cur = nowJson.current;
-        var daily = nowJson.daily || {};
-        var air = (res[1] && res[1].current) || {};
-        weather.data = {
-          temp: cur.temperature_2m,
-          feels: cur.apparent_temperature,
-          code: cur.weather_code,
-          hi: Array.isArray(daily.temperature_2m_max) ? daily.temperature_2m_max[0] : null,
-          lo: Array.isArray(daily.temperature_2m_min) ? daily.temperature_2m_min[0] : null,
-          pm10: typeof air.pm10 === 'number' ? air.pm10 : null,
-          pm25: typeof air.pm2_5 === 'number' ? air.pm2_5 : null
-        };
-        weather.at = Date.now();
-        weather.stale = false;
-        saveWeather();
-        renderWeather();
-      })
-      .catch(function () {
-        weather.busy = false;
-        weather.stale = !!weather.data;
-        renderWeather();
-      });
-  }
-
-  function buildWeatherPop() {
-    var box = document.getElementById('wxPopList');
-    if (!box) return;
-    box.textContent = '';
-    var opts = WEATHER_LOCATIONS.slice();
-    if (weather.loc && weather.loc.id === 'geo') opts.unshift(weather.loc);
-    opts.forEach(function (loc) {
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'wx-opt';
-      btn.setAttribute('aria-pressed', weather.loc && weather.loc.id === loc.id ? 'true' : 'false');
-      var name = document.createElement('span');
-      name.textContent = loc.name;
-      btn.appendChild(name);
-      if (weather.loc && weather.loc.id === loc.id) {
-        var tick = document.createElement('span');
-        tick.className = 'tick';
-        tick.textContent = '✓';
-        btn.appendChild(tick);
-      }
-      btn.addEventListener('click', function () { pickWeatherLoc(loc); });
-      box.appendChild(btn);
-    });
-  }
-
-  function closeWeatherPop() {
-    var pop = document.getElementById('wxPop');
-    var btn = document.getElementById('weatherBtn');
-    if (pop) pop.hidden = true;
-    if (btn) btn.setAttribute('aria-expanded', 'false');
-  }
-
-  function openWeatherPop() {
-    var pop = document.getElementById('wxPop');
-    var btn = document.getElementById('weatherBtn');
-    if (!pop || !btn) return;
-    buildWeatherPop();
-    pop.hidden = false;
-    btn.setAttribute('aria-expanded', 'true');
-    var r = btn.getBoundingClientRect();
-    var w = pop.offsetWidth || 232;
-    var h = pop.offsetHeight || 230;
-    var left = Math.max(12, Math.min(r.right - w, (window.innerWidth || 1024) - w - 12));
-    var top = r.bottom + 8;
-    if (top + h > (window.innerHeight || 800) - 12) top = Math.max(12, r.top - h - 8);
-    pop.style.left = left + 'px';
-    pop.style.top = top + 'px';
-  }
-
-  function pickWeatherLoc(loc) {
-    weather.loc = loc;
-    weather.data = null;
-    weather.at = 0;
-    weather.stale = false;
-    saveWeather();
-    renderWeather();
-    closeWeatherPop();
-    fetchWeather(true);
-  }
-
-  function useGeoLocation() {
-    var foot = document.getElementById('wxPopFoot');
-    if (typeof navigator === 'undefined' || !navigator.geolocation) {
-      if (foot) foot.textContent = '이 기기에서는 위치를 쓸 수 없어요. 동네를 골라 주세요.';
-      return;
-    }
-    if (foot) foot.textContent = '지금 위치를 찾는 중…';
-    navigator.geolocation.getCurrentPosition(function (pos) {
-      pickWeatherLoc({
-        id: 'geo',
-        name: '지금 위치',
-        short: '지금 위치',
-        lat: Math.round(pos.coords.latitude * 10000) / 10000,
-        lon: Math.round(pos.coords.longitude * 10000) / 10000
-      });
-    }, function () {
-      if (foot) foot.textContent = '위치를 받지 못했어요. 동네를 골라 주세요.';
-    }, { timeout: 8000, maximumAge: 600000 });
-  }
-
   /* ── 주중 5일 저금통 (월~금 미션 달성) ──────────────── */
   var PIGGY_DAYS = ['월', '화', '수', '목', '금'];
 
@@ -4859,40 +4683,6 @@
     if (diff === 0) return clock + '에 바꿈';
     if (diff === 1) return '어제 ' + clock + '에 바꿈';
     return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + clock + '에 바꿈';
-  }
-
-  function renderDadStatus() {
-    var value = state.dadStatus.value;
-    var card = document.getElementById('statusCard');
-    var nowEl = document.getElementById('statusNow');
-    var subEl = document.getElementById('statusSub');
-    var stampEl = document.getElementById('statusStamp');
-
-    card.setAttribute('data-current', value || 'none');
-
-    if (value) {
-      nowEl.textContent = value;
-      nowEl.className = 'status-now';
-      subEl.textContent = DAD_STATUS_SUB[value];
-    } else {
-      nowEl.textContent = '—';
-      nowEl.className = 'status-now is-empty';
-      subEl.textContent = '아래 버튼에서 아빠 상태를 골라 주세요.';
-    }
-
-    var buttons = document.querySelectorAll('[data-status]');
-    Array.prototype.forEach.call(buttons, function (btn) {
-      btn.setAttribute('aria-pressed', btn.getAttribute('data-status') === value ? 'true' : 'false');
-    });
-
-    stampEl.textContent = (value && state.dadStatus.at) ? formatStamp(state.dadStatus.at) : '';
-  }
-
-  function setDadStatus(value) {
-    if (!isValidStatus(value)) return;
-    state.dadStatus = { value: value, at: Date.now() };
-    writeJSON(STORE_KEYS.dadStatus, state.dadStatus);
-    renderDadStatus();
   }
 
   /* ── 아빠 휴무일 ────────────────────────────────────── */
@@ -5101,16 +4891,12 @@
     var local = pruneOffDayKeys(normalizeOffDays(localItems));
     var out = [];
     var seen = {};
-    var changedIntent = false;
     var i, key;
 
     for (i = 0; i < remote.length; i++) {
       key = remote[i];
       if (seen[key]) continue;
-      if (offDayIntent.removed[key]) {
-        /* 아직 서버에서 지워지지 않았습니다 — 지금 올릴 때 빼야 하니 표시를 남깁니다. */
-        continue;
-      }
+      if (offDayIntent.removed[key]) continue;   /* 직접 지운 날짜는 빼고 */
       seen[key] = true;
       out.push(key);
     }
@@ -5122,18 +4908,25 @@
       out.push(key);
     }
     out.sort();
+    return out;
+  }
 
-    /* 서버에 이미 있는 '더함' 표시와, 서버에 없는 '지움' 표시는 몫을 다했습니다. */
+  /* 서버 목록에 이미 반영된 표시는 몫을 다했으니 지웁니다.
+     (서버에서 받은 그대로의 목록에만 적용합니다 — 합친 목록으로 지우면
+      아직 못 올린 '지움' 표시가 사라져 지운 날짜가 되살아납니다.) */
+  function settleOffDayIntent(serverItems) {
+    var server = pruneOffDayKeys(normalizeOffDays(serverItems));
+    var changedIntent = false;
+    var key;
     for (key in offDayIntent.added) {
       if (!Object.prototype.hasOwnProperty.call(offDayIntent.added, key)) continue;
-      if (remote.indexOf(key) >= 0) { delete offDayIntent.added[key]; changedIntent = true; }
+      if (server.indexOf(key) >= 0) { delete offDayIntent.added[key]; changedIntent = true; }
     }
     for (key in offDayIntent.removed) {
       if (!Object.prototype.hasOwnProperty.call(offDayIntent.removed, key)) continue;
-      if (remote.indexOf(key) < 0) { delete offDayIntent.removed[key]; changedIntent = true; }
+      if (server.indexOf(key) < 0) { delete offDayIntent.removed[key]; changedIntent = true; }
     }
     if (changedIntent) saveOffDayIntent();
-    return out;
   }
 
   function addOffDay(value) {
@@ -5586,6 +5379,7 @@
     PEOPLE.forEach(renderTodoList);
     PEOPLE.forEach(function (person) { renderQuest(person.key); });
     renderQuestSummary();
+    renderStudyWeek();
   }
 
   function addTodo(who, text) {
@@ -5671,10 +5465,11 @@
       onToggle: function (id) { toggleMission(id); },
       onDelete: function (id) { removeMission(id); },
       countText: function (n) { return '남은 미션 ' + n + '개'; },
-      chipOf: function () { return '\u2B50 +' + MISSION_STARS; }
+      chipOf: function (mission) { return isTypingTitle(mission.text) ? '⭐ +1' : ''; }
     });
     renderQuest('mission');
     renderQuestSummary();
+    renderStudyWeek();
   }
 
   function addMission(text) {
@@ -5774,7 +5569,7 @@
     var totalDays = days.length;
     var week = weekDays(prefix);
     var weekCount = week.length;
-    var weeklyDone = weekCount >= 7;            /* 월~일 7일 모두 = 주간 진화 완성 */
+    var weeklyDone = weekCount >= 5;            /* 월~금 5일 모두 = 주간 진화 완성 */
     var tier = weeklyDone ? 1 : 0;
 
     /* 오늘 몫을 해내 목록이 비었어도, 오늘 달성 기록이 있으면 달성으로 보여 줍니다. */
@@ -5782,8 +5577,10 @@
     var cleared = q.cleared || doneList;
     var pct = cleared ? 100 : q.pct;
 
-    /* 이번 주 달성 일수로 진화: 0일 Lv.1 · 1~2일 Lv.2 · 3일 이상 Lv.3 · 7일이면 주간 완성 */
-    var stage = weekCount >= 3 ? 3 : (weekCount >= 1 ? 2 : 1);
+    /* 이번 주 달성 일수만큼 한 단계씩 진화 (주 5일):
+       1일 Lv.1 모자 → 2일 Lv.2 옷 → 3일 Lv.3 신발 → 4일 Lv.4 장갑·스카프 → 5일 Lv.5 최종 진화 */
+    var level = Math.min(5, weekCount);
+    var stage = level >= 5 ? 3 : (level >= 3 ? 2 : 1);
 
     var fill = document.getElementById('questFill-' + prefix);
     var count = document.getElementById('questCount-' + prefix);
@@ -5811,6 +5608,7 @@
     }
 
     card.setAttribute('data-stage', String(stage));
+    card.setAttribute('data-level', String(level));
     card.setAttribute('data-super', weeklyDone ? '1' : '0');
     card.setAttribute('data-streak', String(streak.count));
     card.setAttribute('data-days', String(totalDays));
@@ -5818,9 +5616,9 @@
     else card.classList.remove('is-cleared');
 
     if (label) {
-      label.textContent = weeklyDone ? 'Lv.3 주간 완성!' : STAGE_LABEL[stage];
+      label.textContent = LEVEL_LABEL[level] || LEVEL_LABEL[0];
       label.setAttribute('title', '이번 주 ' + weekCount + '일 달성 · ' +
-        (weeklyDone ? '주간 진화 완성!' : '3일 이상이면 Lv.3, 5일이면 주간 완성'));
+        (weeklyDone ? '주 5일 모두 해내 최종 진화 완성!' : '1일 모자 · 2일 옷 · 3일 신발 · 4일 장갑·스카프 · 5일 최종 진화'));
     }
 
     /* 🔥 이번 주 · 연속 달성 배지 */
@@ -5900,7 +5698,7 @@
   /* 이번 주 진화 완성(월~금 5일) 축하 배너 */
   function showQuestBurst(prefix, el, streak, weekCount) {
     if (!el) return;
-    el.textContent = '🏆 이번 주 ' + weekCount + '일 완성! 진화 완성!';
+    el.textContent = '🏆 이번 주 ' + Math.min(5, weekCount) + '일 완성! 진화 완성!';
     el.hidden = false;
     if (burstTimers[prefix]) clearTimeout(burstTimers[prefix]);
     burstTimers[prefix] = setTimeout(function () {
@@ -5999,8 +5797,247 @@
     if (modal) modal.hidden = true;
   }
 
+  /* ── 별 모으기 ───────────────────────────────────────────
+     · 타자연습을 한 번 해낼 때마다 별 1개
+     · 용우 할 일을 그날 다 해냈을 때마다 별 1개 (날짜당 한 번)
+     따로 쌓지 않고 기록(questLog · questDays)에서 세므로, 체크를 잡았다 풀었다 해도
+     두 번 지급되지 않고 기기가 달라도 같은 수가 나옵니다. */
+  var TYPING_WORD = '타자연습';
+  var STAR_FOR_TYPING = 1;
+  var STAR_FOR_YONGWOO_DAY = 1;
+
+  function isTypingTitle(text) {
+    return String(text || '').indexOf(TYPING_WORD) >= 0;
+  }
+
+  /* 타자연습 해낸 날 수 (별 개수) */
+  function typingStarCount() {
+    var days = 0;
+    questLogDates(state.questLog).forEach(function (date) {
+      var day = state.questLog[date] || {};
+      var titles = Array.isArray(day.mission) ? day.mission : [];
+      for (var i = 0; i < titles.length; i++) {
+        if (isTypingTitle(titles[i])) { days++; return; }
+      }
+    });
+    return days * STAR_FOR_TYPING;
+  }
+
+  /* 용우 할 일을 하루 다 해낸 날 수 (별 개수) */
+  function yongwooDayStarCount() {
+    return questDaysOf('yongwoo').length * STAR_FOR_YONGWOO_DAY;
+  }
+
+  function totalStars() {
+    return typingStarCount() + yongwooDayStarCount();
+  }
+
+  /* 이번 주(월~일) 요일별 공부 기록 — 주가 바뀌면 자동으로 비고 새로 쌓입니다. */
+  function studyItemsForDay(key) {
+    var day = state.questLog[key] || {};
+    var out = [];
+    ['yongwoo', 'mission'].forEach(function (prefix) {
+      var titles = Array.isArray(day[prefix]) ? day[prefix] : [];
+      titles.forEach(function (t) {
+        if (out.indexOf(t) < 0) out.push(t);
+      });
+    });
+    return out;
+  }
+
+  function renderStudyWeek() {
+    var host = document.getElementById('studyWeek');
+    if (!host) return;
+    var week = weekKeysOfThisWeek();
+    var today = kstDateKey();
+    var dayCount = 0;
+    var total = 0;
+    host.textContent = '';
+
+    week.forEach(function (w) {
+      var items = studyItemsForDay(w.key);
+      if (items.length) dayCount++;
+      total += items.length;
+
+      var cell = document.createElement('div');
+      cell.className = 'study-day'
+        + (w.key === today ? ' is-today' : '')
+        + (w.key > today ? ' is-future' : '');
+      cell.setAttribute('role', 'listitem');
+
+      var head = document.createElement('div');
+      head.className = 'study-day-head';
+      var label = document.createElement('b');
+      label.textContent = w.label;
+      var when = document.createElement('span');
+      var d = parseLocal(w.key);
+      when.textContent = d ? (d.getDate() + '일') : '';
+      head.appendChild(label);
+      head.appendChild(when);
+      cell.appendChild(head);
+
+      var box = document.createElement('div');
+      box.className = 'study-items';
+      if (!items.length) {
+        var none = document.createElement('span');
+        none.className = 'study-none';
+        none.textContent = w.key === today ? '오늘도 화이팅!' : '—';
+        box.appendChild(none);
+      } else {
+        items.slice(0, 3).forEach(function (title) {
+          var chip = document.createElement('span');
+          chip.className = 'study-item';
+          chip.textContent = title;
+          chip.title = title;
+          box.appendChild(chip);
+        });
+        if (items.length > 3) {
+          var more = document.createElement('span');
+          more.className = 'study-item is-more';
+          more.textContent = '+' + (items.length - 3);
+          box.appendChild(more);
+        }
+      }
+      cell.appendChild(box);
+      host.appendChild(cell);
+    });
+
+    var countEl = document.getElementById('studyCount');
+    if (countEl) countEl.textContent = '이번 주 ' + dayCount + '일 · ' + total + '개 공부';
+    var stars = totalStars();
+    var starsEl = document.getElementById('studyStars');
+    if (starsEl) starsEl.textContent = '⭐ ' + stars + '개';
+    var progEl = document.getElementById('giftProgress');
+    if (progEl) progEl.textContent = Math.min(stars, 100) + '/100';
+    var giftBtn = document.getElementById('giftBtn');
+    if (giftBtn) {
+      if (stars >= 100) giftBtn.classList.add('is-ready');
+      else giftBtn.classList.remove('is-ready');
+    }
+  }
+
+  /* 별 선물 안내 (버튼을 누르면 잠깐 떠오릅니다) */
+  var giftToastTimer = null;
+  function showGiftToast(message) {
+    var toast = document.getElementById('giftToast');
+    if (!toast) return;
+    toast.textContent = message;
+    toast.hidden = false;
+    if (giftToastTimer) clearTimeout(giftToastTimer);
+    giftToastTimer = setTimeout(function () {
+      toast.hidden = true;
+      giftToastTimer = null;
+    }, 4200);
+  }
+
+  /* 별 선물 보기: 모은 별 진행도 + 선물 다섯 가지 */
+  function renderGiftModal() {
+    var stars = totalStars();
+    var nowEl = document.getElementById('giftStarNow');
+    if (nowEl) nowEl.textContent = String(stars);
+    var fill = document.getElementById('giftFill');
+    if (fill) fill.style.width = Math.min(100, stars) + '%';
+    var status = document.getElementById('giftStatus');
+    if (status) {
+      status.textContent = stars >= 100
+        ? '🎉 100개 달성! 엄마·아빠한테 선물 받으러 가자!'
+        : '앞으로 ' + (100 - stars) + '개 더 모으면 선물을 받을 수 있어요!';
+    }
+  }
+
+  function openGift() {
+    renderGiftModal();
+    var modal = document.getElementById('giftModal');
+    if (!modal) return;
+    modal.hidden = false;
+    var close = document.getElementById('giftClose');
+    if (close && typeof close.focus === 'function') close.focus();
+  }
+
+  function closeGift() {
+    var modal = document.getElementById('giftModal');
+    if (modal) modal.hidden = true;
+  }
+
+  /* ── 읽어 볼 만한 글 ────────────────────────────────── */
+  function saveReads() {
+    writeJSON(STORE_KEYS.reads, state.reads);
+  }
+
+  function addRead(title, note) {
+    var clean = String(title || '').trim();
+    if (!clean) return false;
+    state.reads.unshift({
+      id: newId('rd'),
+      title: clean.slice(0, 80),
+      note: String(note || '').trim().slice(0, 240),
+      at: Date.now()
+    });
+    saveReads();
+    renderReads();
+    return true;
+  }
+
+  function removeRead(id) {
+    var before = state.reads.length;
+    state.reads = state.reads.filter(function (read) {
+      return String(read.id) !== String(id);
+    });
+    if (state.reads.length === before) return false;
+    saveReads();
+    renderReads();
+    return true;
+  }
+
+  function isLinkLike(text) {
+    return /^https?:\/\//i.test(String(text || '').trim());
+  }
+
+  function renderReads() {
+    var host = document.getElementById('readsList');
+    if (!host) return;
+    host.textContent = '';
+    state.reads.forEach(function (read) {
+      var li = document.createElement('li');
+      li.className = 'reads-item';
+
+      var main = document.createElement('div');
+      main.className = 'reads-main';
+      var title = document.createElement('span');
+      title.className = 'reads-title';
+      title.textContent = read.title;
+      title.title = read.title;
+      main.appendChild(title);
+
+      if (read.note) {
+        var note = document.createElement(isLinkLike(read.note) ? 'a' : 'span');
+        note.className = 'reads-note' + (isLinkLike(read.note) ? ' is-link' : '');
+        note.textContent = read.note;
+        note.title = read.note;
+        if (isLinkLike(read.note)) {
+          note.setAttribute('href', read.note);
+          note.setAttribute('target', '_blank');
+          note.setAttribute('rel', 'noopener noreferrer');
+        }
+        main.appendChild(note);
+      }
+
+      li.appendChild(main);
+      li.appendChild(makeIconButton('글 삭제: ' + read.title, '\u00D7', function () {
+        removeRead(read.id);
+      }));
+      host.appendChild(li);
+    });
+
+    var empty = document.getElementById('readsEmpty');
+    if (empty) empty.hidden = state.reads.length > 0;
+    host.hidden = state.reads.length === 0;
+    var count = document.getElementById('readsCount');
+    if (count) count.textContent = state.reads.length + '개';
+  }
+
   function renderQuestSummary() {
-    var stars = Math.max(questOf(state.missions).done, todayMissionTitles().length) * MISSION_STARS;
+    var stars = totalStars();
     var cleared = 0;
     QUEST_PREFIXES.forEach(function (prefix) {
       var q = questOf(questItems(prefix));
@@ -6016,51 +6053,31 @@
   /* ── 전체 그리기 ────────────────────────────────────── */
   function render() {
     renderDate();
-    renderDadStatus();
     renderOffDays();
     renderEvents();
     renderTodos();
     renderMissions();
+    renderReads();
     var modal = document.getElementById('historyModal');
     if (modal && !modal.hidden) renderHistory();
   }
-
   /* ── 이벤트 연결 ────────────────────────────────────── */
-  Array.prototype.forEach.call(document.querySelectorAll('[data-status]'), function (btn) {
-    btn.addEventListener('click', function () {
-      setDadStatus(btn.getAttribute('data-status'));
-    });
-  });
 
   document.getElementById('historyBtn').addEventListener('click', openHistory);
   document.getElementById('historyClose').addEventListener('click', closeHistory);
   document.getElementById('historyBackdrop').addEventListener('click', closeHistory);
 
-  /* 날씨 동네 바꾸기 (머리글의 날씨를 누르면 열립니다) */
-  (function wireWeatherUI() {
-    var btn = document.getElementById('weatherBtn');
-    var pop = document.getElementById('wxPop');
-    var geo = document.getElementById('wxGeoBtn');
-    if (btn) {
-      btn.addEventListener('click', function (event) {
-        if (event && event.stopPropagation) event.stopPropagation();
-        if (pop && !pop.hidden) closeWeatherPop();
-        else openWeatherPop();
-      });
-    }
-    if (geo) geo.addEventListener('click', useGeoLocation);
-    document.addEventListener('click', function (event) {
-      if (!pop || pop.hidden) return;
-      var t = event && event.target;
-      if (t && ((pop.contains && pop.contains(t)) || (btn && btn.contains && btn.contains(t)))) return;
-      closeWeatherPop();
-    });
-    document.addEventListener('keydown', function (event) {
-      if (event && (event.key === 'Escape' || event.key === 'Esc')) closeWeatherPop();
-    });
-  })();
+  /* 🎁 별 선물 보기 */
+  var giftBtnEl = document.getElementById('giftBtn');
+  if (giftBtnEl) giftBtnEl.addEventListener('click', openGift);
+  var giftCloseEl = document.getElementById('giftClose');
+  if (giftCloseEl) giftCloseEl.addEventListener('click', closeGift);
+  var giftBackdropEl = document.getElementById('giftBackdrop');
+  if (giftBackdropEl) giftBackdropEl.addEventListener('click', closeGift);
+
   document.addEventListener('keydown', function (event) {
     if (event && (event.key === 'Escape' || event.key === 'Esc')) closeHistory();
+    if (event && (event.key === 'Escape' || event.key === 'Esc')) closeGift();
   });
 
   document.getElementById('calPrev').addEventListener('click', function () { shiftCalendar(-1); });
@@ -6081,6 +6098,18 @@
 
   document.getElementById('offdayDate').addEventListener('input', function () {
     showOffdayHint('');
+  });
+
+  /* 📖 읽어 볼 만한 글 적어 두기 */
+  document.getElementById('readsForm').addEventListener('submit', function (event) {
+    event.preventDefault();
+    var titleInput = document.getElementById('readsTitleInput');
+    var noteInput = document.getElementById('readsNoteInput');
+    if (addRead(titleInput.value, noteInput.value)) {
+      titleInput.value = '';
+      noteInput.value = '';
+      titleInput.focus();
+    }
   });
 
   document.getElementById('eventForm').addEventListener('submit', function (event) {
@@ -6153,17 +6182,6 @@
   cleanupDoneItems();
   ensureWeekdayMission();
   ensureMonthlyMomTodo();
-
-  /* 이 기기에 저장해 둔 날씨 동네로 바로 그리고, 실제 값을 받아 옵니다 */
-  loadWeather();
-  renderWeather();
-  if (typeof fetch === 'function') {
-    fetchWeather(false);
-    weather.timer = setInterval(function () { fetchWeather(false); }, WEATHER_TTL);
-    document.addEventListener('visibilitychange', function () {
-      if (!document.hidden) fetchWeather(false);
-    });
-  }
 
   /* 다른 기기와 실시간으로 맞추기 시작 */
   startSync();
