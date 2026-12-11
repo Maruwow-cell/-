@@ -129,7 +129,28 @@
     font-family:var(--kr);font-size:14px;padding:6px 9px;border:2px solid #C6DFF7;
     border-radius:12px;background:#FBFDFF;color:var(--ink)
   }
-  .dayrow .wc{font-size:12px;color:#6B5946;margin-left:auto;font-weight:700}
+  /* ── 실시간 단어·문장 수 배지 ── */
+  .statusrow{display:flex;align-items:flex-start;gap:10px;margin-top:10px;flex-wrap:wrap}
+  .statusrow .status{margin:0;flex:1 1 170px;min-width:0}
+  .wc{
+    display:inline-flex;align-items:center;gap:7px;flex:0 0 auto;
+    padding:8px 15px 8px 13px;border-radius:999px;white-space:nowrap;
+    font-family:var(--kr);font-size:16px;font-weight:900;color:#0E4A3B;letter-spacing:-.3px;
+    background:linear-gradient(135deg,#D6F8E6 0%,#DFF2FE 55%,#EAE5FF 100%);
+    border:2.5px solid #45BE93;
+    box-shadow:0 3px 0 rgba(28,122,85,.20), inset 0 0 0 2.5px #FFFFFF;
+    transition:transform .12s ease;
+  }
+  .wc::before{content:"📝";font-size:15px;line-height:1;transform:translateY(-1px)}
+  .wc b{font-family:var(--eng);font-size:19px;font-weight:900;color:#0B6B4E;line-height:1}
+  .wc b.sc{color:#1B5C93}
+  .wc .wcdot{color:#7C9A8E;font-weight:900}
+  @keyframes wcpop{0%{transform:scale(1)}40%{transform:scale(1.08)}100%{transform:scale(1)}}
+  .wc.pop{animation:wcpop .3s ease}
+  @media(max-width:430px){
+    .wc{padding:7px 14px 7px 12px}
+  }
+  @media(prefers-reduced-motion:reduce){.wc.pop{animation:none}}
 
   .miczone{display:flex;align-items:center;gap:14px;margin:6px 0 12px}
   .mic{
@@ -495,7 +516,6 @@
         <div class="dayrow">
           <label for="day">날짜</label>
           <input type="date" id="day">
-          <span class="wc" id="wordCount">0 단어</span>
         </div>
 
         <div class="miczone">
@@ -513,7 +533,10 @@
           <textarea id="ta" lang="en" spellcheck="false" autocapitalize="sentences" autocomplete="off" placeholder="Yesterday I went to school and ... (마이크로 말해도 되고, 직접 써도 돼요)"></textarea>
         </div>
 
-        <div class="status" id="status"></div>
+        <div class="statusrow">
+          <span class="wc" id="wordCount"><b>0</b> 단어 <span class="wcdot">·</span> <b class="sc">0</b> 문장</span>
+          <div class="status" id="status"></div>
+        </div>
 
         <div class="btnrow">
           <button class="primary" id="fixBtn">✨ 첨삭하기</button>
@@ -2015,10 +2038,27 @@ if (typeof module !== 'undefined' && module.exports) module.exports = DiaryEngin
     toast._t = setTimeout(function () { el.classList.remove('show'); }, 2200);
   }
 
-  /* ── 단어 수 ── */
+  /* ── 단어 수 · 문장 수 (입력·말하기·예시·다시 쓰기 때마다 바로 갱신) ── */
+  var lastWords = 0;
+  function countSentences(text) {
+    var s = String(text || '').replace(/\s+/g, ' ').trim();
+    if (!s) return 0;
+    var parts = s.split(/[.!?]+/), n = 0;
+    for (var i = 0; i < parts.length; i++) {
+      if (/[A-Za-z0-9']/.test(parts[i])) n++;
+    }
+    return n;
+  }
   function refreshCount() {
     var w = (ta.value.match(/[A-Za-z']+/g) || []).length;
-    wordCount.textContent = w + ' 단어';
+    var s = countSentences(ta.value);
+    wordCount.innerHTML = '<b>' + w + '</b> 단어 <span class="wcdot">·</span> <b class="sc">' + s + '</b> 문장';
+    if (w > lastWords) {                 // 단어가 하나 늘 때마다 살짝 통통 — 성취감
+      wordCount.classList.remove('pop');
+      void wordCount.offsetWidth;
+      wordCount.classList.add('pop');
+    }
+    lastWords = w;
   }
 
   /* ══════════ 음성 받아쓰기 ══════════
