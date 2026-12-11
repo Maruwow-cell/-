@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#fff7e8">
 <!-- 배포할 때 publish-to-pages.sh 가 이 값을 판본 표시로 바꿔 넣습니다 (새 판본 자동 새로고침용). -->
-<meta name="board-build" content="237eb8f22578">
+<meta name="board-build" content="cd536438a483">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="용우네 대시보드">
 <title>용우네 대시보드</title>
@@ -307,6 +307,15 @@
   body[data-skin]:not([data-skin="default"]) .card .mcal-day.is-selected { background: rgba(255, 195, 213, .6); }
   body[data-skin]:not([data-skin="default"]) .card .cal-day.is-off { background: rgba(79, 184, 148, .62); }
   body[data-skin]:not([data-skin="default"]) .card .study-day.is-today { background: rgba(255, 246, 222, .58); }
+  /* 공부 달력: 기록 있는 날·글씨가 유리에 묻히지 않게 */
+  body[data-skin]:not([data-skin="default"]) .card .study-day.is-pad { background: transparent; }
+  body[data-skin]:not([data-skin="default"]) .card .study-day.has-items { background: rgba(255, 245, 214, .78); border-color: rgba(255, 204, 128, .9); }
+  body[data-skin]:not([data-skin="default"]) .card .study-day.is-today { background: rgba(255, 238, 196, .88); }
+  body[data-skin]:not([data-skin="default"]) .card .study-day-num { color: #45351f; }
+  body[data-skin]:not([data-skin="default"]) .card .study-day.sun .study-day-num { color: #bf5c78; }
+  body[data-skin]:not([data-skin="default"]) .card .study-day.sat .study-day-num { color: #5285c2; }
+  body[data-skin]:not([data-skin="default"]) .card .study-cal-week { color: #6d5f4c; }
+  body[data-skin]:not([data-skin="default"]) .card .study-cal-month { color: #5e3d1f; }
   body[data-skin]:not([data-skin="default"]) .card .mcal-day:hover,
   body[data-skin]:not([data-skin="default"]) .card .cal-day:hover { background: rgba(255, 233, 240, .62); }
 
@@ -1124,14 +1133,28 @@
   /* ── 이번 주 용우 공부 기록 (월~일 · 주가 바뀌면 새로) ── */
   .card.study { gap: 4px; }
 
-  /* ── 읽어 볼 만한 글 ─────────────────────────────── */
+  /* ── ✏️ 낙서장 (크게 쓰는 메모판) ─────────────────── */
   .card.reads { gap: 4px; }
   .card.reads .card-hint { display: none; }
-  .card.reads .add-form.reads-form { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; grid-template-rows: auto; gap: 3px; align-items: stretch; flex: none; }
-  .card.reads .reads-form input { min-height: 0; height: 24px; padding: 0 8px; border-radius: 7px; font-size: 10.5px; }
-  .card.reads .reads-form .btn { min-height: 0; height: auto; padding: 0 9px; font-size: 10.5px; border-radius: 7px; }
-  .reads-form #readsTextInput { grid-column: 1 / 2; grid-row: 1; }
-  .reads-form .btn { grid-column: 3 / 4; grid-row: 1; align-self: stretch; }
+  .card.reads .add-form.reads-form { display: flex; flex-direction: column; flex-wrap: nowrap; gap: 4px; flex: 1 1 auto; min-height: 0; max-height: 58%; }
+  .card.reads .reads-form textarea {
+    display: block; width: 100%; flex: 1 1 auto; min-height: 96px;
+    padding: 7px 9px; border: 1px solid #e9ddc7; border-radius: 9px;
+    background: #fff; color: #4b361f;
+    font: inherit; font-size: 11px; font-weight: 700; line-height: 1.45;
+    resize: none; overflow-y: auto;
+  }
+  .card.reads .reads-form textarea:focus {
+    outline: none; border-color: #ffc65c; background: #fffdf7;
+    box-shadow: 0 0 0 2px rgba(255, 208, 94, .3);
+  }
+  .reads-form-bar { display: flex; align-items: center; justify-content: flex-end; gap: 4px; flex: none; }
+  .reads-form-bar .btn, .card.reads .reads-form .btn { flex: none; }
+  .card.reads .reads-form .btn {
+    min-height: 24px; height: auto; padding: 0 12px; font-size: 10.5px; border-radius: 7px;
+    background: linear-gradient(180deg, #ffdb84, #f7b02f); color: #4d3305;
+  }
+  .reads-form-bar .mic-btn { width: 28px; height: 24px; min-height: 24px; grid-column: auto; grid-row: auto; }
   /* 마이크로 말해서 적기 (한국어 음성인식) */
   .mic-btn {
     grid-column: 2 / 3; grid-row: 1; width: 26px; min-height: 24px;
@@ -1156,12 +1179,12 @@
     font: inherit; font-size: 9.5px; font-weight: 900; color: #7b6142; cursor: pointer; white-space: nowrap;
   }
   .reads-log-btn:hover { background: #fff7e8; border-color: #ffd08a; }
-  .reads-list { margin: 2px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 3px; overflow-y: auto; min-height: 0; flex: 1 1 auto; }
+  .reads-list { margin: 2px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 3px; overflow-y: auto; min-height: 0; flex: 0 1 auto; max-height: 46%; }
   .reads-item { display: flex; align-items: flex-start; gap: 4px; padding: 3px 5px; border: 1px solid #f1ebdf; border-radius: 8px; background: #fffdfa; }
   .reads-check { flex: none; display: inline-flex; align-items: center; margin-top: 2px; cursor: pointer; }
   .reads-check input { width: 13px; height: 13px; margin: 0; accent-color: #4f9d6b; cursor: pointer; }
   .reads-main { min-width: 0; flex: 1 1 auto; }
-  .reads-text { display: block; font-size: 10.5px; font-weight: 800; color: #4a4032; line-height: 1.35; word-break: break-all; text-decoration: none; }
+  .reads-text { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; white-space: pre-wrap; font-size: 10.5px; font-weight: 800; color: #4a4032; line-height: 1.35; word-break: break-word; text-decoration: none; }
   .reads-text.is-link { color: #4a86c8; text-decoration: underline; }
   .reads-item.is-read { background: #f7f6f2; border-color: #eee9df; }
   .reads-item.is-read .reads-text { color: #9a938a; text-decoration: line-through; }
@@ -1173,7 +1196,7 @@
     background: rgba(247, 245, 239, .82); border-color: rgba(255, 255, 255, .9);
   }
 
-  /* 📚 읽은 글 누적 기록 (모달 안) */
+  /* 📚 메모 누적 기록 (모달 안) */
   .readlog-day {
     margin: 11px 0 4px; padding: 0 2px; font-size: 11px; font-weight: 900; color: #8a6a45; flex: none;
   }
@@ -1187,55 +1210,68 @@
   .readlog-mark { flex: none; color: #4f9d6b; font-weight: 900; }
   .reads-item .icon-btn { width: 16px; height: 16px; font-size: 11px; margin-top: 1px; opacity: .62; }
   .reads-item .icon-btn:hover { opacity: 1; }
+  /* ── 🤍 용우 공부 기록 — 달력형 (날짜를 누르면 그날 기록을 고칩니다) ── */
   .card.study .card-head { margin-bottom: 0; }
+  .study-cal { display: flex; flex-direction: column; gap: 4px; flex: 1 1 auto; min-height: 0; }
+  .study-cal-bar { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex: none; }
+  .study-cal-month {
+    font-size: 12px; font-weight: 900; color: #7a5231;
+    font-variant-numeric: tabular-nums; white-space: nowrap;
+  }
+  .study-cal-nav {
+    display: grid; place-items: center; width: 26px; height: 24px; flex: none;
+    border: 1px solid #f0e6d4; border-radius: 8px; background: #fff;
+    color: #7a5231; font: inherit; font-size: 15px; font-weight: 900; line-height: 1; cursor: pointer;
+  }
+  .study-cal-nav:hover { background: #fff7e8; border-color: #ffe0ac; }
+  .study-cal-week {
+    display: grid; grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 4px; flex: none; text-align: center;
+    font-size: 9.5px; font-weight: 850; color: var(--ink-faint); line-height: 1.2;
+  }
+  .study-cal-week span:first-child { color: #dd8a9f; }
+  .study-cal-week span:last-child { color: #7ba7d9; }
   .study-week {
     display: grid;
     grid-template-columns: repeat(7, minmax(0, 1fr));
-    gap: 6px;
+    grid-auto-rows: minmax(0, 1fr);
+    gap: 4px;
     flex: 1 1 auto;
     min-height: 0;
   }
   .study-day {
+    position: relative;
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
     min-height: 0;
-    padding: 4px 6px 5px;
+    padding: 1px;
     border: 1px solid #f1ebdf;
-    border-radius: 11px;
+    border-radius: 9px;
     background: #fffdfa;
+    font: inherit;
+    color: #6b4526;
+    cursor: pointer;
     overflow: hidden;
   }
+  .study-day:hover { background: #fff7e8; border-color: #ffd08a; }
+  .study-day.has-items { background: #fffaf0; border-color: #ffe7b6; }
   .study-day.is-today { border-color: #ffd08a; background: #fffaf0; box-shadow: inset 0 0 0 1px #ffe6b4; }
-  .study-day.is-future { opacity: .5; }
-  .study-day-head {
-    display: flex;
-    align-items: baseline;
-    gap: 4px;
-    font-size: 10px;
-    font-weight: 900;
-    letter-spacing: -.01em;
-    color: #a1927b;
+  .study-day.is-future { opacity: .55; }
+  .study-day.is-pad { border-color: transparent; background: transparent; box-shadow: none; cursor: default; }
+  .study-day.is-pad:hover { background: transparent; border-color: transparent; }
+  .study-day.sun .study-day-num { color: #d97d95; }
+  .study-day.sat .study-day-num { color: #6f9fd8; }
+  .study-day-num { font-size: 11px; font-weight: 900; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .study-day.is-today .study-day-num { color: #c8831a; }
+  .study-day-badge {
+    min-width: 14px; padding: 0 3px; border-radius: 999px;
+    background: #ffe9b0; color: #8a6a2a;
+    font-size: 8.5px; font-weight: 900; line-height: 1.35; text-align: center;
   }
-  .study-day-head b { font-size: 12px; color: #6b4526; }
-  .study-day.is-today .study-day-head b { color: #c8831a; }
-  .study-items { display: flex; flex-wrap: wrap; gap: 2px; align-content: flex-start; overflow: hidden; max-height: 58px; }
-  .study-item {
-    max-width: 100%;
-    padding: 1px 6px;
-    border-radius: 7px;
-    border: 1px solid #ffe7b6;
-    background: #fff6de;
-    color: #8a6a2a;
-    font-size: 9.5px;
-    font-weight: 800;
-    line-height: 1.35;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .study-item.is-more { border-color: #e7dfd0; background: #f3efe6; color: #8d8272; }
-  .study-none { font-size: 9.5px; font-weight: 700; color: #c6bcaa; }
+  .study-day.is-today .study-day-badge { background: #ffd98e; color: #7a5008; }
 
   .gift-btn {
     flex: none;
@@ -1386,14 +1422,79 @@
   .gift-chip-btn.is-primary:hover { background: linear-gradient(180deg, #ffdf8a, #ffc536); }
   .gift-edit-note { margin: 7px 0 0; font-size: 11px; font-weight: 800; color: #b3541e; flex: none; }
 
-  /* 좁은 화면: 주간 기록은 한 줄에 네 칸씩 */
+  /* ── 🗓️ 하루 공부 기록 고치기 (모달) ─────────────────── */
+  .study-day-panel { width: min(520px, 100%); }
+  .study-edit-list { display: flex; flex-direction: column; gap: 6px; }
+  .study-edit-row {
+    display: flex; align-items: center; gap: 6px; padding: 6px 8px;
+    border: 1px solid #f4ecdd; border-radius: 12px; background: #fff; flex: none;
+  }
+  .study-who {
+    flex: none; padding: 1px 7px; border: 1px solid #ffe3ac; border-radius: 999px;
+    background: #fff2d2; color: #9a6a12; font-size: 9.5px; font-weight: 900; white-space: nowrap;
+  }
+  .study-who.w-mission { border-color: #cfe2ff; background: #eaf2ff; color: #3f72b5; }
+  .study-who.w-study { border-color: #cdebd8; background: #eaf7ee; color: #3c8558; }
+  .study-edit-text {
+    flex: 1 1 auto; min-width: 0; font-size: 12px; font-weight: 800;
+    color: #4a4032; line-height: 1.35; word-break: break-word; white-space: pre-wrap;
+  }
+  .study-edit-input {
+    flex: 1 1 auto; min-width: 0; min-height: 30px; padding: 0 9px;
+    border: 1px solid #e8dcc6; border-radius: 9px; background: #fffdf7;
+    color: #4b361f; font: inherit; font-size: 12.5px; font-weight: 700;
+  }
+  .study-edit-input:focus {
+    outline: none; border-color: #ffc65c; background: #fff;
+    box-shadow: 0 0 0 2px rgba(255, 208, 94, .35);
+  }
+  .study-mini {
+    flex: none; height: 26px; padding: 0 9px; border: 1px solid #eadfc9; border-radius: 8px;
+    background: #fff; font: inherit; font-size: 10.5px; font-weight: 900; color: #7b6142; cursor: pointer;
+  }
+  .study-mini:hover { background: #fff8ea; }
+  .study-mini.is-del { border-color: #f3d9d9; color: #c25a5a; }
+  .study-mini.is-del:hover { background: #fff2f2; }
+  .study-mini.is-save { border-color: #f0bb45; background: linear-gradient(180deg, #ffe9a8, #ffce4f); color: #6d4a08; }
+  .study-day-empty {
+    margin: 0; padding: 10px; border: 1px dashed #f0e2c8; border-radius: 12px;
+    background: #fffdf7; font-size: 11.5px; font-weight: 800; color: #a99b86; text-align: center;
+  }
+  .study-add { display: flex; gap: 6px; margin-top: 10px; flex: none; }
+  .study-add input {
+    flex: 1 1 auto; min-width: 0; min-height: 34px; padding: 0 10px;
+    border: 1px solid #e8dcc6; border-radius: 10px; background: #fff;
+    color: #4b361f; font: inherit; font-size: 12.5px; font-weight: 700;
+  }
+  .study-add input:focus { outline: none; border-color: #ffc65c; box-shadow: 0 0 0 2px rgba(255, 208, 94, .3); }
+  .study-add .btn {
+    flex: none; min-height: 34px; padding: 0 13px; font-size: 11.5px; border-radius: 10px;
+    background: linear-gradient(180deg, #ffdb84, #f7b02f); color: #4d3305;
+    box-shadow: 0 4px 10px rgba(180, 130, 20, .22);
+  }
+  .study-add .btn:hover { filter: brightness(1.04); }
+  .study-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; flex: none; }
+  .study-chip {
+    padding: 4px 10px; border: 1px solid #ffe0ac; border-radius: 999px; background: #fff8ea;
+    font: inherit; font-size: 11px; font-weight: 900; color: #9a6a12; cursor: pointer;
+  }
+  .study-chip:hover { background: #fff2d4; border-color: #ffcb74; }
+  .study-foot-note { margin: 7px 0 0; font-size: 10px; font-weight: 700; color: var(--ink-faint); flex: none; }
+
+  /* 제목 앞 이모지 칩 (낙서장 ✏️) */
+  .icon-chip.is-emoji { display: grid; place-items: center; font-size: 12px; line-height: 1; }
+
+  /* 좁은 화면: 달력은 일곱 칸 그대로, 칸만 조금 크게 */
   @media (max-width: 719px) {
-    .study-week { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
-    .study-day { padding: 4px 5px 5px; }
-    .study-day-head { font-size: 9px; gap: 3px; }
-    .study-day-head b { font-size: 11px; }
-    .study-item { font-size: 9px; padding: 1px 5px; }
-    .study-none { font-size: 9px; }
+    .study-cal { gap: 6px; }
+    .study-cal-month { font-size: 13px; }
+    .study-cal-nav { width: 30px; height: 28px; font-size: 16px; border-radius: 9px; }
+    .study-cal-week { font-size: 9.5px; gap: 4px; }
+    .study-week { gap: 4px; grid-auto-rows: minmax(34px, 1fr); }
+    .study-day { border-radius: 9px; }
+    .study-day-num { font-size: 11px; }
+    .study-day-badge { min-width: 15px; padding: 0 4px; font-size: 9px; }
+    .card.reads .reads-form textarea { min-height: 124px; font-size: 12.5px; }
     .gift-btn { font-size: 9.5px; padding: 2px 8px; }
   }
 
@@ -2213,6 +2314,7 @@
     .card-head h2 { font-size: 13px; gap: 6px; }
     .icon-chip { width: 20px; height: 20px; border-radius: 6px; box-shadow: 0 1px 3px rgba(120, 104, 74, .08); }
     .icon-chip svg { width: 12px; height: 12px; }
+    .icon-chip.is-emoji { font-size: 10px; }
     .count { padding: 2px 6px; font-size: 9px; }
     .evo-label { padding: 2px 8px; font-size: 12px; }
     .card-hint { margin: 0 0 3px; font-size: 9.5px; line-height: 1.3; }
@@ -2376,48 +2478,37 @@
 
     .page-foot { display: none; }
 
-    /* 이번 주 용우 공부 기록 — 요일별 한 줄씩 (월 → 일) */
+    /* 용우 공부 기록 — 달력 한 판 (날짜를 누르면 그날 기록 고치기) */
     .card.study { gap: 3px; }
     .card.study .card-head { margin: 0 0 1px; gap: 2px 6px; row-gap: 2px; }
     .card.study .card-head h2 { font-size: 12px; }
     .card.study .gift-btn { padding: 1px 7px; gap: 4px; font-size: 9.5px; }
     .card.study .star-chip { padding: 1px 5px; font-size: 9px; }
     .card.study .count { padding: 1px 5px; font-size: 9px; }
-    .study-week { display: flex; flex-direction: column; gap: 3px; flex: 1 1 auto; min-height: 0; }
-    .study-day {
-      flex: 1 1 0;
-      flex-direction: row;
-      align-items: flex-start;
-      gap: 7px;
-      padding: 3px 8px;
-      border-radius: 9px;
-      min-height: 0;
-    }
-    .study-day-head { flex: none; width: 46px; gap: 3px; font-size: 10px; line-height: 1.5; }
-    .study-day-head b { font-size: 12px; }
-    .study-day-head span { font-size: 9.5px; }
-    .study-items {
-      flex-direction: row;
-      flex-wrap: wrap;
-      align-content: flex-start;
-      gap: 3px;
-      max-height: none;
-      flex: 1 1 auto;
-      min-width: 0;
-      overflow: hidden;
-    }
-    .study-item { padding: 0 7px; font-size: 9.5px; line-height: 1.5; border-radius: 7px; flex: none; }
-    .study-none { font-size: 9.5px; line-height: 1.5; }
+    .study-cal { gap: 2px; }
+    .study-cal-month { font-size: 10.5px; }
+    .study-cal-nav { width: 20px; height: 18px; font-size: 12px; border-radius: 6px; }
+    .study-cal-week { font-size: 8px; gap: 3px; }
+    .study-week { gap: 3px; }
+    .study-day { border-radius: 7px; }
+    .study-day-num { font-size: 9.5px; }
+    .study-day-badge { min-width: 12px; padding: 0 2px; font-size: 7.5px; }
 
-    /* 읽어 볼 만한 글 — 단락 폭에 맞춘 입력줄 + 목록 */
-    .card.reads { gap: 2px; }
+    /* 낙서장 — 크게 쓰는 칸 + 그 아래 목록 */
+    .card.reads { gap: 3px; }
     .card.reads .card-head { margin: 0; }
     .card.reads .card-head h2 { font-size: 11.5px; }
-    .card.reads .reads-form { gap: 2px; margin: 0; }
-    .card.reads .reads-form input { height: 19px; font-size: 10px; border-radius: 6px; }
-    .card.reads .reads-form .btn { padding: 0 8px; font-size: 9.5px; border-radius: 6px; }
+    .card.reads .reads-form { gap: 3px; margin: 0; }
+    .card.reads .reads-form textarea {
+      min-height: 84px; height: auto; flex: 1 1 auto;
+      padding: 5px 7px; font-size: 10px; line-height: 1.4; border-radius: 7px;
+    }
+    .card.reads .reads-form .btn { min-height: 19px; padding: 0 9px; font-size: 9.5px; border-radius: 6px; }
+    .reads-form-bar { gap: 3px; }
+    .reads-form-bar .mic-btn { width: 22px; height: 19px; min-height: 19px; font-size: 10px; border-radius: 6px; }
     .card.reads .reads-list { margin-top: 1px; gap: 2px; }
     .card.reads .reads-item { padding: 1px 4px; border-radius: 6px; }
+    .card.reads .reads-text { font-size: 9.5px; -webkit-line-clamp: 3; }
     .card.reads .reads-title { font-size: 9.5px; }
     .card.reads .reads-note { font-size: 8px; }
     .card.reads .reads-item .icon-btn { width: 14px; height: 14px; font-size: 10px; }
@@ -2458,14 +2549,15 @@
 
   /* 아이패드 가로라도 높이가 낮으면(사파리 툴바 등) 더 조인다 */  @media (min-width: 960px) and (max-height: 700px) {
     .card.study, .card.reads { padding: 4px 8px 5px; }
-    .study-day { padding: 2px 4px 3px; gap: 1px; }
-    .study-day-head { font-size: 8.5px; }
-    .study-day-head b { font-size: 10px; }
-    .study-items { max-height: 15px; gap: 1px; }
-    .study-item { font-size: 8px; padding: 0 4px; line-height: 1.3; }
-    .study-none { font-size: 8px; }
+    .study-cal-month { font-size: 9.5px; }
+    .study-cal-nav { width: 17px; height: 16px; font-size: 10px; border-radius: 5px; }
+    .study-cal-week { font-size: 7px; gap: 2px; }
+    .study-week { gap: 2px; }
+    .study-day { border-radius: 5px; }
+    .study-day-num { font-size: 8.5px; }
+    .study-day-badge { min-width: 10px; padding: 0 2px; font-size: 6.8px; }
     .gift-btn { font-size: 9px; padding: 1px 6px; }
-    .card.reads .reads-form input { height: 19px; font-size: 10px; }
+    .card.reads .reads-form textarea { min-height: 66px; font-size: 9.5px; }
     .card.reads .empty { display: none; }
     .card.reads .reads-list { margin-top: 1px; }
     .card.reads .reads-item { padding: 2px 4px; }
@@ -2537,7 +2629,7 @@
     .diary-btn { height: 12px; padding: 0 5px; font-size: 8px; gap: 2px; }
     .col-yongwoo, .col-study, .col-family { grid-template-rows: none; }
     .card.todo .todo-list, .card.mission .todo-list { max-height: 72px; }
-    .col-study .card.study .study-week { max-height: 128px; }
+    .col-study .card.study .study-cal { max-height: 148px; }
     .col-family .card.schedule .mcal-grid,
     .col-family .card.offdays .cal-grid { min-height: 96px; }
 
@@ -2546,6 +2638,7 @@
     .card-head h2 { font-size: 10px; gap: 4px; }
     .icon-chip { width: 14px; height: 14px; border-radius: 4px; }
     .icon-chip svg { width: 9px; height: 9px; }
+    .icon-chip.is-emoji { font-size: 8px; }
     .count { padding: 0 4px; font-size: 7.5px; }
     .evo-label { padding: 1px 5px; font-size: 8.5px; }
 
@@ -2593,18 +2686,19 @@
     .card.reads .card-head h2 { font-size: 9.5px; }
     .card.study .gift-btn { padding: 0 4px; font-size: 8px; }
     .card.study .count { font-size: 7.5px; }
-    /* 낮은 화면에서는 요일 칸을 4×2 격자로 접는다 */
-    .study-week { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 2px; }
-    .study-day { flex-direction: column; gap: 1px; padding: 1px 3px; border-radius: 5px; }
-    .study-day-head { width: auto; font-size: 6.5px; gap: 1px; }
-    .study-day-head b { font-size: 7.5px; }
-    .study-day-head span { display: none; }
-    .study-items { max-height: none; gap: 0; overflow: hidden; flex-direction: column; flex-wrap: nowrap; }
-    .study-item { padding: 0 2px; font-size: 6.5px; line-height: 1.3; border-radius: 3px; }
-    .study-none { font-size: 6.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .card.reads .reads-form { gap: 1px; }
-    .card.reads .reads-form input { height: 17px; font-size: 9px; border-radius: 5px; }
-    .card.reads .reads-form .btn { padding: 0 6px; font-size: 8.5px; border-radius: 5px; flex: 0 0 auto; }
+    /* 낮은 화면에서도 달력은 일곱 칸 그대로 */
+    .study-cal { gap: 1px; }
+    .study-cal-month { font-size: 8px; }
+    .study-cal-nav { width: 13px; height: 13px; font-size: 9px; border-radius: 4px; }
+    .study-cal-week { font-size: 6px; gap: 2px; }
+    .study-week { gap: 2px; grid-auto-rows: minmax(12px, 1fr); }
+    .study-day { border-radius: 4px; padding: 0; gap: 0; }
+    .study-day-num { font-size: 7.5px; line-height: 1.1; }
+    .study-day-badge { min-width: 8px; padding: 0 1px; font-size: 6px; line-height: 1.3; }
+    .card.reads .reads-form { gap: 2px; }
+    .card.reads .reads-form textarea { min-height: 54px; padding: 3px 5px; font-size: 9px; line-height: 1.35; border-radius: 5px; }
+    .card.reads .reads-form .btn { min-height: 17px; padding: 0 6px; font-size: 8.5px; border-radius: 5px; flex: 0 0 auto; }
+    .reads-form-bar .mic-btn { width: 19px; height: 17px; min-height: 17px; font-size: 9px; border-radius: 5px; }
     .card.reads .reads-list { gap: 1px; }
     .card.reads .reads-item { padding: 0 3px; border-radius: 5px; }
     .card.reads .reads-title { font-size: 8.5px; }
@@ -3131,45 +3225,57 @@
       </section>
     </div>
 
-    <!-- ══ 2단 · 공부 기록 + 읽어 볼 만한 글 ═══════════════ -->
+    <!-- ══ 2단 · 공부 기록 + 낙서장 ══════════════════════ -->
     <div class="col col-study">
       <div class="col-head"><p class="col-label">공부 기록</p></div>
 
-      <!-- 이번 주 용우 공부 기록 (월~일 · 주가 바뀌면 새로 시작) -->
+      <!-- 용우 공부 기록 (달력형 · 날짜를 누르면 그날 기록을 고칩니다) -->
       <section class="card study" id="studyCard" aria-labelledby="studyTitle">
         <div class="card-head">
           <h2 id="studyTitle">
-            <span class="icon-chip"><svg aria-hidden="true"><use href="#icon-book"></use></svg></span>
-            이번 주 용우 공부 기록
+            <span class="icon-chip"><svg aria-hidden="true"><use href="#icon-calendar"></use></svg></span>
+            용우 공부 기록
           </h2>
           <span class="star-chip" id="studyStars">⭐ 0</span>
-          <span class="count" id="studyCount" aria-live="polite">이번 주 0일</span>
+          <span class="count" id="studyCount" aria-live="polite">이번 달 0일</span>
           <button class="gift-btn" id="giftBtn" type="button" title="별 50개를 모으면 선물이 기다리고 있어요" aria-label="별 50개 모으면 선물">
             <span aria-hidden="true">🎁</span> <span class="gift-label">별 50개 모으면 선물!</span>
             <b id="giftProgress">0/50</b>
           </button>
         </div>
-        <div class="study-week" id="studyWeek" role="list" aria-label="이번 주 요일별 공부 기록"></div>
+        <div class="study-cal">
+          <div class="study-cal-bar">
+            <button class="study-cal-nav" id="studyPrev" type="button" aria-label="이전 달">‹</button>
+            <span class="study-cal-month" id="studyMonthLabel" aria-live="polite"></span>
+            <button class="study-cal-nav" id="studyNext" type="button" aria-label="다음 달">›</button>
+          </div>
+          <div class="study-cal-week" aria-hidden="true">
+            <span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
+          </div>
+          <div class="study-week" id="studyWeek" role="group" aria-label="용우 공부 기록 달력 — 날짜를 누르면 그날 기록을 고칩니다"></div>
+        </div>
       </section>
 
-      <!-- 읽어 볼 만한 글 (직접 적어 두고 기기끼리 함께 봐요) -->
+      <!-- ✏️ 낙서장 (크게 쓰는 메모판 · 적어 둔 것은 기기끼리 함께 봐요) -->
       <section class="card reads" id="readsCard" aria-labelledby="readsTitle">
         <div class="card-head">
           <h2 id="readsTitle">
-            <span class="icon-chip"><svg aria-hidden="true"><use href="#icon-book"></use></svg></span>
-            읽어 볼 만한 글
+            <span class="icon-chip is-emoji" aria-hidden="true">✏️</span>
+            낙서장
           </h2>
-          <button class="reads-log-btn" id="readLogBtn" type="button" title="읽은 글 누적 기록 보기" aria-label="읽은 글 누적 기록 보기"><span aria-hidden="true">📚</span> 누적 기록</button>
+          <button class="reads-log-btn" id="readLogBtn" type="button" title="메모 누적 기록 보기" aria-label="메모 누적 기록 보기"><span aria-hidden="true">📚</span> 누적 기록</button>
           <span class="count" id="readsCount">0개</span>
         </div>
         <form class="add-form flush reads-form" id="readsForm" autocomplete="off">
-          <label class="sr-only" for="readsTextInput">읽어 볼 글</label>
-          <input type="text" id="readsTextInput" name="readsTextInput" placeholder="읽어 볼 글·링크를 적어 두세요" maxlength="240">
-          <button class="mic-btn" id="readsMicBtn" type="button" title="마이크로 말해서 적기" aria-label="마이크로 말해서 적기" aria-pressed="false"><span aria-hidden="true">🎤</span></button>
-          <button class="btn btn-primary" type="submit">추가</button>
+          <label class="sr-only" for="readsTextInput">낙서장에 적을 글</label>
+          <textarea id="readsTextInput" name="readsTextInput" rows="4" maxlength="500" placeholder="오늘 있었던 일, 메모, 읽어 볼 글을 편하게 적어 두세요"></textarea>
+          <div class="reads-form-bar">
+            <button class="mic-btn" id="readsMicBtn" type="button" title="마이크로 말해서 적기" aria-label="마이크로 말해서 적기" aria-pressed="false"><span aria-hidden="true">🎤</span></button>
+            <button class="btn btn-primary" type="submit">담기</button>
+          </div>
         </form>
         <ul class="reads-list" id="readsList"></ul>
-        <p class="empty" id="readsEmpty" hidden>아직 적어 둔 글이 없어요. 읽어 볼 글을 적어 두세요.</p>
+        <p class="empty" id="readsEmpty" hidden>아직 적어 둔 게 없어요. 위 칸에 편하게 적어 보세요.</p>
       </section>
     </div>
 
@@ -3445,17 +3551,44 @@
   </div>
 </div>
 
-<!-- ══ 📚 읽은 글 누적 기록 (모달) ═══════════════════════ -->
+<!-- ══ 🗓️ 하루 공부 기록 고치기 (모달) ═══════════════════════ -->
+<div class="history-modal" id="studyDayModal" hidden>
+  <div class="history-backdrop" id="studyDayBackdrop"></div>
+  <div class="history-panel study-day-panel" role="dialog" aria-modal="true" aria-labelledby="studyDayTitle">
+    <div class="history-head">
+      <h2 id="studyDayTitle">공부 기록</h2>
+      <p class="history-sub" id="studyDaySub">줄마다 고치거나 지울 수 있어요.</p>
+      <button class="history-close" id="studyDayClose" type="button" aria-label="공부 기록 고치기 닫기">×</button>
+    </div>
+    <div class="history-body" id="studyDayBody"></div>
+    <form class="study-add" id="studyDayForm" autocomplete="off">
+      <label class="sr-only" for="studyDayInput">공부 기록 추가</label>
+      <input type="text" id="studyDayInput" name="studyDayInput" maxlength="80" placeholder="공부 기록 추가 (예: 수학 숙제)">
+      <button class="btn btn-primary" type="submit">추가</button>
+    </form>
+    <div class="study-chips" id="studyDayChips">
+      <button class="study-chip" type="button" data-study="타자연습">타자연습</button>
+      <button class="study-chip" type="button" data-study="영어일기">영어일기</button>
+      <button class="study-chip" type="button" data-study="수학">수학</button>
+      <button class="study-chip" type="button" data-study="독서">독서</button>
+      <button class="study-chip" type="button" data-study="수영">수영</button>
+      <button class="study-chip" type="button" data-study="태권도">태권도</button>
+    </div>
+    <p class="study-foot-note">여기서 고친 기록은 달력·별·달성 기록에 바로 반영되고, 다른 기기에도 함께 보여요.</p>
+  </div>
+</div>
+
+<!-- ══ 📚 메모 누적 기록 (모달) ═══════════════════════ -->
 <div class="history-modal" id="readLogModal" hidden>
   <div class="history-backdrop" id="readLogBackdrop"></div>
   <div class="history-panel" role="dialog" aria-modal="true" aria-labelledby="readLogTitle">
     <div class="history-head">
-      <h2 id="readLogTitle">📚 읽은 글 누적 기록</h2>
-      <p class="history-sub" id="readLogSub">읽음 체크한 글이 날짜별로 차곡차곡 쌓입니다.</p>
-      <button class="history-close" id="readLogClose" type="button" aria-label="읽은 글 기록 닫기">×</button>
+      <h2 id="readLogTitle">📚 메모 누적 기록</h2>
+      <p class="history-sub" id="readLogSub">확인 표시한 메모가 날짜별로 차곡차곡 쌓입니다.</p>
+      <button class="history-close" id="readLogClose" type="button" aria-label="메모 기록 닫기">×</button>
     </div>
     <div class="history-body" id="readLogBody"></div>
-    <p class="history-empty" id="readLogEmpty" hidden>아직 읽은 글이 없어요. 읽은 글에 체크해 보세요!</p>
+    <p class="history-empty" id="readLogEmpty" hidden>아직 쌓인 메모가 없어요. 낙서장에서 확인 표시를 해 보세요!</p>
   </div>
 </div>
 
@@ -3561,12 +3694,16 @@
     { key: 'dad', name: '아빠' }
   ];
 
-  /* 읽어 볼 만한 글 — 한 칸에 적는 본문 길이, 누적 기록은 300개까지 */
-  var READ_TEXT_MAX = 240;
+  /* 낙서장 — 한 칸에 적는 글 길이, 누적 기록은 300개까지 */
+  var READ_TEXT_MAX = 500;
   var READ_LOG_MAX = 300;
 
   /* 퀘스트·진화가 붙는 체크리스트 4칸 */
   var QUEST_PREFIXES = ['mission', 'yongwoo', 'mom', 'dad'];
+
+  /* 공부 기록 달력에서 직접 적는 칸 — 달성 기록(questLog) 하루 안에 'study' 목록으로 남습니다 */
+  var STUDY_PREFIX = 'study';
+  var STUDY_LOG_PREFIXES = QUEST_PREFIXES.concat([STUDY_PREFIX]);
 
   var DAD_STATUS = ['일', '집', '도크'];
 
@@ -4828,7 +4965,7 @@
       var day = raw[date];
       if (!day || typeof day !== 'object' || Array.isArray(day)) return;
       var clean = {};
-      QUEST_PREFIXES.forEach(function (prefix) {
+      STUDY_LOG_PREFIXES.forEach(function (prefix) {
         if (!Array.isArray(day[prefix])) return;
         var titles = [];
         day[prefix].forEach(function (title) {
@@ -4837,11 +4974,16 @@
         });
         if (titles.length) clean[prefix] = titles;
       });
+      /* 공부 기록을 마지막으로 고친 시각 — 기기끼리 합칠 때 지운 항목이 되살아나지 않게 */
+      if (Object.keys(clean).length && typeof day.studyAt === 'number' && day.studyAt > 0) {
+        clean.studyAt = day.studyAt;
+      }
       if (Object.keys(clean).length) out[date] = clean;
     });
     return pruneQuestLog(out);
   }
 
+  /* 기록 합치기 — 퀘스트 칸은 합집합, '공부 기록(study)' 칸은 더 나중에 고친 쪽을 통째로 씁니다. */
   function mergeQuestLog(a, b) {
     var out = {};
     [a, b].forEach(function (src) {
@@ -4862,6 +5004,43 @@
         });
       });
     });
+
+    /* 직접 적은 공부 기록: 고친 시각이 더 새것인 쪽을 그대로 씁니다 (지운 것이 되살지 않게) */
+    var dates = {};
+    [a, b].forEach(function (src) {
+      if (!src || typeof src !== 'object' || Array.isArray(src)) return;
+      Object.keys(src).forEach(function (date) { dates[date] = true; });
+    });
+    Object.keys(dates).forEach(function (date) {
+      var sideA = a && a[date] ? a[date] : null;
+      var sideB = b && b[date] ? b[date] : null;
+      var listA = sideA && Array.isArray(sideA.study) ? sideA.study : null;
+      var listB = sideB && Array.isArray(sideB.study) ? sideB.study : null;
+      if (!listA && !listB) {
+        /* 고친 시각만 남은 날은 버립니다 */
+        if (out[date] && !Object.keys(out[date]).length) delete out[date];
+        return;
+      }
+      var atA = sideA && typeof sideA.studyAt === 'number' ? sideA.studyAt : 0;
+      var atB = sideB && typeof sideB.studyAt === 'number' ? sideB.studyAt : 0;
+      var picked;
+      if (atA && atB && atA !== atB) picked = atA > atB ? listA : listB;
+      else if (listA && listB) {
+        picked = listA.slice();
+        listB.forEach(function (t) { if (picked.indexOf(t) < 0) picked.push(t); });
+      } else picked = (listA || listB || []).slice();
+
+      if (!out[date]) out[date] = {};
+      if (picked && picked.length) {
+        out[date].study = picked;
+        out[date].studyAt = Math.max(atA, atB);
+      } else {
+        delete out[date].study;
+        delete out[date].studyAt;
+      }
+      if (!Object.keys(out[date]).length) delete out[date];
+    });
+
     return pruneQuestLog(out);
   }
 
@@ -4928,7 +5107,7 @@
     return Array.isArray(day.mission) ? day.mission : [];
   }
 
-  /* 읽어 볼 만한 글: 본문(링크/메모) 한 칸 + 읽음 표시 */
+  /* 낙서장: 본문(링크/메모) 한 칸 + 확인 표시 */
   function normalizeReads(list) {
     if (!Array.isArray(list)) return [];
     var out = [];
@@ -4967,7 +5146,7 @@
     return out;
   }
 
-  /* 읽은 글 누적 기록: { id, text, readAt } */
+  /* 메모 누적 기록: { id, text, readAt } */
   function normalizeReadLog(list) {
     if (!Array.isArray(list)) return [];
     var out = [];
@@ -6437,9 +6616,10 @@
       var d = parseLocal(date);
       var day = state.questLog[date] || {};
       var entries = [];
-      QUEST_PREFIXES.forEach(function (prefix) {
+      STUDY_LOG_PREFIXES.forEach(function (prefix) {
         var titles = Array.isArray(day[prefix]) ? day[prefix] : [];
-        var onlyDate = titles.length === 0 && questDaysOf(prefix).indexOf(date) >= 0;
+        var onlyDate = prefix !== STUDY_PREFIX && titles.length === 0
+          && questDaysOf(prefix).indexOf(date) >= 0;
         if (!titles.length && !onlyDate) return;
         entries.push({ prefix: prefix, titles: titles });
       });
@@ -6468,7 +6648,9 @@
 
         var who = document.createElement('span');
         who.className = 'history-who w-' + entry.prefix;
-        who.textContent = entry.prefix === 'mission' ? '미션' : (personOf(entry.prefix) || { name: entry.prefix }).name;
+        who.textContent = entry.prefix === 'mission' ? '미션'
+          : entry.prefix === STUDY_PREFIX ? '공부'
+          : (personOf(entry.prefix) || { name: entry.prefix }).name;
         row.appendChild(who);
 
         var titles = document.createElement('span');
@@ -6734,78 +6916,118 @@
     return true;
   }
 
-  /* 이번 주(월~일) 요일별 공부 기록 — 주가 바뀌면 자동으로 비고 새로 쌓입니다. */
-  function studyItemsForDay(key) {
+  /* ── 🗓️ 용우 공부 기록 (달력형 + 날짜별 고치기) ─────────────
+     하루 기록은 state.questLog[날짜] 에 그대로 남습니다:
+       yongwoo·mission 칸 = 할 일·미션에서 자동으로 쌓인 것
+       study 칸           = 달력에서 직접 적은 것
+     날짜를 누르면 그날 기록을 고치고 지우고 더할 수 있습니다. */
+  var STUDY_TEXT_MAX = 80;
+  var STUDY_WHO_LABEL = { yongwoo: '용우', mission: '미션', study: '직접' };
+
+  /* 달력에 지금 보이는 달 (해 · 달) */
+  var studyView = null;
+  function studyViewMonth() {
+    if (!studyView) {
+      var d = parseLocal(kstDateKey());
+      if (!d) d = new Date();
+      studyView = { year: d.getFullYear(), month: d.getMonth() };
+    }
+    return studyView;
+  }
+
+  /* 그날의 공부 기록 { 칸, 자리, 글 } — 같은 글은 한 번만 */
+  function studyEntriesForDay(key) {
     var day = state.questLog[key] || {};
     var out = [];
-    ['yongwoo', 'mission'].forEach(function (prefix) {
+    var seen = {};
+    STUDY_LOG_PREFIXES.forEach(function (prefix) {
       var titles = Array.isArray(day[prefix]) ? day[prefix] : [];
-      titles.forEach(function (t) {
-        if (out.indexOf(t) < 0) out.push(t);
-      });
+      for (var i = 0; i < titles.length; i++) {
+        var text = String(titles[i] === null || titles[i] === undefined ? '' : titles[i]).trim();
+        if (!text || seen[text]) continue;
+        seen[text] = true;
+        out.push({ prefix: prefix, index: i, text: text });
+      }
     });
     return out;
+  }
+
+  /* 예전 이름 그대로: 그날 공부한 글 목록 */
+  function studyItemsForDay(key) {
+    return studyEntriesForDay(key).map(function (entry) { return entry.text; });
   }
 
   function renderStudyWeek() {
     var host = document.getElementById('studyWeek');
     if (!host) return;
-    var week = weekKeysOfThisWeek();
+    var view = studyViewMonth();
+    var y = view.year;
+    var m = view.month;
     var today = kstDateKey();
+
+    var monthLabel = document.getElementById('studyMonthLabel');
+    if (monthLabel) monthLabel.textContent = y + '년 ' + (m + 1) + '월';
+
+    var first = new Date(y, m, 1);
+    var daysInMonth = new Date(y, m + 1, 0).getDate();
+    var cells = [];
+    var i;
+    for (i = 0; i < first.getDay(); i++) cells.push(null);
+    for (i = 1; i <= daysInMonth; i++) cells.push(new Date(y, m, i));
+    while (cells.length % 7 !== 0) cells.push(null);
+
     var dayCount = 0;
     var total = 0;
     host.textContent = '';
 
-    week.forEach(function (w) {
-      var items = studyItemsForDay(w.key);
-      if (items.length) dayCount++;
-      total += items.length;
-
-      var cell = document.createElement('div');
-      cell.className = 'study-day'
-        + (w.key === today ? ' is-today' : '')
-        + (w.key > today ? ' is-future' : '');
-      cell.setAttribute('role', 'listitem');
-
-      var head = document.createElement('div');
-      head.className = 'study-day-head';
-      var label = document.createElement('b');
-      label.textContent = w.label;
-      var when = document.createElement('span');
-      var d = parseLocal(w.key);
-      when.textContent = d ? (d.getDate() + '일') : '';
-      head.appendChild(label);
-      head.appendChild(when);
-      cell.appendChild(head);
-
-      var box = document.createElement('div');
-      box.className = 'study-items';
-      if (!items.length) {
-        var none = document.createElement('span');
-        none.className = 'study-none';
-        none.textContent = w.key === today ? '오늘도 화이팅!' : '—';
-        box.appendChild(none);
-      } else {
-        items.slice(0, 3).forEach(function (title) {
-          var chip = document.createElement('span');
-          chip.className = 'study-item';
-          chip.textContent = title;
-          chip.title = title;
-          box.appendChild(chip);
-        });
-        if (items.length > 3) {
-          var more = document.createElement('span');
-          more.className = 'study-item is-more';
-          more.textContent = '+' + (items.length - 3);
-          box.appendChild(more);
-        }
+    cells.forEach(function (date) {
+      if (!date) {
+        var pad = document.createElement('span');
+        pad.className = 'study-day is-pad';
+        pad.setAttribute('aria-hidden', 'true');
+        host.appendChild(pad);
+        return;
       }
-      cell.appendChild(box);
-      host.appendChild(cell);
+
+      var key = dateKey(date);
+      var entries = studyEntriesForDay(key);
+      var texts = entries.map(function (entry) { return entry.text; });
+      if (entries.length) { dayCount++; total += entries.length; }
+
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'study-day'
+        + (date.getDay() === 0 ? ' sun' : '')
+        + (date.getDay() === 6 ? ' sat' : '')
+        + (entries.length ? ' has-items' : '')
+        + (key === today ? ' is-today' : '')
+        + (key > today ? ' is-future' : '');
+      btn.setAttribute('data-date', key);
+      btn.setAttribute('data-count', String(entries.length));
+
+      var label = (m + 1) + '월 ' + date.getDate() + '일 ' + WEEKDAYS_SHORT[date.getDay()] + '요일';
+      label += entries.length ? ', 공부 ' + entries.length + '개: ' + texts.join(', ') : ', 공부 기록 없음';
+      btn.setAttribute('aria-label', label);
+      btn.title = entries.length ? texts.join(' · ') : '눌러서 공부 기록을 적어 두세요';
+
+      var num = document.createElement('span');
+      num.className = 'study-day-num';
+      num.textContent = String(date.getDate());
+      btn.appendChild(num);
+
+      if (entries.length) {
+        var badge = document.createElement('span');
+        badge.className = 'study-day-badge';
+        badge.textContent = entries.length > 9 ? '9+' : String(entries.length);
+        btn.appendChild(badge);
+      }
+
+      btn.addEventListener('click', function () { openStudyDay(key); });
+      host.appendChild(btn);
     });
 
     var countEl = document.getElementById('studyCount');
-    if (countEl) countEl.textContent = '이번 주 ' + dayCount + '일 · ' + total + '개 공부';
+    if (countEl) countEl.textContent = (m + 1) + '월 ' + dayCount + '일 · ' + total + '개 공부';
     var stars = totalStars();
     var starsEl = document.getElementById('studyStars');
     if (starsEl) starsEl.textContent = '⭐ ' + stars + '개';
@@ -6816,6 +7038,213 @@
       if (stars >= GIFT_GOAL) giftBtn.classList.add('is-ready');
       else giftBtn.classList.remove('is-ready');
     }
+  }
+
+  function shiftStudyMonth(delta) {
+    var view = studyViewMonth();
+    var d = new Date(view.year, view.month + delta, 1);
+    studyView = { year: d.getFullYear(), month: d.getMonth() };
+    renderStudyWeek();
+  }
+
+  /* ── 하루 공부 기록 고치기 (모달) ──────────────────────── */
+  var studyOpenKey = '';
+  var studyEdit = null;          /* 고치는 중인 줄 { 칸, 자리 } */
+
+  function studyDayLabel(key) {
+    var d = parseLocal(key);
+    if (!d) return key;
+    return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + WEEKDAYS[d.getDay()];
+  }
+
+  function studyMiniButton(label, extra, onClick) {
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'study-mini' + (extra ? ' ' + extra : '');
+    btn.textContent = label;
+    btn.addEventListener('click', onClick);
+    return btn;
+  }
+
+  /* 그날 기록을 바꿔 저장합니다 (달력·별·달성 기록까지 다시 그림) */
+  function writeStudyDay(key, mutate) {
+    var day = state.questLog[key] || {};
+    var next = {};
+    Object.keys(day).forEach(function (k) { next[k] = day[k]; });
+    delete next.studyAt;
+    if (typeof mutate === 'function') mutate(next);
+    STUDY_LOG_PREFIXES.forEach(function (prefix) {
+      if (!Array.isArray(next[prefix])) { delete next[prefix]; return; }
+      var titles = [];
+      next[prefix].forEach(function (t) {
+        var text = String(t === null || t === undefined ? '' : t).trim().slice(0, 120);
+        if (text && titles.indexOf(text) < 0) titles.push(text);
+      });
+      if (titles.length) next[prefix] = titles;
+      else delete next[prefix];
+    });
+    if (Object.keys(next).length) {
+      next.studyAt = Date.now();
+      state.questLog[key] = next;
+    } else {
+      delete state.questLog[key];
+    }
+    saveQuestLog();       /* 이 기기 저장 + 다른 기기로 올리기 */
+    refreshStudyViews();
+  }
+
+  function refreshStudyViews() {
+    renderStudyWeek();
+    var modal = document.getElementById('studyDayModal');
+    if (modal && !modal.hidden) renderStudyDay();
+    var historyModal = document.getElementById('historyModal');
+    if (historyModal && !historyModal.hidden) renderHistory();
+    var giftModal = document.getElementById('giftModal');
+    if (giftModal && !giftModal.hidden && !giftEditing()) renderGiftModal();
+  }
+
+  function openStudyDay(key) {
+    studyOpenKey = key;
+    studyEdit = null;
+    var title = document.getElementById('studyDayTitle');
+    if (title) title.textContent = studyDayLabel(key) + ' 공부 기록';
+    var input = document.getElementById('studyDayInput');
+    if (input) input.value = '';
+    var modal = document.getElementById('studyDayModal');
+    if (!modal) return;
+    modal.hidden = false;
+    renderStudyDay();
+    var close = document.getElementById('studyDayClose');
+    if (close && typeof close.focus === 'function') close.focus();
+  }
+
+  function closeStudyDay() {
+    var modal = document.getElementById('studyDayModal');
+    if (modal) modal.hidden = true;
+    studyEdit = null;
+    studyOpenKey = '';
+  }
+
+  function renderStudyDay() {
+    var body = document.getElementById('studyDayBody');
+    if (!body) return;
+    var entries = studyEntriesForDay(studyOpenKey);
+    body.textContent = '';
+
+    if (!entries.length) {
+      var empty = document.createElement('p');
+      empty.className = 'study-day-empty';
+      empty.textContent = '이 날은 아직 공부 기록이 없어요. 아래 칸에 적어 보세요.';
+      body.appendChild(empty);
+    } else {
+      var list = document.createElement('div');
+      list.className = 'study-edit-list';
+      body.appendChild(list);
+
+      entries.forEach(function (entry) {
+        var row = document.createElement('div');
+        row.className = 'study-edit-row';
+
+        var who = document.createElement('span');
+        who.className = 'study-who w-' + entry.prefix;
+        who.textContent = STUDY_WHO_LABEL[entry.prefix] || entry.prefix;
+        row.appendChild(who);
+
+        if (studyEdit && studyEdit.prefix === entry.prefix && studyEdit.index === entry.index) {
+          var field = document.createElement('input');
+          field.type = 'text';
+          field.className = 'study-edit-input';
+          field.maxLength = STUDY_TEXT_MAX;
+          field.value = entry.text;
+          field.setAttribute('aria-label', '공부 기록 고치기: ' + entry.text);
+          field.addEventListener('keydown', function (event) {
+            if (event.key === 'Enter') {
+              event.preventDefault();
+              commitStudyEdit(entry, field.value);
+            } else if (event.key === 'Escape' || event.key === 'Esc') {
+              event.stopPropagation();
+              studyEdit = null;
+              renderStudyDay();
+            }
+          });
+          row.appendChild(field);
+          row.appendChild(studyMiniButton('저장', 'is-save', function () { commitStudyEdit(entry, field.value); }));
+          row.appendChild(studyMiniButton('그만', '', function () { studyEdit = null; renderStudyDay(); }));
+          list.appendChild(row);
+          if (typeof field.focus === 'function') field.focus();
+          if (typeof field.select === 'function') field.select();
+          return;
+        }
+
+        var text = document.createElement('span');
+        text.className = 'study-edit-text';
+        text.textContent = entry.text;
+        row.appendChild(text);
+        row.appendChild(studyMiniButton('수정', '', function () {
+          studyEdit = { prefix: entry.prefix, index: entry.index };
+          renderStudyDay();
+        }));
+        row.appendChild(studyMiniButton('삭제', 'is-del', function () { removeStudyEntry(entry); }));
+        list.appendChild(row);
+      });
+    }
+
+    var sub = document.getElementById('studyDaySub');
+    if (sub) {
+      sub.textContent = entries.length
+        ? '기록 ' + entries.length + '개 · 줄마다 고치거나 지울 수 있어요.'
+        : '직접 적어 둔 기록은 다른 기기에도 함께 보여요.';
+    }
+  }
+
+  /* 한 줄 고치기 */
+  function commitStudyEdit(entry, value) {
+    var clean = String(value || '').trim().slice(0, STUDY_TEXT_MAX);
+    if (!clean) { showToast('공부 기록을 적어 주세요.'); return false; }
+    if (clean === entry.text) { studyEdit = null; renderStudyDay(); return false; }
+    var key = studyOpenKey;
+    studyEdit = null;
+    writeStudyDay(key, function (day) {
+      var titles = Array.isArray(day[entry.prefix]) ? day[entry.prefix].slice() : [];
+      if (entry.index < 0 || entry.index >= titles.length) return;
+      titles[entry.index] = clean;
+      day[entry.prefix] = titles;
+    });
+    return true;
+  }
+
+  /* 한 줄 지우기 */
+  function removeStudyEntry(entry) {
+    var key = studyOpenKey;
+    studyEdit = null;
+    writeStudyDay(key, function (day) {
+      var titles = Array.isArray(day[entry.prefix]) ? day[entry.prefix].slice() : [];
+      if (entry.index < 0 || entry.index >= titles.length) return;
+      titles.splice(entry.index, 1);
+      if (titles.length) day[entry.prefix] = titles;
+      else delete day[entry.prefix];
+    });
+  }
+
+  /* 그날에 공부 기록 더하기 */
+  function addStudyEntry(text) {
+    var key = studyOpenKey;
+    if (!key) return false;
+    var clean = String(text || '').trim().slice(0, STUDY_TEXT_MAX);
+    if (!clean) return false;
+    var entries = studyEntriesForDay(key);
+    for (var i = 0; i < entries.length; i++) {
+      if (entries[i].text === clean) {
+        showToast('그날 이미 적어 둔 기록이에요.');
+        return false;
+      }
+    }
+    writeStudyDay(key, function (day) {
+      var titles = Array.isArray(day[STUDY_PREFIX]) ? day[STUDY_PREFIX].slice() : [];
+      titles.push(clean);
+      day[STUDY_PREFIX] = titles;
+    });
+    return true;
   }
 
   /* 별 선물 안내 (버튼을 누르면 잠깐 떠오릅니다) */
@@ -6869,7 +7298,7 @@
     if (modal) modal.hidden = true;
   }
 
-  /* ── 읽어 볼 만한 글 ────────────────────────────────── */
+  /* ── ✏️ 낙서장 ─────────────────────────────────────── */
   function saveReads() {
     writeJSON(STORE_KEYS.reads, state.reads);
   }
@@ -6904,7 +7333,7 @@
     return true;
   }
 
-  /* 읽음 체크 → 누적 기록에 쌓기 / 체크를 풀면 그 기록 지우기 */
+  /* 확인 체크 → 누적 기록에 쌓기 / 체크를 풀면 그 기록 지우기 */
   function setReadDone(id, done) {
     var target = null;
     state.reads = state.reads.map(function (read) {
@@ -6977,7 +7406,7 @@
       var box = document.createElement('input');
       box.type = 'checkbox';
       box.checked = read.done === true;
-      box.setAttribute('aria-label', '읽음 표시: ' + read.text);
+      box.setAttribute('aria-label', '확인 표시: ' + read.text);
       box.addEventListener('change', function () {
         setReadDone(read.id, box.checked);
       });
@@ -6998,7 +7427,7 @@
       main.appendChild(text);
       li.appendChild(main);
 
-      li.appendChild(makeIconButton('글 삭제: ' + read.text, '\u00D7', function () {
+      li.appendChild(makeIconButton('메모 삭제: ' + read.text, '\u00D7', function () {
         removeRead(read.id);
       }));
       host.appendChild(li);
@@ -7010,11 +7439,11 @@
     var count = document.getElementById('readsCount');
     if (count) {
       var unread = state.reads.filter(function (read) { return !read.done; }).length;
-      count.textContent = state.reads.length ? (unread ? '안 읽은 ' + unread + '개' : '다 읽었어요') : '0개';
+      count.textContent = state.reads.length ? (unread ? '확인 전 ' + unread + '개' : '다 봤어요') : '0개';
     }
   }
 
-  /* ── 📚 읽은 글 누적 기록 ───────────────────────────── */
+  /* ── 📚 메모 누적 기록 ───────────────────────────── */
   function readLogDayLabel(key) {
     var d = parseLocal(key);
     if (!d) return key;
@@ -7065,8 +7494,8 @@
     var sub = document.getElementById('readLogSub');
     if (sub) {
       sub.textContent = list.length
-        ? '지금까지 읽은 글 ' + list.length + '개 · 날짜별로 차곡차곡 쌓입니다.'
-        : '읽음 체크한 글이 날짜별로 차곡차곡 쌓입니다.';
+        ? '지금까지 쌓인 메모 ' + list.length + '개 · 날짜별로 차곡차곡 쌓입니다.'
+        : '확인 표시한 메모가 날짜별로 차곡차곡 쌓입니다.';
     }
   }
 
@@ -7310,17 +7739,26 @@
     if (modal) modal.hidden = true;
   }
 
-  /* 🍤 용우 영어 일기장 — 대시보드 위에 전체 화면으로 열고 돌아온다 */
+  /* 🍤 용우 영어 일기장 — 대시보드 위에 전체 화면으로 열고 돌아온다
+     · 아이패드 사파리는 diary.html 을 오래 캐시해 두어서, 열어도 옛날 화면이 뜨는 일이 있습니다.
+       그래서 열 때마다 주소에 판본(?v=)을 달아 새 파일을 받아 오게 합니다
+       (판본 + 이번에 보드를 연 시각 → 보드를 새로 열면 일기장도 새로 받습니다). */
   var diaryBtnEl = document.getElementById('diaryBtn');
   var diaryOverlayEl = document.getElementById('diaryOverlay');
   var diaryFrameEl = document.getElementById('diaryFrame');
   var diaryCloseEl = document.getElementById('diaryClose');
   var diaryLoaded = false;
+  var diarySessionTag = '';
+
+  function diaryUrl() {
+    if (!diarySessionTag) diarySessionTag = String(Date.now());
+    return 'diary.html?v=' + encodeURIComponent(BOARD_BUILD ? BOARD_BUILD + '-' + diarySessionTag : diarySessionTag);
+  }
 
   function openDiary() {
     if (!diaryOverlayEl || !diaryFrameEl) return;
     if (!diaryLoaded) {
-      diaryFrameEl.src = 'diary.html';
+      diaryFrameEl.src = diaryUrl();
       diaryLoaded = true;
     }
     diaryOverlayEl.hidden = false;
@@ -7396,6 +7834,7 @@
     if (event && (event.key === 'Escape' || event.key === 'Esc')) closeGift();
     if (event && (event.key === 'Escape' || event.key === 'Esc')) closeDiary();
     if (event && (event.key === 'Escape' || event.key === 'Esc')) closeReadLog();
+    if (event && (event.key === 'Escape' || event.key === 'Esc')) closeStudyDay();
     if (event && (event.key === 'Escape' || event.key === 'Esc')) closeSkin();
   });
 
@@ -7419,7 +7858,7 @@
     showOffdayHint('');
   });
 
-  /* 📖 읽어 볼 만한 글 적어 두기 */
+  /* ✏️ 낙서장에 적어 두기 */
   document.getElementById('readsForm').addEventListener('submit', function (event) {
     event.preventDefault();
     var textInput = document.getElementById('readsTextInput');
@@ -7433,7 +7872,27 @@
   document.getElementById('readLogClose').addEventListener('click', closeReadLog);
   document.getElementById('readLogBackdrop').addEventListener('click', closeReadLog);
 
-  /* 🎤 읽어 볼 글 — 말해서 적기 */
+  /* 🗓️ 공부 기록 달력 — 달 넘기기 · 날짜 고치기 */
+  document.getElementById('studyPrev').addEventListener('click', function () { shiftStudyMonth(-1); });
+  document.getElementById('studyNext').addEventListener('click', function () { shiftStudyMonth(1); });
+  document.getElementById('studyDayClose').addEventListener('click', closeStudyDay);
+  document.getElementById('studyDayBackdrop').addEventListener('click', closeStudyDay);
+  document.getElementById('studyDayForm').addEventListener('submit', function (event) {
+    event.preventDefault();
+    var input = document.getElementById('studyDayInput');
+    if (!input) return;
+    if (addStudyEntry(input.value)) {
+      input.value = '';
+      input.focus();
+    }
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('#studyDayChips [data-study]'), function (chip) {
+    chip.addEventListener('click', function () {
+      addStudyEntry(chip.getAttribute('data-study'));
+    });
+  });
+
+  /* 🎤 낙서장 — 말해서 적기 */
   var readsMicEl = document.getElementById('readsMicBtn');
   if (readsMicEl) {
     if (!READ_SR) readsMicEl.classList.add('is-off');
