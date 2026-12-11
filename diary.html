@@ -539,9 +539,9 @@
         </div>
 
         <div class="btnrow">
-          <button class="primary" id="fixBtn">✨ 첨삭하기</button>
-          <button class="ghost reset" id="resetBtn">🔄 다시 쓰기</button>
-          <button class="ghost" id="sampleBtn">예시로 해보기</button>
+          <button type="button" class="primary" id="fixBtn">✨ 첨삭하기</button>
+          <button type="button" class="ghost reset" id="resetBtn">🔄 다시 쓰기</button>
+          <button type="button" class="ghost" id="sampleBtn">예시로 해보기</button>
         </div>
         <p class="autonote"><span>💾</span><span>말하거나 쓰는 동안 <b>자동으로 임시 저장</b>되고, <b>✨ 첨삭하기</b>를 누르면 오늘 날짜로 일기장에 <b>자동 저장</b>돼요. 저장 버튼을 꼭 누르지 않아도 돼요!</span></p>
 
@@ -2335,7 +2335,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = DiaryEngin
 
     if (!currentStars || currentStars < 1) renderStars(3);
     if (!opts || !opts.quiet) {
-      try { result.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+      setTimeout(function () {
+        try { result.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {
+          try { window.scrollTo(0, result.offsetTop - 20); } catch (e2) {}
+        }
+      }, 80);
     }
   }
 
@@ -2532,22 +2536,30 @@ if (typeof module !== 'undefined' && module.exports) module.exports = DiaryEngin
 
   /* ══════════ 첨삭 버튼 ══════════ */
   fixBtn.addEventListener('click', function () {
-    var raw = ta.value.trim();
-    if (!raw) { setStatus('먼저 영어로 한두 문장 말하거나 써 주세요!', 'warn'); ta.focus(); return; }
-    if (wantListen || recState !== 'idle') stopRec();
-    var res = null;
-    try { res = DiaryEngine.analyze(raw); } catch (e) { console.error(e); }
-    if (!res) { setStatus('글을 읽지 못했어요. 다시 시도해 주세요.', 'warn'); return; }
+    try {
+      try { ta.blur(); } catch (e0) {}
+      var raw = ta.value.trim();
+      if (!raw) { setStatus('먼저 영어로 한두 문장 말하거나 써 주세요!', 'warn'); ta.focus(); return; }
+      if (wantListen || recState !== 'idle') {
+        try { stopRec(); } catch (e1) {}
+      }
+      var res = null;
+      try { res = DiaryEngine.analyze(raw); } catch (e) { console.error(e); }
+      if (!res) { setStatus('글을 읽지 못했어요. 다시 시도해 주세요.', 'warn'); return; }
 
-    var date = dayInput.value || ymd(new Date());
-    showResult(res);
-    upsertEntry(date, res);
-    clearDraft();
-    setSaveState('', savedLabel(date));
-    setStatus('✅ ' + longLabel(date) + ' 일기로 자동 저장했어요! 달력에 동그라미가 찍혔어요 🍤', '');
-    toast('✅ ' + mdLabel(date) + ' 일기 자동 저장! 달력에 동그라미 🍤');
-    fixBtn.textContent = '✨ 다시 첨삭하기';
-    renderAll();
+      var date = dayInput.value || ymd(new Date());
+      showResult(res);
+      upsertEntry(date, res);
+      clearDraft();
+      setSaveState('', savedLabel(date));
+      setStatus('✅ ' + longLabel(date) + ' 일기로 자동 저장했어요! 달력에 동그라미가 찍혔어요 🍤', '');
+      toast('✅ ' + mdLabel(date) + ' 일기 자동 저장! 달력에 동그라미 🍤');
+      fixBtn.textContent = '✨ 다시 첨삭하기';
+      renderAll();
+    } catch (err) {
+      console.error(err);
+      setStatus('⚠️ 첨삭 중 오류가 났어요: ' + (err && err.message ? err.message : err), 'warn');
+    }
   });
 
   /* ══════════ 다시 쓰기 (리셋) ══════════ */
