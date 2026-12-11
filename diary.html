@@ -101,6 +101,9 @@
   .top .sub{margin:2px 0 0;font-size:13px;color:#6B5946}
   .top .today{margin-left:auto;text-align:right;font-size:13px;color:#6B5946;flex:0 0 auto}
   .top .today b{display:block;font-size:16px;color:var(--ink)}
+  .top .today .syncmini{display:block;margin:4px 0 0 auto;width:max-content;max-width:100%;font-size:10.5px;font-weight:800;color:#14704C;background:#E3F9EE;border:1.5px solid #9FD9BF;border-radius:999px;padding:1px 8px;white-space:nowrap;line-height:1.5}
+  .top .today .syncmini.busy{color:#22548C;background:#EAF4FE;border-color:#BCD9F6}
+  .top .today .syncmini.off{color:#8A5A00;background:#FFF6D2;border-color:#F2D98B}
 
   /* ── layout ── */
   .grid{display:grid;grid-template-columns:1fr;gap:16px;align-items:start}
@@ -264,8 +267,12 @@
   .pitem .pto{font-size:18px;font-weight:800;color:#5C3E9E;line-height:1.25}
   .pitem .vbtn{margin-left:auto}
   .pitem .pko{margin:4px 0 0;font-size:12.5px;color:#5F4C7C;line-height:1.45}
+  .pitem .pko .pk{display:inline-block;font-size:10.5px;font-weight:900;color:#5C3E9E;background:#EDE5FF;border-radius:6px;padding:0 5px;margin-right:5px;vertical-align:1px}
   .pitem .pex{margin:5px 0 0;font-family:var(--eng);font-size:14px;color:#3F3355;line-height:1.45;background:#F4EFFF;border-radius:9px;padding:4px 8px}
   .pitem .pex b{color:#5C3E9E}
+  .pitem .pex .pxl{display:inline-block;font-family:var(--kr);font-size:10.5px;font-weight:800;color:#fff;background:#8C74C4;border-radius:999px;padding:1px 7px;margin-right:5px;vertical-align:1px}
+  .pitem .pexbtn{margin-top:4px}
+  .pitem .pexbtn .vbtn{font-size:11.5px;padding:3px 8px;border-radius:9px}
 
   /* ── comment ── */
   .comment{margin-top:14px;border:2.5px solid #F3A7BE;border-radius:18px;padding:13px 14px;background:linear-gradient(160deg,#FFEFF4,#FFFBFA);position:relative}
@@ -497,7 +504,7 @@
       <h1>용우의 영어 일기장 <span class="h1e">✏️</span></h1>
       <p class="sub">새우튀김이랑 같이 — 영어로 말하면 받아 적고, 고쳐 주고, 들려줘요</p>
     </div>
-    <div class="today"><b id="todayTxt">—</b><span id="todayDay">—</span></div>
+    <div class="today"><b id="todayTxt">—</b><span id="todayDay">—</span><span class="syncmini" id="syncBadge">☁️ 연결 중…</span></div>
   </div>
 
   <nav class="tabs" id="tabs">
@@ -686,7 +693,7 @@
     </section>
   </section>
 
-  <p class="foot">용우 전용 · 새우튀김 영어 일기장 · 모든 기록은 이 기기에만 저장돼요</p>
+  <p class="foot">용우 전용 · 새우튀김 영어 일기장 · ☁️ 여러 기기 실시간 동기화</p>
 </div>
 <div class="toast" id="toast"></div>
 
@@ -1143,24 +1150,111 @@ var DiaryEngine = (function () {
     ['almost','거의','부사'],['already','벌써','부사'],['soon','곧','부사']
   ].forEach(function (r) { GLOSS[r[0]] = { ko: r[1], pos: r[2], ex: '' }; });
 
-  /* ── 한 단계 더 세련된 표현 (일기 속 말은 그대로 두고, 더 멋진 말을 골라 보여 줘요) ── */
+  /* ── 한 단계 더 세련된 표현 ────────────────────────────────────────
+     · re  : 일기에서 찾을 평범한 말
+     · to  : 원어민이 더 많이 쓰는 말
+     · ko  : 바꾼 말의 뜻
+     · tip : 왜 더 좋은지 (아이 말투)
+     · sent: 문장 전체를 더 자연스럽게 다시 쓴 문장
+             (문자열이면 그 문장이 딱 그 말로 시작할 때만 써요)
+     일기 속에 실제로 나온 말만 골라요. ──────────────────────────── */
   var UPGRADES = [
+    /* ── 1. 신나고 재미있을 때 ── */
+    { re:/\bit was (very |so |really )?fun\b/i, to:'I had a blast', ko:'정말 신났어',
+      tip:"'It was fun'보다 'I had a blast!'가 훨씬 신나게 들려요.",
+      sent:'I had a blast!' },
+    { re:/\bwas (very |so |really )?fun\b/i, to:'was a blast', ko:'끝내줬어',
+      tip:"'was fun' 대신 'was a blast'라고 해 보세요. 훨씬 신나요!" },
     { re:/\bhad a lot of fun\b/i, to:'had a blast', ko:'아주 신나게 놀았어',
-      tip:"'a lot of fun'보다 'had a blast'가 더 신나 보여요." },
+      tip:"'had a lot of fun'보다 'had a blast'가 더 신나게 들려요." },
     { re:/\bhad fun\b/i, to:'had a blast', ko:'아주 신나게 놀았어',
-      tip:"'had fun' 대신 'had a blast'라고 해 보세요." },
-    { re:/\bvery fun\b/i, to:'so much fun', ko:'아주 재미있는',
-      tip:"원어민은 'very fun'보다 'so much fun'을 더 많이 써요." },
-    { re:/\bwas fun\b/i, to:'was a blast', ko:'끝내줬어',
-      tip:"'It was a blast!'는 '정말 신났어!'라는 뜻이에요." },
-    { re:/\bvery good\b/i, to:'awesome', ko:'멋진, 굉장한',
-      tip:"'very good' 대신 'awesome' 한 단어로 말할 수 있어요." },
+      tip:"'had fun'도 좋아요. 더 신나게 말하려면 'had a blast'!" },
+    { re:/\ba good time\b/i, to:'a great time', ko:'아주 좋은 시간',
+      tip:"'a good time'보다 'a great time'이 더 좋아 보여요." },
+
+    /* ── 2. 기분·감정 ── */
     { re:/\bvery happy\b/i, to:'thrilled', ko:'아주 신이 난',
       tip:"'very happy'보다 'thrilled'가 더 들떠 보여요." },
-    { re:/\bvery tired\b/i, to:'worn out', ko:'아주 지친',
-      tip:"'very tired' 대신 'worn out'이라고 해 보세요." },
+    { re:/\bvery excited\b/i, to:'super excited', ko:'무지 신이 난',
+      tip:"'very' 대신 'super'를 쓰면 더 신나 보여요." },
+    { re:/\bvery tired\b/i, to:'exhausted', ko:'아주 지친',
+      tip:"'very tired'보다 'exhausted'가 더 지친 느낌이에요." },
+    { re:/\b(was|felt) tired\b/i, to:'$1 wiped out', ko:'완전히 지쳤어',
+      tip:"'was tired' 대신 'was wiped out'이라고도 해요. (기운이 쭉 빠진!)" },
     { re:/\bvery hungry\b/i, to:'starving', ko:'배가 무지 고픈',
       tip:"'very hungry'보다 'starving'이 더 배고파 보여요." },
+    { re:/\bvery sad\b/i, to:'really sad', ko:'아주 슬픈',
+      tip:"'very sad'보다 'really sad'가 더 자연스러워요." },
+    { re:/\bvery angry\b/i, to:'furious', ko:'몹시 화난',
+      tip:"'very angry'보다 'furious'가 더 화난 느낌이에요." },
+    { re:/\bvery funny\b/i, to:'hilarious', ko:'아주 웃긴',
+      tip:"'very funny'보다 'hilarious'가 더 웃겨요." },
+    { re:/\bvery scary\b/i, to:'super scary', ko:'무지 무서운',
+      tip:"'very scary' 대신 'super scary'라고 해 보세요." },
+    { re:/\bvery nice\b/i, to:'lovely', ko:'아주 사랑스러운',
+      tip:"'very nice'보다 'lovely'가 더 따뜻하게 들려요." },
+    { re:/\b(I|we) liked it\b/i, to:'$1 loved it', ko:'아주 좋아했어',
+      tip:"'liked'보다 'loved'가 더 신나 보여요." },
+    { re:/\bfelt happy\b/i, to:'felt awesome', ko:'기분이 끝내줬어',
+      tip:"'felt happy'보다 'felt awesome'이 더 들떠 보여요." },
+
+    /* ── 3. 먹기 ── */
+    { re:/\bate (breakfast|lunch|dinner)\b/i, to:'had $1', ko:'(끼니를) 먹었어',
+      tip:"'ate lunch'보다 'had lunch'가 더 자연스러워요." },
+    { re:/\bI ate\b/i, to:'I had', ko:'먹었어',
+      tip:"'I ate' 대신 'I had'라고 해도 똑같은 뜻이에요." },
+    { re:/\bate\b/i, to:'had', ko:'먹었어',
+      tip:"음식 이야기에는 'ate'보다 'had'를 더 많이 써요. (I had pizza.)" },
+    { re:/\bwas delicious\b/i, to:'tasted amazing', ko:'맛이 끝내줬어',
+      tip:"'was delicious'보다 'tasted amazing'이 더 생생해요." },
+    { re:/\bdelicious\b/i, to:'super tasty', ko:'아주 맛있는',
+      tip:"'delicious'도 좋아요. 미국 아이들은 'super tasty'를 많이 써요." },
+    { re:/\bmy mom (made|cooked)\b/i, to:'my mom whipped up', ko:'엄마가 뚝딱 만들어 주셨어',
+      tip:"'made' 대신 'whipped up'은 '뚝딱 만들다'라는 재미있는 말이에요." },
+
+    /* ── 4. 놀기·활동 ── */
+    { re:/\bplayed with my friends\b/i, to:'hung out with my friends', ko:'친구들과 어울려 놀았어',
+      tip:"'played with'보다 'hung out with'가 더 친근하게 들려요." },
+    { re:/\bplayed with friends\b/i, to:'hung out with friends', ko:'친구들과 어울려 놀았어',
+      tip:"'played with friends'보다 'hung out with friends'가 자연스러워요." },
+    { re:/\bplayed soccer\b/i, to:'had a soccer game', ko:'축구 경기를 했어',
+      tip:"'played soccer' 대신 'had a soccer game'이라고 해 보세요." },
+    { re:/\bplayed baseball\b/i, to:'had a baseball game', ko:'야구 경기를 했어',
+      tip:"'played baseball' 대신 'had a baseball game'이라고 해요." },
+    { re:/\bplayed basketball\b/i, to:'shot some hoops', ko:'농구를 했어',
+      tip:"'shot some hoops'는 미국 아이들이 농구할 때 쓰는 말이에요." },
+    { re:/\bwatched (TV|tv)\b/i, to:'caught a show on TV', ko:'TV로 뭐 좀 봤어',
+      tip:"'watched TV'보다 'caught a show on TV'가 더 자연스러워요." },
+    { re:/\bwatched (a movie|a film|movies)\b/i, to:'caught a movie', ko:'영화 한 편 봤어',
+      tip:"'watched a movie' 대신 'caught a movie'라고도 해요." },
+    { re:/\bdid my homework\b/i, to:'finished my homework', ko:'숙제를 끝냈어',
+      tip:"'did'보다 'finished'를 쓰면 끝까지 다 했다는 느낌이 들어요!" },
+    { re:/\brode my bike\b/i, to:'went for a bike ride', ko:'자전거를 타러 갔어',
+      tip:"'rode my bike'보다 'went for a bike ride'가 더 신나 보여요." },
+    { re:/\bwent swimming\b/i, to:'went for a swim', ko:'수영하러 갔어',
+      tip:"'went swimming'도 좋아요. 'went for a swim'은 더 가볍게 들려요." },
+    { re:/\btook a walk\b/i, to:'went for a stroll', ko:'산책했어',
+      tip:"'stroll'은 천천히 산책하는 모습이에요." },
+    { re:/\bdrew a picture\b/i, to:'sketched a picture', ko:'그림을 그렸어',
+      tip:"'drew'보다 'sketched'는 연필로 스케치한 느낌이에요." },
+
+    /* ── 5. 이동·장소 ── */
+    { re:/\bwent home\b/i, to:'headed back home', ko:'집으로 돌아갔어',
+      tip:"'went home'보다 'headed back home'이 더 생생해요." },
+    { re:/\bwent to school\b/i, to:'headed off to school', ko:'학교로 갔어',
+      tip:"'headed off to school'은 아침에 학교로 출발하는 느낌이에요." },
+    { re:/\bwent to the park\b/i, to:'headed over to the park', ko:'공원에 갔어',
+      tip:"'headed over to'는 '그쪽으로 갔다'는 자연스러운 말이에요." },
+    { re:/\bwent to\b/i, to:'headed to', ko:'(…로) 향했어',
+      tip:"'went to' 대신 'headed to'라고 해 보세요." },
+    { re:/\bwalked to\b/i, to:'strolled to', ko:'천천히 걸어갔어',
+      tip:"'walked'보다 'strolled'는 산책하듯 걷는 모습이에요." },
+    { re:/\bcame back\b/i, to:'got back', ko:'돌아왔어',
+      tip:"'came back'보다 'got back'이 입에 더 붙어요. (I got back home.)" },
+
+    /* ── 6. 더 세게 말하기 ── */
+    { re:/\bvery good\b/i, to:'awesome', ko:'멋진, 굉장한',
+      tip:"'very good' 대신 'awesome' 한 단어로 말할 수 있어요." },
     { re:/\bvery big\b/i, to:'huge', ko:'어마어마하게 큰',
       tip:"'very big' 대신 'huge' 한 단어면 충분해요." },
     { re:/\bvery small\b/i, to:'tiny', ko:'아주 작은',
@@ -1169,50 +1263,24 @@ var DiaryEngine = (function () {
       tip:"'very cold'보다 'freezing'이 더 추워 보여요." },
     { re:/\bvery hot\b/i, to:'boiling hot', ko:'찜통처럼 더운',
       tip:"'very hot'보다 'boiling hot'이 더 뜨거워 보여요." },
-    { re:/\bvery funny\b/i, to:'hilarious', ko:'아주 웃긴',
-      tip:"'very funny'보다 'hilarious'가 더 웃겨요." },
-    { re:/\bvery scary\b/i, to:'super scary', ko:'무지 무서운',
-      tip:"'very scary' 대신 'super scary'라고 해 보세요." },
-    { re:/\bvery nice\b/i, to:'lovely', ko:'아주 사랑스러운',
-      tip:"'very nice'보다 'lovely'가 더 따뜻하게 들려요." },
-    { re:/\bwas delicious\b/i, to:'tasted amazing', ko:'맛이 끝내줬어',
-      tip:"'was delicious'보다 'tasted amazing'이 더 생생해요." },
-    { re:/\bdelicious\b/i, to:'mouth-watering', ko:'군침이 도는',
-      tip:"'delicious' 대신 'mouth-watering'이라고 해 보세요." },
-    { re:/\bwent home\b/i, to:'headed home', ko:'집으로 향했어',
-      tip:"'went home'보다 'headed home'이 더 자연스러워요." },
-    { re:/\bwent to\b/i, to:'headed to', ko:'(…로) 향했어',
-      tip:"'went to' 대신 'headed to'라고 해 보세요." },
-    { re:/\bplayed with my friends\b/i, to:'hung out with my friends', ko:'친구들과 어울려 놀았어',
-      tip:"'played with'보다 'hung out with'가 더 친근해요." },
-    { re:/\bplayed soccer\b/i, to:'had a soccer game', ko:'축구 경기를 했어',
-      tip:"'played soccer' 대신 'had a soccer game'이라고 해 보세요." },
-    { re:/\b(I|we) saw\b/i, to:'$1 spotted', ko:'(…를) 발견했어',
-      tip:"'saw'보다 'spotted'이 더 눈에 확 들어와요." },
-    { re:/\bI got\b/i, to:'I received', ko:'받았어',
-      tip:"선물을 받았을 때는 'I received'가 더 멋져요." },
-    { re:/\bate (breakfast|lunch|dinner)\b/i, to:'had $1', ko:'(끼니를) 먹었어',
-      tip:"'ate lunch'보다 'had lunch'가 더 자연스러워요." },
-    { re:/\bI ate\b/i, to:'I had', ko:'먹었어',
-      tip:"'I ate' 대신 'I had'라고 해도 똑같은 뜻이에요." },
-    { re:/\ba lot of\b/i, to:'lots of', ko:'아주 많은',
-      tip:"'a lot of'보다 'lots of'가 더 편하게 들려요." },
-    { re:/\bwoke up\b/i, to:'got up', ko:'(잠자리에서) 일어났어',
-      tip:"'woke up'은 눈을 뜬 것, 'got up'은 일어난 것! 둘 다 좋아요." },
-    { re:/\bI liked it\b/i, to:'I loved it', ko:'아주 좋아했어',
-      tip:"'liked'보다 'loved'가 더 신나 보여요." },
-    { re:/\bfelt happy\b/i, to:'felt awesome', ko:'기분이 끝내줬어',
-      tip:"'felt happy'보다 'felt awesome'이 더 들떠 보여요." },
-    { re:/\bgood time\b/i, to:'great time', ko:'아주 좋은 시간',
-      tip:"'good time'보다 'great time'이 더 좋아 보여요." },
-    { re:/\bsmiled\b/i, to:'beamed', ko:'환하게 웃었어',
-      tip:"'smiled'보다 'beamed'는 활짝 웃는 모습이에요." },
-    { re:/\bwalked to\b/i, to:'strolled to', ko:'천천히 걸어갔어',
-      tip:"'walked'보다 'strolled'는 산책하듯 걷는 모습이에요." },
+    { re:/\bvery beautiful\b/i, to:'gorgeous', ko:'아주 아름다운',
+      tip:"'very beautiful'보다 'gorgeous'가 더 멋져 보여요." },
     { re:/\bvery well\b/i, to:'really well', ko:'아주 잘',
       tip:"'very well'보다 'really well'이 더 자연스러워요." },
     { re:/\bso good\b/i, to:'amazing', ko:'놀라울 만큼 좋은',
-      tip:"'so good' 대신 'amazing' 한 단어로 말해 봐요." }
+      tip:"'so good' 대신 'amazing' 한 단어로 말해 봐요." },
+    { re:/\ba lot of\b/i, to:'lots of', ko:'아주 많은',
+      tip:"'a lot of'보다 'lots of'가 더 편하게 들려요." },
+
+    /* ── 7. 이어 주기·시간 ── */
+    { re:/\band then\b/i, to:'and after that', ko:'그리고 그다음에',
+      tip:"'and then' 대신 'After that,'으로 다음 장면을 새 문장으로 이어 보면 글이 술술 읽혀요." },
+    { re:/\bbecause\b/i, to:'since', ko:'왜냐하면',
+      tip:"because도 좋아요. since를 쓰면 조금 더 자연스러운 일기 문장이 돼요." },
+    { re:/\bwoke up\b/i, to:'got up', ko:'(잠자리에서) 일어났어',
+      tip:"'woke up'은 눈을 뜬 것, 'got up'은 일어난 것! 둘 다 좋아요." },
+    { re:/\bI got\b/i, to:'I received', ko:'받았어',
+      tip:"선물을 받았을 때는 'I received'가 더 멋져요." }
   ];
 
   function escRe(s) { return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
@@ -1228,12 +1296,14 @@ var DiaryEngine = (function () {
     return '';
   }
 
-  /* 일기(교정본) 속에 실제로 있는 평범한 표현만 골라서 더 세련된 말을 제안해요 */
+  /* 일기(교정본) 속에 실제로 있는 평범한 표현만 골라서 더 세련된 말을 제안해요.
+     · 말만 바꾼 것(from → to)과 함께, 그 문장을 원어민처럼 다시 쓴 문장(ex)을 같이 보여 줘요.
+     · 한 문장에서는 한 가지만, 모두 다른 문장에서 골라요. */
   function pickUpgrades(corrected) {
     var text = String(corrected || '');
     if (!text) return [];
-    var sents = splitSentences(text), out = [], spans = [];
-    for (var i = 0; i < UPGRADES.length && out.length < 3; i++) {
+    var sents = splitSentences(text), out = [], spans = [], usedSent = {};
+    for (var i = 0; i < UPGRADES.length && out.length < 4; i++) {
       var u = UPGRADES[i];
       var m = text.match(u.re);
       if (!m || !m[0]) continue;
@@ -1244,18 +1314,30 @@ var DiaryEngine = (function () {
       if (over) continue;
       var to = from.replace(u.re, u.to);
       if (!to || to.toLowerCase() === from.toLowerCase()) continue;
-      spans.push([start, end]);
+      /* 문장 첫머리에서 바꿀 때는 첫 글자를 대문자로 (My mom made → My mom whipped up) */
+      if (/^[A-Z]/.test(from) && /^[a-z]/.test(to)) to = to.charAt(0).toUpperCase() + to.slice(1);
       var sent = sentenceAt(text, sents, start);
+      var sentKey = sent ? sent.toLowerCase() : '';
+      if (sentKey && usedSent[sentKey]) continue;      /* 한 문장에 하나씩 */
       var ex = '';
       if (sent) {
-        ex = sent.replace(new RegExp(escRe(from), 'i'), function () { return to; });
-        if (ex.toLowerCase() === sent.toLowerCase()) ex = '';
+        var cand = '';
+        if (typeof u.sent === 'string') {
+          var st = sent.trim();
+          if (st.toLowerCase().indexOf(from.toLowerCase()) === 0 && st.length <= from.length + 9) cand = u.sent;
+        } else if (typeof u.sent === 'function') {
+          try { cand = u.sent(sent, from, to) || ''; } catch (e) { cand = ''; }
+        }
+        if (!cand) cand = sent.replace(new RegExp(escRe(from), 'i'), function () { return to; });
+        if (cand.toLowerCase() !== sent.toLowerCase()) ex = cand;
       }
+      spans.push([start, end]);
+      if (sentKey) usedSent[sentKey] = 1;
       out.push({ from: from, to: to, ko: u.ko || '', tip: u.tip || '', ex: ex, at: start });
     }
     out.sort(function (a, b) { return a.at - b.at; });
     for (var x = 0; x < out.length; x++) delete out[x].at;
-    return out.slice(0, 3);
+    return out.slice(0, 4);
   }
 
   function singForm(w) {
@@ -1965,6 +2047,7 @@ var DiaryEngine = (function () {
 
     return {
       text: corrected,
+      raw: text,
       tokens: all,
       changes: changes,
       tips: tips,
@@ -1976,7 +2059,7 @@ var DiaryEngine = (function () {
   }
 
   return { analyze: analyze, tokenize: tokenize, splitSentences: splitSentences,
-           regPast: regPast, pluralOf: pluralOf };
+           regPast: regPast, pluralOf: pluralOf, pickUpgrades: pickUpgrades };
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports = DiaryEngine;
 /* ==ENGINE-END== */
@@ -1999,6 +2082,233 @@ if (typeof module !== 'undefined' && module.exports) module.exports = DiaryEngin
   var STORE = 'yongwoo-diary-v1';
   var VSTORE = 'yongwoo-diary-vocab-v1';
   var DSTORE = 'yongwoo-diary-draft-v1';
+
+  /* ══════════ 여러 기기 실시간 동기화 (Firebase Realtime Database) ══════════
+     https://yongwoo-board-default-rtdb.firebaseio.com/yongwoo-diary-v1.json
+       { entries:[…], book:{…}, deleted:{id:ISO}, updatedAt:ISO }
+     · 가족 대시보드(yongwoo-family-board-v1) · 가계부(lily-budget-v1) ·
+       간병 보드(mom-care-v1) 와는 다른 칸만 씁니다 — 그 칸은 건드리지 않아요.
+     · 저장할 때      : 이 기기(localStorage)에 먼저 쓰고 → 0.7초 뒤 Firebase로 올려요.
+     · 열 때·돌아올 때 : Firebase 것을 받아 id로 합치고, 더 새것(savedAt)을 남겨요.
+     · 인터넷이 없으면 이 기기에만 쌓아 두었다가, 연결되면 다시 올려요.
+     ══════════════════════════════════════════════════════════════════════ */
+  var FB_ROOT = 'https://yongwoo-board-default-rtdb.firebaseio.com';
+  var SYNC_NODE = 'yongwoo-diary-v1';
+  try {
+    /* 동기화 시험용: ?sync=yongwoo-diary-v1-itest 로 열면 시험 칸만 씁니다 */
+    var syncQ = new URLSearchParams(location.search).get('sync');
+    if (syncQ && /^[a-z0-9-]{4,40}$/i.test(syncQ)) SYNC_NODE = syncQ;
+  } catch (e) {}
+  var SYNC_URL = FB_ROOT + '/' + SYNC_NODE + '.json';
+  var DELSTORE = 'yongwoo-diary-del-v1';
+  var SYNC_OK = typeof fetch === 'function' &&
+                (location.protocol === 'https:' || location.protocol === 'http:');
+  var syncBadgeEl = $('syncBadge');
+
+  var syncPulled = false, pullPromise = null;
+  var pushTimer = null, pushing = false, pushQueued = false, suppressPush = false;
+  var lastFp = '', pushBackoff = 2500, lastPullAt = 0;
+
+  function setSyncBadge(kind, text) {
+    if (!syncBadgeEl) return;
+    syncBadgeEl.className = 'syncmini' + (kind ? ' ' + kind : '');
+    syncBadgeEl.textContent = text;
+  }
+
+  function loadDeleted() {
+    try {
+      var d = JSON.parse(localStorage.getItem(DELSTORE) || '{}');
+      return (d && typeof d === 'object' && !Array.isArray(d)) ? d : {};
+    } catch (e) { return {}; }
+  }
+  function saveDeleted(d) { try { localStorage.setItem(DELSTORE, JSON.stringify(d)); } catch (e) {} }
+  function markDeleted(id) {
+    if (!id) return;
+    var d = loadDeleted();
+    d[id] = new Date().toISOString();
+    saveDeleted(d);
+  }
+
+  function fbFetch(url, opts, ms) {
+    opts = opts || {};
+    var ctrl = (typeof AbortController === 'function') ? new AbortController() : null;
+    if (ctrl) opts.signal = ctrl.signal;
+    var timer = setTimeout(function () { if (ctrl) { try { ctrl.abort(); } catch (e) {} } }, ms || 10000);
+    return fetch(url, opts).then(function (r) { clearTimeout(timer); return r; },
+      function (e) { clearTimeout(timer); throw e; });
+  }
+
+  function newerEntry(a, b) {
+    return (String(b.savedAt || '') > String(a.savedAt || '')) ? b : a;
+  }
+
+  /* 같은 일기는 id로 하나만 — 더 최근에 저장한 쪽(savedAt)을 남겨요 */
+  function mergeEntries(local, remote, deleted) {
+    var by = {}, out = [], i, e;
+    for (i = 0; i < local.length; i++) { e = local[i]; if (e && e.id) by[e.id] = e; }
+    for (i = 0; i < remote.length; i++) {
+      e = remote[i];
+      if (!e || !e.id) continue;
+      by[e.id] = by[e.id] ? newerEntry(by[e.id], e) : e;
+    }
+    Object.keys(by).forEach(function (k) { if (!deleted[k]) out.push(by[k]); });
+    out.sort(function (a, b) {
+      return (b.date || '').localeCompare(a.date || '') || (b.savedAt || '').localeCompare(a.savedAt || '');
+    });
+    return out;
+  }
+
+  /* 단어장은 합집합 — '외웠어요' 표시는 마지막에 누른 쪽(learnedAt)을 따라요 */
+  function mergeBook(local, remote) {
+    var out = {}, seen = {};
+    Object.keys(local || {}).forEach(function (k) { seen[k] = 1; });
+    Object.keys(remote || {}).forEach(function (k) { seen[k] = 1; });
+    Object.keys(seen).forEach(function (k) {
+      var a = (local || {})[k], b = (remote || {})[k];
+      if (!a) { out[k] = b; return; }
+      if (!b) { out[k] = a; return; }
+      var m = {}, f;
+      for (f in a) m[f] = a[f];
+      for (f in b) { if (m[f] == null || m[f] === '') m[f] = b[f]; }
+      var at = String(a.learnedAt || ''), bt = String(b.learnedAt || '');
+      if (bt && bt > at) { m.learned = !!b.learned; m.learnedAt = b.learnedAt; }
+      else if (at) { m.learned = !!a.learned; }
+      else { m.learned = !!(a.learned || b.learned); }
+      m.count = Math.max(a.count || 1, b.count || 1);
+      if (b.firstDate && (!m.firstDate || b.firstDate < m.firstDate)) m.firstDate = b.firstDate;
+      if (b.lastDate && (!m.lastDate || b.lastDate > m.lastDate)) m.lastDate = b.lastDate;
+      out[k] = m;
+    });
+    return out;
+  }
+
+  function fingerprint(entries, book, del) {
+    return JSON.stringify({ e: entries || [], b: book || {}, d: del || {} });
+  }
+
+  function applyRemote(remote) {
+    var rE = (remote && Array.isArray(remote.entries)) ? remote.entries : [];
+    var rB = (remote && remote.book && typeof remote.book === 'object') ? remote.book : {};
+    var rD = (remote && remote.deleted && typeof remote.deleted === 'object') ? remote.deleted : {};
+
+    var del = loadDeleted(), delChanged = false;
+    Object.keys(rD).forEach(function (k) {
+      if (!del[k] || String(rD[k]) > String(del[k])) { del[k] = rD[k]; delChanged = true; }
+    });
+    if (delChanged) saveDeleted(del);
+
+    var localE = loadAll(), localB = loadBook();
+    var mergedE = mergeEntries(localE, rE, del);
+    var mergedB = mergeBook(localB, rB);
+
+    var before = JSON.stringify(localE) + '|' + JSON.stringify(localB);
+    var after = JSON.stringify(mergedE) + '|' + JSON.stringify(mergedB);
+    if (before !== after) {
+      suppressPush = true;
+      saveAll(mergedE);
+      saveBook(mergedB);
+      suppressPush = false;
+      try { renderAll(); } catch (e) {}
+    }
+    /* 다른 기기 칸이 비어 있거나, 이 기기에만 있던 기록이 있으면 올려서 맞춰요 */
+    var remoteFp = fingerprint(rE, rB, rD);
+    var mergedFp = fingerprint(mergedE, mergedB, del);
+    if (remoteFp !== mergedFp) queuePush(500);
+  }
+
+  function pullOnce() {
+    if (!SYNC_OK) return Promise.resolve(false);
+    if (pullPromise) return pullPromise;
+    setSyncBadge('busy', '☁️ 받는 중…');
+    pullPromise = fbFetch(SYNC_URL, { cache: 'no-store' }, 9000)
+      .then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
+      .then(function (remote) {
+        syncPulled = true;
+        applyRemote(remote);
+        lastPullAt = Date.now();
+        setSyncBadge('', '☁️ 동기화됨');
+        return true;
+      })
+      .catch(function () {
+        setSyncBadge('off', '☁️ 이 기기에만 저장');
+        return false;
+      });
+    pullPromise.then(function (v) { pullPromise = null; return v; },
+                     function () { pullPromise = null; return false; });
+    return pullPromise;
+  }
+
+  function queuePush(delay) {
+    if (!SYNC_OK || suppressPush) return;
+    if (pushTimer) { clearTimeout(pushTimer); pushTimer = null; }
+    if (!(typeof delay === 'number' && delay > 1200)) setSyncBadge('busy', '☁️ 저장 중…');
+    pushTimer = setTimeout(function () { pushTimer = null; pushNow(); },
+      typeof delay === 'number' ? delay : 700);
+  }
+
+  function pushNow() {
+    if (!SYNC_OK) return;
+    if (pushing) { pushQueued = true; return; }
+    pushing = true;
+    setSyncBadge('busy', '☁️ 저장 중…');
+    var gate = syncPulled ? Promise.resolve(true) : pullOnce();
+    gate.then(function (ok) {
+      if (!syncPulled) {                       /* 받지 못했으면 올리지 않아요 (덮어쓰기 방지) */
+        pushing = false;
+        setSyncBadge('off', '☁️ 이 기기에만 저장');
+        queuePush(Math.min(30000, pushBackoff = pushBackoff * 2));
+        return;
+      }
+      var entries = loadAll(), book = loadBook(), del = loadDeleted();
+      var fp = fingerprint(entries, book, del);
+      if (fp === lastFp) {
+        pushing = false;
+        setSyncBadge('', '☁️ 동기화됨');
+        return;
+      }
+      var payload = { entries: entries, book: book, deleted: del, updatedAt: new Date().toISOString() };
+      fbFetch(SYNC_URL, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+        cache: 'no-store'
+      }, 10000).then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        lastFp = fp;
+        pushBackoff = 2500;
+        setSyncBadge('', '☁️ 동기화됨');
+        pushing = false;
+        if (pushQueued) { pushQueued = false; queuePush(900); }
+      }).catch(function () {
+        pushing = false;
+        setSyncBadge('off', '☁️ 이 기기에만 저장');
+        queuePush(Math.min(30000, pushBackoff = pushBackoff * 2));
+      });
+    }, function () {
+      pushing = false;
+      setSyncBadge('off', '☁️ 이 기기에만 저장');
+    });
+  }
+
+  function bootSync() {
+    if (!SYNC_OK) { setSyncBadge('off', '☁️ 이 기기에만 저장'); return; }
+    setSyncBadge('busy', '☁️ 연결 중…');
+    pullOnce();
+  }
+
+  function pullOnReturn() {
+    if (!SYNC_OK || document.visibilityState !== 'visible') return;
+    if (Date.now() - lastPullAt < 4000) return;
+    lastPullAt = Date.now();
+    pullOnce();
+  }
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible') pullOnReturn();
+  });
+  window.addEventListener('focus', pullOnReturn);
 
   var current = null;        // 마지막 분석 결과
   var currentStars = 3;
@@ -2259,6 +2569,154 @@ if (typeof module !== 'undefined' && module.exports) module.exports = DiaryEngin
     return html;
   }
 
+  /* ══════════ 낱말 단위 비교 (LanguageTool 로 한 번 더 다듬은 문장까지 한눈에) ══════════ */
+  function wordTokens(s) {
+    return String(s || '').match(/[A-Za-z0-9']+|[^\sA-Za-z0-9']/g) || [];
+  }
+  function lcsOps(a, b) {
+    var n = a.length, m = b.length, i, j, dp = [];
+    for (i = 0; i <= n; i++) {
+      dp.push([]);
+      for (j = 0; j <= m; j++) dp[i].push(0);
+    }
+    for (i = n - 1; i >= 0; i--) {
+      for (j = m - 1; j >= 0; j--) {
+        dp[i][j] = (a[i] === b[j]) ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+      }
+    }
+    var ops = [];
+    i = 0; j = 0;
+    while (i < n && j < m) {
+      if (a[i] === b[j]) { ops.push(['=', a[i]]); i++; j++; }
+      else if (dp[i + 1][j] >= dp[i][j + 1]) { ops.push(['-', a[i]]); i++; }
+      else { ops.push(['+', b[j]]); j++; }
+    }
+    while (i < n) { ops.push(['-', a[i]]); i++; }
+    while (j < m) { ops.push(['+', b[j]]); j++; }
+    return ops;
+  }
+  function renderWordDiff(fromText, toText, mode) {
+    var ops = lcsOps(wordTokens(fromText), wordTokens(toText));
+    var html = '', prevOut = '';
+    for (var i = 0; i < ops.length; i++) {
+      var kind = ops[i][0], w = ops[i][1];
+      if (!w) continue;
+      if (mode === 'orig' && kind === '+') continue;
+      if (mode === 'fixed' && kind === '-') continue;
+      var cls = kind === '-' ? 'wr' : (kind === '+' ? 'fx' : '');
+      var sep = (prevOut && !attach(w) && !/\($/.test(prevOut)) ? ' ' : '';
+      html += sep + (cls ? '<span class="' + cls + '">' + esc(w) + '</span>' : esc(w));
+      prevOut = w;
+    }
+    return html;
+  }
+
+  /* ══════════ LanguageTool — 문장을 한 번 더 자연스럽게 ══════════
+     우리 엔진(DiaryEngine)이 놓치기 쉬운 것(철자·관사 a/an/the·전치사·
+     주어-동사 짝·문장부호)을 한 번 더 봐 줘요. 4초 안에 답이 없거나
+     인터넷이 없으면 조용히 우리 엔진 결과만 씁니다 (저장은 막지 않아요). */
+  var LT_URL = 'https://api.languagetool.org/v2/check';
+  var LT_OK = typeof fetch === 'function' &&
+              (location.protocol === 'https:' || location.protocol === 'http:');
+  var LT_SKIP_TYPE = { style: 1, register: 1, 'locale-violation': 1, collision: 1 };
+  var LT_MAX = 8;
+
+  function ltReasonKo(m, from, to) {
+    var r = m.rule || {}, id = r.id || '', iss = r.issueType || '';
+    var cat = (r.category && r.category.id) || '', msg = String(m.message || '');
+    var q = function (s) { return "'" + s + "'"; };
+    if (id === 'I_LOWERCASE') return "'나'를 뜻하는 I는 문장 어디에 있어도 꼭 대문자로 써요.";
+    if (id === 'CONFUSION_OF_ME_I') return "나와 친구를 같이 말할 때는 'My friend and I'처럼 친구를 먼저, I를 뒤에 써요.";
+    if (id === 'EN_A_VS_AN') return "a와 an은 뒤에 오는 소리에 따라 골라요. (an apple, a book)";
+    if (/ARTICLE/i.test(id)) return "명사 앞에는 a / an / the를 알맞게 붙여요.";
+    if (/REPEAT/i.test(id) || iss === 'duplication') return "같은 말이 두 번 나왔어요. 하나만 남겨요.";
+    if (/SPELL|MORFOLOGIK|HUNSPELL/i.test(id) || iss === 'misspelling') return "철자를 다시 확인해요. " + q(from) + " → " + q(to || '지움');
+    if (id === 'IN_WEEKDAY' || /WEEKDAY/i.test(id)) return "요일 앞에는 on을 써요. (on Monday, on Sunday)";
+    if (cat === 'COLLOCATIONS' || /preposition/i.test(msg) || /PREPOSITION/i.test(id))
+      return "이 자리에는 " + q(to || '다른 말') + "를 쓰는 게 자연스러워요.";
+    if (/AGREEMENT|PERS_PRONOUN|HE_VERB|SINGULAR|PLURAL|VERB_FORM|VERB_TENSE|CONFUSION/i.test(id)) return "주어와 동사의 짝을 맞춰요. " + q(from) + " → " + q(to || '지움');
+    if (/CASE|UPPERCASE/i.test(id) || iss === 'capitalization') return "문장이 시작하면 첫 글자는 대문자로 써요.";
+    if (/COMMA|PUNCT|QUOT|BRACKET|DASH|HYPHEN|APOS/i.test(id) || iss === 'punctuation' || iss === 'typography') return "문장부호를 바르게 찍어요.";
+    if (/WHITESPACE|SPACE/i.test(id) || iss === 'whitespace') return "띄어쓰기를 바르게 해요.";
+    if (iss === 'grammar') return q(from) + " → " + q(to || '지움') + " 로 고쳐요.";
+    return q(from) + " → " + q(to || '지움') + " 로 하는 게 더 자연스러워요.";
+  }
+
+  /* LanguageTool 이 준 고칠 곳을 문장에 차례대로 적용해요 (겹치면 앞의 것만) */
+  function applyLt(res, text, matches) {
+    var edits = [], usedEnd = -1;
+    var list = (matches || []).slice().sort(function (a, b) { return (a.offset || 0) - (b.offset || 0); });
+    for (var i = 0; i < list.length && edits.length < LT_MAX; i++) {
+      var m = list[i], rule = m.rule || {}, iss = rule.issueType || '';
+      if (LT_SKIP_TYPE[iss]) continue;
+      if (!m.replacements || !m.replacements.length) continue;
+      var rep = String(m.replacements[0].value == null ? '' : m.replacements[0].value);
+      if (!rep && !m.length) continue;
+      var from = text.substr(m.offset, m.length);
+      if (rep === from) continue;
+      if (/[<>|]/.test(rep)) continue;
+      /* 이름(Bori, Yongwoo)처럼 대문자로 시작하는 낱말은 철자를 건드리지 않아요 */
+      if ((rule.id === 'MORFOLOGIK_RULE_EN_US' || (rule.category && rule.category.id === 'TYPOS')) &&
+          /^[A-Z][a-z]/.test(from)) continue;
+      if (m.offset < usedEnd) continue;
+      usedEnd = m.offset + m.length;
+      edits.push({ from: from, to: rep, ko: ltReasonKo(m, from, rep),
+                   offset: m.offset, length: m.length, rule: rule.id || '' });
+    }
+    if (!edits.length) return res;
+
+    var out = '', pos = 0;
+    for (var k = 0; k < edits.length; k++) {
+      out += text.slice(pos, edits[k].offset) + edits[k].to;
+      pos = edits[k].offset + edits[k].length;
+    }
+    out += text.slice(pos);
+    out = out.replace(/\s{2,}/g, ' ').replace(/\s+([.,!?])/g, '$1').trim();
+    if (!out || out === text) return res;
+
+    var tips = (res.tips || []).slice(), seen = {};
+    tips.forEach(function (t) { if (t && t.reason) seen[t.reason] = 1; });
+    edits.forEach(function (e) {
+      if (seen[e.ko]) return;
+      seen[e.ko] = 1;
+      tips.push({ reason: e.ko, items: [{ from: e.from, to: e.to }], src: 'lt' });
+    });
+
+    res.engineText = res.engineText || text;
+    res.text = out;
+    res.ltApplied = edits;
+    res.tips = tips;
+    res.changes = (res.changes || []).concat(edits.map(function (e) {
+      return { from: e.from, to: e.to, reason: e.ko, src: 'lt' };
+    }));
+    try { res.upgrades = DiaryEngine.pickUpgrades(out); } catch (e2) {}
+    return res;
+  }
+
+  function ltCheck(res) {
+    var text = (res && res.text) || '';
+    if (!LT_OK || !text.trim()) return Promise.resolve(res);
+    var ctrl = (typeof AbortController === 'function') ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) { try { ctrl.abort(); } catch (e) {} } }, 4000);
+    var opts = {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' },
+      body: 'text=' + encodeURIComponent(text) + '&language=en-US&enabledOnly=false',
+      cache: 'no-store'
+    };
+    if (ctrl) opts.signal = ctrl.signal;
+    return fetch(LT_URL, opts).then(function (r) {
+      clearTimeout(timer);
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).then(function (j) {
+      return applyLt(res, text, (j && j.matches) || []);
+    }).catch(function () {
+      clearTimeout(timer);
+      return res;                       /* 느리거나 막혔으면 우리 엔진 결과 그대로 */
+    });
+  }
+
   function renderStars(n) {
     currentStars = n;
     starsEl.innerHTML = '';
@@ -2289,15 +2747,34 @@ if (typeof module !== 'undefined' && module.exports) module.exports = DiaryEngin
     }
   }
 
+  function needsWordDiff(res, engineText, finalText) {
+    return !!(finalText && engineText && finalText !== engineText);
+  }
+
   function showResult(res, opts) {
     current = res;
     placeholder.classList.add('hide');
     result.classList.remove('hide');
-    diffOrig.innerHTML = renderDiff(res.tokens, 'orig');
-    diffFixed.innerHTML = renderDiff(res.tokens, 'fixed');
+    var engineText = res.engineText || res.text || '';
+    var finalText = res.text || '';
+    if (needsWordDiff(res, engineText, finalText)) {
+      /* LanguageTool 로 한 번 더 다듬었거나, 저장해 둔 문장을 그대로 불러왔을 때는
+         낱말 단위로 비교해 보여 줘요 */
+      var fromText = res.raw || ta.value || '';
+      diffOrig.innerHTML = renderWordDiff(fromText, finalText, 'orig');
+      diffFixed.innerHTML = renderWordDiff(fromText, finalText, 'fixed');
+    } else {
+      diffOrig.innerHTML = renderDiff(res.tokens, 'orig');
+      diffFixed.innerHTML = renderDiff(res.tokens, 'fixed');
+    }
 
     tipsEl.innerHTML = '';
-    var shown = (res.tips || []).slice(0, 5);
+    /* LanguageTool 이 더 찾아 준 게 있으면 그것도 꼭 보이게 — 앞쪽 4개 + LT 3개 */
+    var allTips = (res.tips || []).slice();
+    var ltTips = allTips.filter(function (t) { return t && t.src === 'lt'; });
+    var baseTips = allTips.filter(function (t) { return !t || t.src !== 'lt'; });
+    var shown = ltTips.length ? baseTips.slice(0, 4).concat(ltTips.slice(0, 3))
+                              : baseTips.slice(0, 6);
     if (!res.tips || !res.tips.length) {
       tipsEl.innerHTML = '<div class="tip"><span class="ti">🎉</span><div><p><b>고칠 곳이 없었어!</b><br>오늘 일기는 문법이 아주 정확했어. 이대로 일기장에 저장하자~</p></div></div>';
     } else {
@@ -2350,12 +2827,14 @@ if (typeof module !== 'undefined' && module.exports) module.exports = DiaryEngin
   function saveAll(list) {
     try { localStorage.setItem(STORE, JSON.stringify(list)); }
     catch (e) { toast('저장 공간이 부족해요. 오래된 일기를 지워 주세요.'); }
+    queuePush();
   }
   function loadBook() {
     try { return JSON.parse(localStorage.getItem(VSTORE) || '{}') || {}; } catch (e) { return {}; }
   }
   function saveBook(b) {
     try { localStorage.setItem(VSTORE, JSON.stringify(b)); } catch (e) {}
+    queuePush();
   }
 
   /* ── 예전에 저장된 일기를 새 규칙(원문 유지·일기 속 단어)으로 다시 정리 ──
@@ -2436,7 +2915,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = DiaryEngin
   function savedLabel(date) { return '✅ ' + mdLabel(date) + ' 자동 저장됨'; }
 
   /* 화면의 글을 지금 날짜(dayInput)의 일기로 저장. 같은 날 이미 저장한 글이면 그 일기를 고쳐 씀 */
-  function upsertEntry(date, res) {
+  function upsertEntry(date, res, skipVocab) {
     var list = loadAll();
     var id = null;
     if (editingId) {
@@ -2465,7 +2944,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = DiaryEngin
 
     list.sort(function (a, b) { return (b.date || '').localeCompare(a.date || '') || (b.savedAt || '').localeCompare(a.savedAt || ''); });
     saveAll(list);
-    ingestVocab(entry.vocab, date);
+    if (!skipVocab) ingestVocab(entry.vocab, date);
 
     editingId = entry.id;
     savedId = entry.id;
@@ -2534,11 +3013,16 @@ if (typeof module !== 'undefined' && module.exports) module.exports = DiaryEngin
     markDirty();
   });
 
-  /* ══════════ 첨삭 버튼 ══════════ */
+  /* ══════════ 첨삭 버튼 ══════════
+     ① 우리 엔진(DiaryEngine)으로 바로 고치고 → 바로 저장해요 (저장을 붙잡지 않아요)
+     ② 그다음 LanguageTool 에 한 번 더 물어봐서, 놓친 것(철자·관사·전치사·짝)을
+        더 다듬어요. 4초 안에 답이 없거나 인터넷이 없으면 ① 결과만 써요. */
+  var ltRun = 0;
   fixBtn.addEventListener('click', function () {
+    var raw = '';
     try {
       try { ta.blur(); } catch (e0) {}
-      var raw = ta.value.trim();
+      raw = ta.value.trim();
       if (!raw) { setStatus('먼저 영어로 한두 문장 말하거나 써 주세요!', 'warn'); ta.focus(); return; }
       if (wantListen || recState !== 'idle') {
         try { stopRec(); } catch (e1) {}
@@ -2546,18 +3030,47 @@ if (typeof module !== 'undefined' && module.exports) module.exports = DiaryEngin
       var res = null;
       try { res = DiaryEngine.analyze(raw); } catch (e) { console.error(e); }
       if (!res) { setStatus('글을 읽지 못했어요. 다시 시도해 주세요.', 'warn'); return; }
+      res.engineText = res.text;
 
       var date = dayInput.value || ymd(new Date());
+      var myRun = ++ltRun;
+      fixBtn.disabled = true;
+      fixBtn.textContent = '✨ 첨삭 중...';
+
+      /* ① 바로 보여 주고 저장 */
       showResult(res);
       upsertEntry(date, res);
       clearDraft();
       setSaveState('', savedLabel(date));
-      setStatus('✅ ' + longLabel(date) + ' 일기로 자동 저장했어요! 달력에 동그라미가 찍혔어요 🍤', '');
+      setStatus('🌍 문장을 한 번 더 다듬고 있어요… (LanguageTool)', 'live');
       toast('✅ ' + mdLabel(date) + ' 일기 자동 저장! 달력에 동그라미 🍤');
-      fixBtn.textContent = '✨ 다시 첨삭하기';
-      renderAll();
+
+      /* ② LanguageTool 로 한 번 더 */
+      ltCheck(res).then(function (out) {
+        if (myRun !== ltRun) return;
+        if (ta.value.trim() !== raw) return;          /* 그 사이 글을 고쳤으면 그만둬요 */
+        var added = !!(out && out.ltApplied && out.ltApplied.length);
+        if (added) {
+          upsertEntry(date, out, true);             /* 다듬은 문장으로 같은 일기를 다시 저장 */
+          showResult(out, { quiet: true });
+          setStatus('✅ ' + longLabel(date) + ' 일기로 저장했어요! 문장을 한 번 더 다듬었어요 🌍🍤', '');
+        } else {
+          setStatus('✅ ' + longLabel(date) + ' 일기로 자동 저장했어요! 달력에 동그라미가 찍혔어요 🍤', '');
+        }
+        fixBtn.textContent = '✨ 다시 첨삭하기';
+        fixBtn.disabled = false;
+        renderAll();
+      }).catch(function (e2) {
+        if (myRun !== ltRun) return;
+        console.warn(e2);
+        setStatus('✅ ' + longLabel(date) + ' 일기로 자동 저장했어요! 달력에 동그라미가 찍혔어요 🍤', '');
+        fixBtn.textContent = '✨ 다시 첨삭하기';
+        fixBtn.disabled = false;
+        renderAll();
+      });
     } catch (err) {
       console.error(err);
+      fixBtn.disabled = false;
       setStatus('⚠️ 첨삭 중 오류가 났어요: ' + (err && err.message ? err.message : err), 'warn');
     }
   });
@@ -2689,16 +3202,18 @@ if (typeof module !== 'undefined' && module.exports) module.exports = DiaryEngin
       var h = '<div class="phead"><span class="pfrom">' + esc(it.from) + '</span>' +
               '<span class="parr">→</span><span class="pto">' + esc(it.to) + '</span>' +
               '<button class="vbtn" data-psay="' + esc(it.to) + '">🔊</button></div>';
-      var note = '';
-      if (it.ko) note += it.ko;
-      if (it.tip) note += (note ? ' · ' : '') + it.tip;
-      if (note) h += '<p class="pko">' + esc(note) + '</p>';
-      if (it.ex) h += '<p class="pex">' + markUp(it.ex, it.to) + '</p>';
+      if (it.ko) h += '<p class="pko"><span class="pk">\uB73B</span>' + esc(it.ko) + '</p>';
+      if (it.tip) h += '<p class="pko">' + esc(it.tip) + '</p>';
+      if (it.ex) h += '<p class="pex"><span class="pxl">이렇게 말해 봐</span> ' + markUp(it.ex, it.to) + '</p>' +
+                     '<div class="pexbtn"><button class="vbtn ghost" type="button" data-psent="' + esc(it.ex) + '">🔊 문장으로 듣기</button></div>';
       card.innerHTML = h;
       list.appendChild(card);
     });
     Array.prototype.forEach.call(list.querySelectorAll('[data-psay]'), function (b) {
       b.addEventListener('click', function () { speakText(b.getAttribute('data-psay'), 0.85); });
+    });
+    Array.prototype.forEach.call(list.querySelectorAll('[data-psent]'), function (b) {
+      b.addEventListener('click', function () { speakText(b.getAttribute('data-psent'), 0.88); });
     });
   }
 
@@ -2745,6 +3260,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = DiaryEngin
     var b = ensureBookWord(base);
     if (!b || !b[base]) return;
     b[base].learned = !b[base].learned;
+    b[base].learnedAt = new Date().toISOString();
     saveBook(b);
     paintVocabLearned(base);
     renderBook();
@@ -3006,6 +3522,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = DiaryEngin
 
   function deleteEntry(id) {
     var list = loadAll().filter(function (e) { return e.id !== id; });
+    markDeleted(id);        /* 다른 기기가 옛 일기를 다시 올려 살리는 일이 없게 */
     saveAll(list);
     if (editingId === id) { editingId = null; savedId = null; }
     renderAll();
@@ -3221,6 +3738,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = DiaryEngin
     var b = loadBook();
     if (!b[base]) return;
     b[base].learned = !b[base].learned;
+    b[base].learnedAt = new Date().toISOString();
     saveBook(b);
     renderBook();
     paintVocabLearned(base);
@@ -3293,10 +3811,14 @@ if (typeof module !== 'undefined' && module.exports) module.exports = DiaryEngin
     renderStars(en.stars || 3);
     var res = DiaryEngine.analyze(ta.value);
     if (res) {
+      res.raw = ta.value;
+      res.engineText = res.text;
       res.text = en.corrected || res.text;
       if (en.comment && en.comment.good) res.comment = en.comment;
+      if (en.tips && en.tips.length) res.tips = en.tips;
       if ((!res.vocab || !res.vocab.length) && en.vocab && en.vocab.length) res.vocab = en.vocab;
-      if ((!res.upgrades || !res.upgrades.length) && en.upgrades && en.upgrades.length) res.upgrades = en.upgrades;
+      if (en.upgrades && en.upgrades.length) res.upgrades = en.upgrades;
+      else if (res.text !== res.engineText) { try { res.upgrades = DiaryEngine.pickUpgrades(res.text); } catch (e) {} }
       showResult(res, { quiet: !!quiet });
     }
     setSaveState('', savedLabel(en.date));
@@ -3314,6 +3836,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = DiaryEngin
     renderEntryList();
     renderBook();
     placeholder.classList.remove('hide');
+    bootSync();                 /* ☁️ 다른 기기 기록 받아서 합치기 */
 
     var d = loadDraft();
     if (d && d.text && d.text.trim()) {
