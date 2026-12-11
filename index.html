@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#fff7e8">
 <!-- 배포할 때 publish-to-pages.sh 가 이 값을 판본 표시로 바꿔 넣습니다 (새 판본 자동 새로고침용). -->
-<meta name="board-build" content="cd536438a483">
+<meta name="board-build" content="1d904308465e">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="용우네 대시보드">
 <title>용우네 대시보드</title>
@@ -308,10 +308,10 @@
   body[data-skin]:not([data-skin="default"]) .card .cal-day.is-off { background: rgba(79, 184, 148, .62); }
   body[data-skin]:not([data-skin="default"]) .card .study-day.is-today { background: rgba(255, 246, 222, .58); }
   /* 공부 달력: 기록 있는 날·글씨가 유리에 묻히지 않게 */
-  body[data-skin]:not([data-skin="default"]) .card .study-day.is-pad { background: transparent; }
   body[data-skin]:not([data-skin="default"]) .card .study-day.has-items { background: rgba(255, 245, 214, .78); border-color: rgba(255, 204, 128, .9); }
   body[data-skin]:not([data-skin="default"]) .card .study-day.is-today { background: rgba(255, 238, 196, .88); }
   body[data-skin]:not([data-skin="default"]) .card .study-day-num { color: #45351f; }
+  body[data-skin]:not([data-skin="default"]) .card .study-day-head { color: #6d5f4c; }
   body[data-skin]:not([data-skin="default"]) .card .study-day.sun .study-day-num { color: #bf5c78; }
   body[data-skin]:not([data-skin="default"]) .card .study-day.sat .study-day-num { color: #5285c2; }
   body[data-skin]:not([data-skin="default"]) .card .study-cal-week { color: #6d5f4c; }
@@ -1210,14 +1210,20 @@
   .readlog-mark { flex: none; color: #4f9d6b; font-weight: 900; }
   .reads-item .icon-btn { width: 16px; height: 16px; font-size: 11px; margin-top: 1px; opacity: .62; }
   .reads-item .icon-btn:hover { opacity: 1; }
-  /* ── 🤍 용우 공부 기록 — 달력형 (날짜를 누르면 그날 기록을 고칩니다) ── */
+  /* ── 🤍 용우 공부 기록 — 주간 달력 (한 주 일곱 칸에 공부한 것을 그대로 보여 줌) ── */
   .card.study .card-head { margin-bottom: 0; }
   .study-cal { display: flex; flex-direction: column; gap: 4px; flex: 1 1 auto; min-height: 0; }
   .study-cal-bar { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex: none; }
+  .study-cal-label { display: flex; align-items: center; justify-content: center; gap: 5px; min-width: 0; flex: 1 1 auto; }
   .study-cal-month {
     font-size: 12px; font-weight: 900; color: #7a5231;
-    font-variant-numeric: tabular-nums; white-space: nowrap;
+    font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
+  .study-week-tag {
+    flex: none; padding: 0 6px; border: 1px solid #ffe3ac; border-radius: 999px;
+    background: #fff2d2; color: #9a6a12; font-size: 9px; font-weight: 900; white-space: nowrap;
+  }
+  .study-week-tag[hidden] { display: none; }
   .study-cal-nav {
     display: grid; place-items: center; width: 26px; height: 24px; flex: none;
     border: 1px solid #f0e6d4; border-radius: 8px; background: #fff;
@@ -1234,44 +1240,53 @@
   .study-week {
     display: grid;
     grid-template-columns: repeat(7, minmax(0, 1fr));
-    grid-auto-rows: minmax(0, 1fr);
     gap: 4px;
     flex: 1 1 auto;
     min-height: 0;
   }
   .study-day {
-    position: relative;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 1px;
+    align-items: stretch;
+    gap: 2px;
     min-height: 0;
-    padding: 1px;
+    padding: 3px 3px 4px;
     border: 1px solid #f1ebdf;
     border-radius: 9px;
     background: #fffdfa;
     font: inherit;
     color: #6b4526;
+    text-align: center;
     cursor: pointer;
     overflow: hidden;
   }
   .study-day:hover { background: #fff7e8; border-color: #ffd08a; }
   .study-day.has-items { background: #fffaf0; border-color: #ffe7b6; }
   .study-day.is-today { border-color: #ffd08a; background: #fffaf0; box-shadow: inset 0 0 0 1px #ffe6b4; }
-  .study-day.is-future { opacity: .55; }
-  .study-day.is-pad { border-color: transparent; background: transparent; box-shadow: none; cursor: default; }
-  .study-day.is-pad:hover { background: transparent; border-color: transparent; }
+  .study-day.is-future { opacity: .72; }
   .study-day.sun .study-day-num { color: #d97d95; }
   .study-day.sat .study-day-num { color: #6f9fd8; }
-  .study-day-num { font-size: 11px; font-weight: 900; line-height: 1.1; font-variant-numeric: tabular-nums; }
   .study-day.is-today .study-day-num { color: #c8831a; }
-  .study-day-badge {
-    min-width: 14px; padding: 0 3px; border-radius: 999px;
-    background: #ffe9b0; color: #8a6a2a;
-    font-size: 8.5px; font-weight: 900; line-height: 1.35; text-align: center;
+  .study-day-head {
+    display: flex; align-items: baseline; justify-content: center; gap: 3px; flex: none;
+    font-size: 9px; font-weight: 900; color: #a1927b; line-height: 1.2;
   }
-  .study-day.is-today .study-day-badge { background: #ffd98e; color: #7a5008; }
+  .study-day-num { font-size: 11.5px; font-weight: 900; line-height: 1.1; font-variant-numeric: tabular-nums; color: #6b4526; }
+  .study-day-items {
+    display: flex; flex-direction: column; align-items: stretch; gap: 2px;
+    flex: 1 1 auto; min-height: 0; overflow: hidden; margin-top: 1px;
+  }
+  .study-chip {
+    display: block; flex: none; padding: 1px 4px; border: 1px solid #ffe7b6; border-radius: 6px;
+    background: #fff6de; color: #8a6a2a;
+    font-size: 8.5px; font-weight: 800; line-height: 1.3;
+    white-space: normal; word-break: break-all; overflow-wrap: anywhere;
+    text-align: left;
+  }
+  .study-chip.is-more { border-color: #e7dfd0; background: #f3efe6; color: #8d8272; text-align: center; }
+  .study-chip.w-mission { border-color: #d5e6fb; background: #eff6ff; color: #3f72b5; }
+  .study-chip.w-study { border-color: #d3eedd; background: #eefaf2; color: #3c8558; }
+  .study-day-none { font-size: 8.5px; font-weight: 700; color: #bfae95; padding-top: 2px; }
 
   .gift-btn {
     flex: none;
@@ -1490,10 +1505,12 @@
     .study-cal-month { font-size: 13px; }
     .study-cal-nav { width: 30px; height: 28px; font-size: 16px; border-radius: 9px; }
     .study-cal-week { font-size: 9.5px; gap: 4px; }
-    .study-week { gap: 4px; grid-auto-rows: minmax(34px, 1fr); }
-    .study-day { border-radius: 9px; }
+    .study-week { gap: 4px; }
+    .study-day { border-radius: 9px; padding: 4px 3px 5px; }
+    .study-day-head { font-size: 9.5px; }
     .study-day-num { font-size: 11px; }
-    .study-day-badge { min-width: 15px; padding: 0 4px; font-size: 9px; }
+    .study-chip { padding: 1px 4px; font-size: 9px; border-radius: 6px; }
+    .study-day-none { font-size: 9px; }
     .card.reads .reads-form textarea { min-height: 124px; font-size: 12.5px; }
     .gift-btn { font-size: 9.5px; padding: 2px 8px; }
   }
@@ -2487,12 +2504,15 @@
     .card.study .count { padding: 1px 5px; font-size: 9px; }
     .study-cal { gap: 2px; }
     .study-cal-month { font-size: 10.5px; }
+    .study-week-tag { padding: 0 5px; font-size: 8px; }
     .study-cal-nav { width: 20px; height: 18px; font-size: 12px; border-radius: 6px; }
     .study-cal-week { font-size: 8px; gap: 3px; }
     .study-week { gap: 3px; }
-    .study-day { border-radius: 7px; }
+    .study-day { border-radius: 7px; padding: 2px 2px 3px; gap: 1px; }
+    .study-day-head { font-size: 8px; }
     .study-day-num { font-size: 9.5px; }
-    .study-day-badge { min-width: 12px; padding: 0 2px; font-size: 7.5px; }
+    .study-chip { padding: 0 3px; font-size: 8.2px; border-radius: 5px; line-height: 1.3; }
+    .study-day-none { font-size: 7.8px; }
 
     /* 낙서장 — 크게 쓰는 칸 + 그 아래 목록 */
     .card.reads { gap: 3px; }
@@ -2553,9 +2573,11 @@
     .study-cal-nav { width: 17px; height: 16px; font-size: 10px; border-radius: 5px; }
     .study-cal-week { font-size: 7px; gap: 2px; }
     .study-week { gap: 2px; }
-    .study-day { border-radius: 5px; }
+    .study-day { border-radius: 5px; padding: 1px 2px 2px; }
+    .study-day-head { font-size: 7px; }
     .study-day-num { font-size: 8.5px; }
-    .study-day-badge { min-width: 10px; padding: 0 2px; font-size: 6.8px; }
+    .study-chip { padding: 0 2px; font-size: 7px; border-radius: 4px; }
+    .study-day-none { font-size: 7px; }
     .gift-btn { font-size: 9px; padding: 1px 6px; }
     .card.reads .reads-form textarea { min-height: 66px; font-size: 9.5px; }
     .card.reads .empty { display: none; }
@@ -2686,15 +2708,18 @@
     .card.reads .card-head h2 { font-size: 9.5px; }
     .card.study .gift-btn { padding: 0 4px; font-size: 8px; }
     .card.study .count { font-size: 7.5px; }
-    /* 낮은 화면에서도 달력은 일곱 칸 그대로 */
+    /* 낮은 화면에서도 한 주 일곱 칸 그대로 */
     .study-cal { gap: 1px; }
     .study-cal-month { font-size: 8px; }
+    .study-week-tag { padding: 0 4px; font-size: 6.5px; }
     .study-cal-nav { width: 13px; height: 13px; font-size: 9px; border-radius: 4px; }
     .study-cal-week { font-size: 6px; gap: 2px; }
-    .study-week { gap: 2px; grid-auto-rows: minmax(12px, 1fr); }
-    .study-day { border-radius: 4px; padding: 0; gap: 0; }
+    .study-week { gap: 2px; }
+    .study-day { border-radius: 4px; padding: 0 1px 1px; gap: 0; }
+    .study-day-head { font-size: 6px; }
     .study-day-num { font-size: 7.5px; line-height: 1.1; }
-    .study-day-badge { min-width: 8px; padding: 0 1px; font-size: 6px; line-height: 1.3; }
+    .study-chip { padding: 0 1px; font-size: 6px; border-radius: 3px; line-height: 1.25; }
+    .study-day-none { font-size: 6px; }
     .card.reads .reads-form { gap: 2px; }
     .card.reads .reads-form textarea { min-height: 54px; padding: 3px 5px; font-size: 9px; line-height: 1.35; border-radius: 5px; }
     .card.reads .reads-form .btn { min-height: 17px; padding: 0 6px; font-size: 8.5px; border-radius: 5px; flex: 0 0 auto; }
@@ -3245,14 +3270,17 @@
         </div>
         <div class="study-cal">
           <div class="study-cal-bar">
-            <button class="study-cal-nav" id="studyPrev" type="button" aria-label="이전 달">‹</button>
-            <span class="study-cal-month" id="studyMonthLabel" aria-live="polite"></span>
-            <button class="study-cal-nav" id="studyNext" type="button" aria-label="다음 달">›</button>
+            <button class="study-cal-nav" id="studyPrev" type="button" aria-label="지난 주">‹</button>
+            <span class="study-cal-label">
+              <span class="study-cal-month" id="studyMonthLabel" aria-live="polite"></span>
+              <span class="study-week-tag" id="studyWeekTag" hidden>이번 주</span>
+            </span>
+            <button class="study-cal-nav" id="studyNext" type="button" aria-label="다음 주">›</button>
           </div>
           <div class="study-cal-week" aria-hidden="true">
             <span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
           </div>
-          <div class="study-week" id="studyWeek" role="group" aria-label="용우 공부 기록 달력 — 날짜를 누르면 그날 기록을 고칩니다"></div>
+          <div class="study-week" id="studyWeek" role="group" aria-label="이번 주 용우 공부 기록 — 날짜를 누르면 그날 기록을 고칩니다"></div>
         </div>
       </section>
 
@@ -4973,11 +5001,11 @@
           if (t && titles.indexOf(t) < 0) titles.push(t);
         });
         if (titles.length) clean[prefix] = titles;
+        /* 직접 적은 칸은 '다 지웠음'도 남깁니다 (다른 기기에서 되살아나지 않게) */
+        else if (prefix === STUDY_PREFIX) clean[prefix] = [];
       });
       /* 공부 기록을 마지막으로 고친 시각 — 기기끼리 합칠 때 지운 항목이 되살아나지 않게 */
-      if (Object.keys(clean).length && typeof day.studyAt === 'number' && day.studyAt > 0) {
-        clean.studyAt = day.studyAt;
-      }
+      if (typeof day.studyAt === 'number' && day.studyAt > 0) clean.studyAt = day.studyAt;
       if (Object.keys(clean).length) out[date] = clean;
     });
     return pruneQuestLog(out);
@@ -5005,7 +5033,9 @@
       });
     });
 
-    /* 직접 적은 공부 기록: 고친 시각이 더 새것인 쪽을 그대로 씁니다 (지운 것이 되살지 않게) */
+    /* 직접 적은 공부 기록: 고친 시각(studyAt)이 더 새것인 쪽을 통째로 씁니다.
+       '다 지워서 studyAt 만 남은 상태'도 하나의 값으로 보아, 지운 것이 다른 기기에서
+       되살아나지 않습니다. */
     var dates = {};
     [a, b].forEach(function (src) {
       if (!src || typeof src !== 'object' || Array.isArray(src)) return;
@@ -5016,28 +5046,39 @@
       var sideB = b && b[date] ? b[date] : null;
       var listA = sideA && Array.isArray(sideA.study) ? sideA.study : null;
       var listB = sideB && Array.isArray(sideB.study) ? sideB.study : null;
-      if (!listA && !listB) {
-        /* 고친 시각만 남은 날은 버립니다 */
+      var atA = sideA && typeof sideA.studyAt === 'number' ? sideA.studyAt : 0;
+      var atB = sideB && typeof sideB.studyAt === 'number' ? sideB.studyAt : 0;
+      var touchedA = !!listA || atA > 0;
+      var touchedB = !!listB || atB > 0;
+      if (!touchedA && !touchedB) {
         if (out[date] && !Object.keys(out[date]).length) delete out[date];
         return;
       }
-      var atA = sideA && typeof sideA.studyAt === 'number' ? sideA.studyAt : 0;
-      var atB = sideB && typeof sideB.studyAt === 'number' ? sideB.studyAt : 0;
+
       var picked;
-      if (atA && atB && atA !== atB) picked = atA > atB ? listA : listB;
-      else if (listA && listB) {
-        picked = listA.slice();
-        listB.forEach(function (t) { if (picked.indexOf(t) < 0) picked.push(t); });
-      } else picked = (listA || listB || []).slice();
+      var stamp;
+      if (touchedA && touchedB) {
+        if (atA && atB && atA !== atB) {
+          picked = (atA > atB ? listA : listB) || [];
+        } else if (listA && listB) {
+          picked = listA.slice();
+          listB.forEach(function (t) { if (picked.indexOf(t) < 0) picked.push(t); });
+        } else {
+          picked = (listA || listB || []).slice();
+        }
+        stamp = Math.max(atA, atB);
+      } else if (touchedA) {
+        picked = (listA || []).slice();
+        stamp = atA;
+      } else {
+        picked = (listB || []).slice();
+        stamp = atB;
+      }
 
       if (!out[date]) out[date] = {};
-      if (picked && picked.length) {
-        out[date].study = picked;
-        out[date].studyAt = Math.max(atA, atB);
-      } else {
-        delete out[date].study;
-        delete out[date].studyAt;
-      }
+      if (picked && picked.length) out[date].study = picked;
+      else delete out[date].study;
+      if (stamp) out[date].studyAt = stamp;
       if (!Object.keys(out[date]).length) delete out[date];
     });
 
@@ -6916,23 +6957,34 @@
     return true;
   }
 
-  /* ── 🗓️ 용우 공부 기록 (달력형 + 날짜별 고치기) ─────────────
+  /* ── 🗓️ 용우 공부 기록 (한 주짜리 달력 + 날짜별 고치기) ─────────
      하루 기록은 state.questLog[날짜] 에 그대로 남습니다:
        yongwoo·mission 칸 = 할 일·미션에서 자동으로 쌓인 것
        study 칸           = 달력에서 직접 적은 것
+     일곱 칸(일~토) 안에 그날 공부한 것을 그대로 보여 주고,
      날짜를 누르면 그날 기록을 고치고 지우고 더할 수 있습니다. */
   var STUDY_TEXT_MAX = 80;
   var STUDY_WHO_LABEL = { yongwoo: '용우', mission: '미션', study: '직접' };
+  var STUDY_CHIP_MOST = 5;       /* 칸마다 보여 줄 기록 개수 (넘으면 +N) */
 
-  /* 달력에 지금 보이는 달 (해 · 달) */
+  /* 달력에 지금 보이는 주 — 그 주에 속한 아무 날 하나를 기준으로 둡니다 */
   var studyView = null;
-  function studyViewMonth() {
-    if (!studyView) {
-      var d = parseLocal(kstDateKey());
-      if (!d) d = new Date();
-      studyView = { year: d.getFullYear(), month: d.getMonth() };
+  function studyAnchorKey() {
+    if (!studyView || !studyView.key) {
+      studyView = { key: kstDateKey() };
     }
-    return studyView;
+    return studyView.key;
+  }
+
+  /* 기준 날짜가 든 주의 일요일~토요일 일곱 날 */
+  function studyWeekKeys(anchorKey) {
+    var d = parseLocal(anchorKey);
+    if (!d) d = parseLocal(kstDateKey());
+    if (!d) d = new Date();
+    var start = shiftDateKey(dateKey(d), -d.getDay());
+    var out = [];
+    for (var i = 0; i < 7; i++) out.push(shiftDateKey(start, i));
+    return out;
   }
 
   /* 그날의 공부 기록 { 칸, 자리, 글 } — 같은 글은 한 번만 */
@@ -6960,36 +7012,27 @@
   function renderStudyWeek() {
     var host = document.getElementById('studyWeek');
     if (!host) return;
-    var view = studyViewMonth();
-    var y = view.year;
-    var m = view.month;
     var today = kstDateKey();
+    var keys = studyWeekKeys(studyAnchorKey());
+    var thisWeek = keys.indexOf(today) >= 0;
+    var firstDay = parseLocal(keys[0]);
+    var lastDay = parseLocal(keys[6]);
 
     var monthLabel = document.getElementById('studyMonthLabel');
-    if (monthLabel) monthLabel.textContent = y + '년 ' + (m + 1) + '월';
-
-    var first = new Date(y, m, 1);
-    var daysInMonth = new Date(y, m + 1, 0).getDate();
-    var cells = [];
-    var i;
-    for (i = 0; i < first.getDay(); i++) cells.push(null);
-    for (i = 1; i <= daysInMonth; i++) cells.push(new Date(y, m, i));
-    while (cells.length % 7 !== 0) cells.push(null);
+    if (monthLabel && firstDay && lastDay) {
+      monthLabel.textContent = (firstDay.getMonth() + 1) + '월 ' + firstDay.getDate() + '일 ~ '
+        + (lastDay.getMonth() + 1) + '월 ' + lastDay.getDate() + '일';
+    }
+    var weekTag = document.getElementById('studyWeekTag');
+    if (weekTag) weekTag.hidden = !thisWeek;
 
     var dayCount = 0;
     var total = 0;
     host.textContent = '';
 
-    cells.forEach(function (date) {
-      if (!date) {
-        var pad = document.createElement('span');
-        pad.className = 'study-day is-pad';
-        pad.setAttribute('aria-hidden', 'true');
-        host.appendChild(pad);
-        return;
-      }
-
-      var key = dateKey(date);
+    keys.forEach(function (key) {
+      var d = parseLocal(key);
+      if (!d) return;
       var entries = studyEntriesForDay(key);
       var texts = entries.map(function (entry) { return entry.text; });
       if (entries.length) { dayCount++; total += entries.length; }
@@ -6997,37 +7040,62 @@
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'study-day'
-        + (date.getDay() === 0 ? ' sun' : '')
-        + (date.getDay() === 6 ? ' sat' : '')
+        + (d.getDay() === 0 ? ' sun' : '')
+        + (d.getDay() === 6 ? ' sat' : '')
         + (entries.length ? ' has-items' : '')
         + (key === today ? ' is-today' : '')
         + (key > today ? ' is-future' : '');
       btn.setAttribute('data-date', key);
       btn.setAttribute('data-count', String(entries.length));
 
-      var label = (m + 1) + '월 ' + date.getDate() + '일 ' + WEEKDAYS_SHORT[date.getDay()] + '요일';
+      var label = (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + WEEKDAYS[d.getDay()];
       label += entries.length ? ', 공부 ' + entries.length + '개: ' + texts.join(', ') : ', 공부 기록 없음';
       btn.setAttribute('aria-label', label);
       btn.title = entries.length ? texts.join(' · ') : '눌러서 공부 기록을 적어 두세요';
 
-      var num = document.createElement('span');
+      var head = document.createElement('span');
+      head.className = 'study-day-head';
+      var wd = document.createElement('span');
+      wd.textContent = WEEKDAYS_SHORT[d.getDay()];
+      var num = document.createElement('b');
       num.className = 'study-day-num';
-      num.textContent = String(date.getDate());
-      btn.appendChild(num);
+      num.textContent = String(d.getDate());
+      head.appendChild(wd);
+      head.appendChild(num);
+      btn.appendChild(head);
 
-      if (entries.length) {
-        var badge = document.createElement('span');
-        badge.className = 'study-day-badge';
-        badge.textContent = entries.length > 9 ? '9+' : String(entries.length);
-        btn.appendChild(badge);
+      var box = document.createElement('span');
+      box.className = 'study-day-items';
+      if (!entries.length) {
+        var none = document.createElement('span');
+        none.className = 'study-day-none';
+        none.textContent = '＋';
+        box.appendChild(none);
+      } else {
+        entries.slice(0, STUDY_CHIP_MOST).forEach(function (entry) {
+          var chip = document.createElement('span');
+          chip.className = 'study-chip' + (entry.prefix === 'yongwoo' ? '' : ' w-' + entry.prefix);
+          chip.textContent = entry.text;
+          chip.title = entry.text;
+          box.appendChild(chip);
+        });
+        if (entries.length > STUDY_CHIP_MOST) {
+          var more = document.createElement('span');
+          more.className = 'study-chip is-more';
+          more.textContent = '+' + (entries.length - STUDY_CHIP_MOST);
+          box.appendChild(more);
+        }
       }
+      btn.appendChild(box);
 
       btn.addEventListener('click', function () { openStudyDay(key); });
       host.appendChild(btn);
     });
 
     var countEl = document.getElementById('studyCount');
-    if (countEl) countEl.textContent = (m + 1) + '월 ' + dayCount + '일 · ' + total + '개 공부';
+    if (countEl) {
+      countEl.textContent = (thisWeek ? '이번 주 ' : '') + dayCount + '일 · ' + total + '개 공부';
+    }
     var stars = totalStars();
     var starsEl = document.getElementById('studyStars');
     if (starsEl) starsEl.textContent = '⭐ ' + stars + '개';
@@ -7040,10 +7108,9 @@
     }
   }
 
-  function shiftStudyMonth(delta) {
-    var view = studyViewMonth();
-    var d = new Date(view.year, view.month + delta, 1);
-    studyView = { year: d.getFullYear(), month: d.getMonth() };
+  /* 지난 주 / 다음 주 */
+  function shiftStudyWeek(delta) {
+    studyView = { key: shiftDateKey(studyAnchorKey(), delta * 7) };
     renderStudyWeek();
   }
 
@@ -7083,12 +7150,10 @@
       if (titles.length) next[prefix] = titles;
       else delete next[prefix];
     });
-    if (Object.keys(next).length) {
-      next.studyAt = Date.now();
-      state.questLog[key] = next;
-    } else {
-      delete state.questLog[key];
-    }
+    /* 고친 시각을 늘 남깁니다 — 그날 기록을 다 지웠어도 '지웠다'는 표시가 되어
+       다른 기기에서 옛 기록이 되살아나지 않습니다. */
+    next.studyAt = Date.now();
+    state.questLog[key] = next;
     saveQuestLog();       /* 이 기기 저장 + 다른 기기로 올리기 */
     refreshStudyViews();
   }
@@ -7872,9 +7937,9 @@
   document.getElementById('readLogClose').addEventListener('click', closeReadLog);
   document.getElementById('readLogBackdrop').addEventListener('click', closeReadLog);
 
-  /* 🗓️ 공부 기록 달력 — 달 넘기기 · 날짜 고치기 */
-  document.getElementById('studyPrev').addEventListener('click', function () { shiftStudyMonth(-1); });
-  document.getElementById('studyNext').addEventListener('click', function () { shiftStudyMonth(1); });
+  /* 🗓️ 공부 기록 달력 — 주 넘기기 · 날짜 고치기 */
+  document.getElementById('studyPrev').addEventListener('click', function () { shiftStudyWeek(-1); });
+  document.getElementById('studyNext').addEventListener('click', function () { shiftStudyWeek(1); });
   document.getElementById('studyDayClose').addEventListener('click', closeStudyDay);
   document.getElementById('studyDayBackdrop').addEventListener('click', closeStudyDay);
   document.getElementById('studyDayForm').addEventListener('submit', function (event) {
