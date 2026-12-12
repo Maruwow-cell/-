@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#fff7e8">
 <!-- 배포할 때 publish-to-pages.sh 가 이 값을 판본 표시로 바꿔 넣습니다 (새 판본 자동 새로고침용). -->
-<meta name="board-build" content="81030cdf58c8">
+<meta name="board-build" content="b68978dbde1b">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="용우네 대시보드">
 <title>용우네 대시보드</title>
@@ -611,34 +611,34 @@
   .diary-banner {
     display: flex;
     align-items: center;
-    gap: 7px;
+    gap: 10px;
     width: 100%;
     min-width: 0;
-    padding: 9px 13px;
-    border: 2px solid #e9b25e;
+    padding: 14px 18px;
+    border: 2.5px solid #e9b25e;
     border-radius: 999px;
     background: linear-gradient(135deg, #fff3d0 0%, #ffe3b4 48%, #ffd59b 100%);
     color: #7a4a06;
     font: inherit;
-    font-size: 16px;
+    font-size: 18px;
     font-weight: 900;
     letter-spacing: -.02em;
     line-height: 1.15;
     text-align: left;
     cursor: pointer;
-    box-shadow: 0 3px 0 rgba(190, 130, 40, .28), inset 0 1px 0 rgba(255, 255, 255, .85);
+    box-shadow: 0 4px 0 rgba(190, 130, 40, .28), inset 0 2px 0 rgba(255, 255, 255, .9);
   }
-  .diary-banner .db-ebi { flex: none; font-size: 21px; line-height: 1; transform: rotate(-8deg); }
+  .diary-banner .db-ebi { flex: none; font-size: 28px; line-height: 1; transform: rotate(-8deg); }
   .diary-banner .db-t { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .diary-banner .db-go {
     flex: none;
     margin-left: auto;
-    padding: 2px 9px;
-    border: 1px solid #eccb8f;
+    padding: 4px 13px;
+    border: 1.5px solid #eccb8f;
     border-radius: 999px;
     background: #fffaf0;
     color: #8a5a12;
-    font-size: 12px;
+    font-size: 13.5px;
     font-weight: 900;
     white-space: nowrap;
   }
@@ -1228,7 +1228,7 @@
   .readlog-mark { flex: none; color: #4f9d6b; font-weight: 900; }
   .reads-item .icon-btn { width: 16px; height: 16px; font-size: 11px; margin-top: 1px; opacity: .62; }
   .reads-item .icon-btn:hover { opacity: 1; }
-  /* ── 📚 용우 공부 기록 — 이번 주(월~일) 7칸 · 칸을 눌러 빨강→파랑 · 치이카와 진화 ── */
+  /* ── 📚 용우 공부 기록 — 이번 주(월~일) 7칸 · 칸을 눌러 빨강→파랑 · 우사기 진화 ── */
   .card.study {
     background: linear-gradient(180deg, #fffdf5 0%, #ffffff 52%, #f6fbff 100%);
     border-color: #ffe7bd;
@@ -1317,7 +1317,7 @@
   .study-item-add:hover { border-color: #ffcb74; color: #c8831a; background: #fff8ea; }
   .study-day-none { font-size: 8.5px; font-weight: 700; color: #c3b39b; text-align: center; margin: 2px 0 0; }
 
-  /* 🐹 치이카와 진화 — 이번 주 완료 수만큼 자랍니다 */
+  /* 🐰 우사기 진화 — 이번 주 완료율만큼 자랍니다 */
   .study-buddy {
     display: flex; align-items: center; gap: 8px; flex: none;
     margin-top: 1px; padding: 4px 9px 4px 5px;
@@ -1330,13 +1330,55 @@
     filter: drop-shadow(0 3px 5px rgba(120, 104, 74, .16));
     transition: transform .3s ease;
   }
-  .study-buddy[data-lv="5"] .sb-figure img { transform: scale(1.06); }
+  .study-buddy[data-lv="5"] .sb-figure img { filter: drop-shadow(0 0 10px rgba(255, 214, 120, .85)) drop-shadow(0 3px 5px rgba(120, 104, 74, .16)); }
   .study-buddy.is-levelup .sb-figure img { animation: sbPop .8s ease; }
   @keyframes sbPop {
     0% { transform: scale(.86) rotate(-4deg); }
     45% { transform: scale(1.12) rotate(3deg); }
     100% { transform: scale(1) rotate(0); }
   }
+
+  /* ═══ 🐰 우사기 움짤 — 통통 튀는 바운스 · 좌우 까딱 스웨이 · 흘러가는 음표 ═══
+     핀터레스트에서 보내 준 우사기 그림들(콧노래 · 걷기 · 깡충 뛰기 · 나무 사이에서
+     빼꼼)의 움직임을 그대로 살려, 가만히 있어도 살아 움직이는 스티커처럼 보이게 합니다. */
+  @keyframes usagiBob {
+    0%   { transform: translateY(0)     rotate(-2.4deg) scale(1, 1); }
+    22%  { transform: translateY(-6px)  rotate(-.6deg)  scale(.986, 1.02); }
+    46%  { transform: translateY(0)     rotate(2.4deg)  scale(1.02, .985); }
+    70%  { transform: translateY(-3.5px) rotate(.8deg)  scale(1, 1); }
+    100% { transform: translateY(0)     rotate(-2.4deg) scale(1, 1); }
+  }
+  @keyframes usagiHop {
+    0%, 100% { transform: translateY(0) scale(1, 1) rotate(0); }
+    16% { transform: translateY(3px) scale(1.07, .91) rotate(-3deg); }
+    44% { transform: translateY(-18px) scale(.95, 1.07) rotate(3deg); }
+    70% { transform: translateY(0) scale(1.06, .94) rotate(-1deg); }
+    85% { transform: translateY(-6px) scale(1, 1) rotate(1deg); }
+  }
+  @keyframes noteRise {
+    0%   { opacity: 0; transform: translateY(8px) scale(.7) rotate(-8deg); }
+    22%  { opacity: .95; }
+    70%  { opacity: .8; transform: translateY(-14px) scale(1.02) rotate(6deg); }
+    100% { opacity: 0; transform: translateY(-24px) scale(1.06) rotate(12deg); }
+  }
+
+  /* 공부 기록 우사기 — 살아 움직이는 스티커 */
+  .sb-figure { position: relative; }
+  .sb-figure img { transform-origin: 50% 92%; animation: usagiBob 2.7s ease-in-out infinite; }
+  .study-buddy.is-hop .sb-figure img { animation: usagiHop .78s cubic-bezier(.2, .9, .3, 1.35); }
+  .sb-figure::before,
+  .sb-figure::after {
+    position: absolute; pointer-events: none; line-height: 1; opacity: 0;
+    filter: drop-shadow(0 1px 1px rgba(150, 120, 70, .18));
+  }
+  .sb-figure::before { content: "🎵"; left: 0; top: 6px; font-size: 15px; animation: noteRise 3.6s ease-in-out infinite; }
+  .sb-figure::after  { content: "✨"; left: 4px; bottom: 12px; font-size: 13px; animation: noteRise 3.6s ease-in-out 1.7s infinite; }
+
+  /* 용우 할 일·미션 우사기 — 같은 움직임, 체크하면 신나게 한 번 뛰다 */
+  .card.todo[data-who="yongwoo"] .buddy,
+  .card.mission .buddy { transform-origin: 50% 92%; animation: usagiBob 2.95s ease-in-out infinite; }
+  .card.todo[data-who="yongwoo"] .buddy.is-hop,
+  .card.mission .buddy.is-hop { animation: usagiHop .78s cubic-bezier(.2, .9, .3, 1.35); }
   .sb-main { min-width: 0; flex: 1 1 auto; display: flex; flex-direction: column; gap: 3px; }
   .sb-top { display: flex; align-items: baseline; gap: 6px; min-width: 0; }
   .sb-lv {
@@ -2387,11 +2429,11 @@
     .col-yongwoo { grid-area: c1; }
     .col-study { grid-area: c2; }
     .col-family { grid-area: c3; }
-    /* 공부 기록은 가로로: 왼쪽 주간 칸 · 오른쪽 치이카와 */
+    /* 공부 기록은 가로로: 왼쪽 주간 칸 · 오른쪽 우사기 */
     .card.study { padding: 7px 12px 8px; }
     .card.study .card-head { margin-bottom: 2px; }
     .study-main { flex-direction: row; align-items: stretch; gap: 12px; }
-    .study-main .study-buddy { width: 236px; align-self: center; }
+    .study-main .study-buddy { width: 330px; align-self: center; }
 
     .col { gap: 8px; min-height: 0; }
     /* 1단: 공부 기록(맨 위) + 일기장 배너 + 용우 할 일 / 2단: 낙서장 + 일정 / 3단: 엄마 · 아빠 */
@@ -2434,9 +2476,9 @@
     }
     .col-label::before { width: 5px; height: 5px; }
     .col-head { margin: 0; height: 15px; gap: 4px; }
-    .diary-banner { padding: 4px 9px; font-size: 12.5px; gap: 5px; border-width: 1.5px; }
-    .diary-banner .db-ebi { font-size: 16px; }
-    .diary-banner .db-go { padding: 0 6px; font-size: 9.5px; }
+    .diary-banner { padding: 15px 20px; font-size: 19px; gap: 11px; border-width: 2.5px; }
+    .diary-banner .db-ebi { font-size: 34px; }
+    .diary-banner .db-go { padding: 3px 12px; font-size: 12.5px; }
 
     /* ③ 카드 공통 콤팩트 */
     .card {
@@ -2546,7 +2588,7 @@
     .card.mission,
     .card.todo[data-who] {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 98px;
+      grid-template-columns: minmax(0, 1fr) clamp(138px, 38%, 200px);
       grid-template-rows: auto auto minmax(0, 1fr) auto auto;
       grid-template-areas:
         "head  head"
@@ -2610,6 +2652,9 @@
       justify-self: center;
       margin-bottom: 2px;
     }
+    /* 움직일 때 살짝 기우는 순간에도 우사기가 카드 밖으로 나가지 않게 좌우 여백 */
+    .card.todo[data-who="yongwoo"] .buddy,
+    .card.mission .buddy { width: calc(100% - 16px); margin: 0 8px 2px; }
     .card.mission .buddy-svg,
     .card.todo[data-who] .buddy-svg { filter: drop-shadow(0 4px 7px rgba(120, 104, 74, .14)); }
 
@@ -2634,11 +2679,14 @@
     .study-item { padding: 2px 4px; font-size: 8.8px; border-radius: 5px; line-height: 1.26; letter-spacing: -.02em; }
     .study-item-add { font-size: 8.5px; padding: 1px 3px; }
     .study-day-none { font-size: 8px; }
-    .study-buddy { padding: 3px 8px 3px 4px; gap: 7px; }
-    .sb-figure { width: 54px; height: 48px; }
-    .sb-lv { font-size: 11px; }
-    .sb-count, .sb-tip { font-size: 9px; }
-    .sb-bar { height: 6px; }
+    .study-buddy { padding: 2px 10px 2px 2px; gap: 10px; }
+    .sb-figure { width: 134px; height: 160px; }
+    .sb-main { gap: 4px; justify-content: center; }
+    .sb-top { flex-direction: column; align-items: flex-start; gap: 0; }
+    .sb-lv { font-size: 15px; max-width: 100%; }
+    .sb-count { margin-left: 0; font-size: 12px; }
+    .sb-tip { font-size: 10.5px; line-height: 1.3; white-space: normal; }
+    .sb-bar { height: 9px; }
 
     /* 낙서장 — 크게 쓰는 칸 + 그 아래 목록 */
     .card.reads { gap: 3px; }
@@ -2705,7 +2753,9 @@
     .study-item { padding: 0 2px; font-size: 7px; border-radius: 4px; }
     .study-item-add { font-size: 7px; }
     .study-day-none { font-size: 7px; }
-    .sb-figure { width: 44px; height: 40px; }
+    .sb-figure { width: 104px; height: 118px; }
+    .study-main .study-buddy { width: 262px; }
+    .card.todo[data-who] { grid-template-columns: minmax(0, 1fr) 96px; }
     .sb-lv { font-size: 10px; }
     .sb-count, .sb-tip { font-size: 8px; }
     .gift-btn { font-size: 9px; padding: 1px 6px; }
@@ -2734,10 +2784,11 @@
     .col { gap: 6px; }
     .col-label { display: none; }
     .col-head { height: 13px; }
-    .diary-banner { padding: 2px 7px; font-size: 11px; gap: 4px; }
-    .diary-banner .db-ebi { font-size: 13px; }
+    .diary-banner { padding: 9px 13px; font-size: 14px; gap: 7px; border-width: 2px; }
+    .diary-banner .db-ebi { font-size: 22px; }
     .diary-banner .db-go { display: none; }
-    .col-yongwoo { grid-template-rows: minmax(0, 1.45fr) auto minmax(0, 1fr); }
+    /* 1단은 라벨 · 일기장 배너 · 용우 할 일 순서 (공부 기록은 보드 맨 위로 옮겨져 첫 줄만 라벨) */
+    .col-yongwoo { grid-template-rows: auto auto minmax(0, 1fr); }
     .col-study { grid-template-rows: minmax(0, .95fr) minmax(0, 1.15fr); }
     .col-family { grid-template-rows: minmax(0, .95fr) minmax(0, .95fr) minmax(0, 1.1fr); }
     .card { padding: 6px 8px; border-radius: 12px; }
@@ -3295,16 +3346,16 @@
           <div class="study-week" id="studyWeek" role="group" aria-label="이번 주 용우 공부 기록 — 공부 이름을 누르면 완료로 바뀝니다"></div>
           </div>
 
-          <!-- 🐹 치이카와 진화 — 이번 주 완료 수만큼 자랍니다 -->
+          <!-- 🐰 우사기 진화 — 이번 주 완료율만큼 자랍니다 -->
           <div class="study-buddy" id="studyBuddy" data-lv="1" aria-live="polite">
-          <span class="sb-figure"><img id="studyBuddyImg" src="assets/chiikawa-study-lv1.png" alt=""></span>
+          <span class="sb-figure"><img id="studyBuddyImg" src="assets/buddy-usagi-lv0.png" alt=""></span>
           <div class="sb-main">
             <div class="sb-top">
-              <b class="sb-lv" id="studyBuddyLv">Lv.1 시작 치이카와</b>
+              <b class="sb-lv" id="studyBuddyLv">Lv.1 시작 우사기</b>
               <span class="sb-count" id="studyBuddyCount">이번 주 0 / 0개</span>
             </div>
             <span class="sb-bar"><span class="sb-fill" id="studyBuddyFill"></span></span>
-            <p class="sb-tip" id="studyBuddyTip">공부를 하나씩 누르면 치이카와가 자라요!</p>
+            <p class="sb-tip" id="studyBuddyTip">공부를 하나씩 누르면 우사기가 자라요!</p>
           </div>
         </div>
         </div>
@@ -3703,7 +3754,7 @@
     <div class="study-def-foot">
       <button class="study-mini is-default" id="studyDayAsDefault" type="button">이 목록을 요일 기본으로 저장</button>
     </div>
-    <p class="study-foot-note">여기서 바꾼 목록은 이 주 달력·치이카와 진화에 바로 반영되고, 다른 기기에도 함께 보여요.</p>
+    <p class="study-foot-note">여기서 바꾼 목록은 이 주 달력·우사기 진화에 바로 반영되고, 다른 기기에도 함께 보여요.</p>
   </div>
 </div>
 
@@ -5405,11 +5456,11 @@
   };
 
   var STUDY_LEVELS = [
-    { min: 0,   name: 'Lv.1 시작 치이카와',     img: 'assets/chiikawa-study-lv1.png', tip: '공부를 하나씩 누르면 치이카와가 자라요!' },
-    { min: 25,  name: 'Lv.2 책가방 치이카와',   img: 'assets/chiikawa-study-lv2.png', tip: '책가방을 멨어요!' },
-    { min: 50,  name: 'Lv.3 별요술봉 치이카와', img: 'assets/chiikawa-study-lv3.png', tip: '별요술봉을 들었어요! 반 넘게 했어요.' },
-    { min: 75,  name: 'Lv.4 왕관 치이카와',     img: 'assets/chiikawa-study-lv4.png', tip: '왕관을 썼어요! 조금만 더 하면 완성!' },
-    { min: 100, name: 'Lv.5 반짝 완성!',        img: 'assets/chiikawa-study-lv5.png', tip: '🎉 이번 주 공부 완성! 치이카와가 반짝반짝!' }
+    { min: 0,   name: 'Lv.1 시작 우사기',      img: 'assets/buddy-usagi-lv0.png', tip: '공부를 하나씩 누르면 우사기가 자라요!' },
+    { min: 25,  name: 'Lv.2 바람개비 우사기',  img: 'assets/buddy-usagi-lv1.png', tip: '바람개비를 들었어요!' },
+    { min: 50,  name: 'Lv.3 별요술봉 우사기',  img: 'assets/buddy-usagi-lv3.png', tip: '별요술봉을 들었어요! 반 넘게 했어요.' },
+    { min: 75,  name: 'Lv.4 자전거 우사기',    img: 'assets/buddy-usagi-lv4.png', tip: '자전거를 탔어요! 조금만 더 하면 완성!' },
+    { min: 100, name: 'Lv.5 반짝 완성!',       img: 'assets/buddy-usagi-final.png', tip: '🎉 이번 주 공부 완성! 반짝반짝 리본 우사기!' }
   ];
 
   var state = {
@@ -6488,6 +6539,29 @@
     return true;
   }
 
+  /* 🐰 우사기 움짤 — 체크해서 하나 해낼 때마다 신나게 한 번 뛰었습니다 */
+  var usagiHopTimers = {};
+  function usagiHop(cardId) {
+    var card = document.getElementById(cardId);
+    var buddy = card ? card.querySelector('.buddy') : null;
+    if (!buddy) return;
+    buddy.classList.remove('is-hop');
+    void buddy.offsetWidth;
+    buddy.classList.add('is-hop');
+    if (usagiHopTimers[cardId]) clearTimeout(usagiHopTimers[cardId]);
+    usagiHopTimers[cardId] = setTimeout(function () { buddy.classList.remove('is-hop'); }, 820);
+  }
+
+  function studyHop() {
+    var box = document.getElementById('studyBuddy');
+    if (!box) return;
+    box.classList.remove('is-hop');
+    void box.offsetWidth;
+    box.classList.add('is-hop');
+    if (usagiHopTimers.study) clearTimeout(usagiHopTimers.study);
+    usagiHopTimers.study = setTimeout(function () { box.classList.remove('is-hop'); }, 820);
+  }
+
   function toggleTodo(who, id) {
     var target = null;
     state.todos[who] = todosOf(who).map(function (todo) {
@@ -6496,6 +6570,7 @@
       return target;
     });
     if (!target) return;
+    if (target.done && who === 'yongwoo') usagiHop('todoCard-yongwoo');
 
     /* 용우 할 일은 체크하면 오늘 해낸 일로 기록하고 목록에서는 바로 지웁니다.
        마지막 하나까지 끝냈으면 오늘 날짜도 남겨 두어 보드가 달성 상태를 유지합니다. */
@@ -7301,13 +7376,16 @@
   function toggleStudyItem(key, id) {
     var items = materializeStudyDay(key);
     var found = false;
+    var checked = false;
     items = items.map(function (it) {
       if (String(it.id) !== String(id)) return it;
       found = true;
+      checked = !it.done;
       return { id: it.id, text: it.text, done: !it.done };
     });
     if (!found) return;
     writeStudyDayList(key, items);
+    if (checked) studyHop();
   }
 
   function studyWeekStats(keys) {
