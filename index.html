@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#fff7e8">
 <!-- 배포할 때 publish-to-pages.sh 가 이 값을 판본 표시로 바꿔 넣습니다 (새 판본 자동 새로고침용). -->
-<meta name="board-build" content="b68978dbde1b">
+<meta name="board-build" content="1e4bd2f051f0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="용우네 대시보드">
 <title>용우네 대시보드</title>
@@ -1325,13 +1325,16 @@
     background: linear-gradient(115deg, #f2f8ff 0%, #fffaf0 70%, #fff3f6 100%);
   }
   .sb-figure { flex: none; width: 92px; height: 76px; display: grid; place-items: center; }
-  .sb-figure img {
-    display: block; max-width: 100%; max-height: 100%;
-    filter: drop-shadow(0 3px 5px rgba(120, 104, 74, .16));
+  .sb-figure img, .sb-figure video {
+    display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%;
+    border-radius: 12px; background: transparent;
+    filter: drop-shadow(0 3px 5px rgba(120, 104, 74, .18));
     transition: transform .3s ease;
   }
-  .study-buddy[data-lv="5"] .sb-figure img { filter: drop-shadow(0 0 10px rgba(255, 214, 120, .85)) drop-shadow(0 3px 5px rgba(120, 104, 74, .16)); }
-  .study-buddy.is-levelup .sb-figure img { animation: sbPop .8s ease; }
+  .study-buddy[data-lv="5"] .sb-figure img,
+  .study-buddy[data-lv="5"] .sb-figure video { filter: drop-shadow(0 0 10px rgba(255, 214, 120, .85)) drop-shadow(0 3px 5px rgba(120, 104, 74, .18)); }
+  .study-buddy.is-levelup .sb-figure img,
+  .study-buddy.is-levelup .sb-figure video { animation: sbPop .8s ease; }
   @keyframes sbPop {
     0% { transform: scale(.86) rotate(-4deg); }
     45% { transform: scale(1.12) rotate(3deg); }
@@ -1362,17 +1365,13 @@
     100% { opacity: 0; transform: translateY(-24px) scale(1.06) rotate(12deg); }
   }
 
-  /* 공부 기록 우사기 — 살아 움직이는 스티커 */
+  /* 공부 기록 우사기 — 릴리님이 보낸 핀터레스트 움짤을 그대로 재생합니다.
+     (움짤 자체가 움직이므로 정지 그림용 바운스·음표 장식은 뺐습니다) */
   .sb-figure { position: relative; }
-  .sb-figure img { transform-origin: 50% 92%; animation: usagiBob 2.7s ease-in-out infinite; }
-  .study-buddy.is-hop .sb-figure img { animation: usagiHop .78s cubic-bezier(.2, .9, .3, 1.35); }
-  .sb-figure::before,
-  .sb-figure::after {
-    position: absolute; pointer-events: none; line-height: 1; opacity: 0;
-    filter: drop-shadow(0 1px 1px rgba(150, 120, 70, .18));
-  }
-  .sb-figure::before { content: "🎵"; left: 0; top: 6px; font-size: 15px; animation: noteRise 3.6s ease-in-out infinite; }
-  .sb-figure::after  { content: "✨"; left: 4px; bottom: 12px; font-size: 13px; animation: noteRise 3.6s ease-in-out 1.7s infinite; }
+  .study-buddy.is-hop .sb-figure img,
+  .study-buddy.is-hop .sb-figure video { animation: usagiHop .78s cubic-bezier(.2, .9, .3, 1.35); }
+  .sb-figure .sb-vid[hidden] { display: none; }
+  .sb-figure img[hidden] { display: none; }
 
   /* 용우 할 일·미션 우사기 — 같은 움직임, 체크하면 신나게 한 번 뛰다 */
   .card.todo[data-who="yongwoo"] .buddy,
@@ -3348,7 +3347,7 @@
 
           <!-- 🐰 우사기 진화 — 이번 주 완료율만큼 자랍니다 -->
           <div class="study-buddy" id="studyBuddy" data-lv="1" aria-live="polite">
-          <span class="sb-figure"><img id="studyBuddyImg" src="assets/buddy-usagi-lv0.png" alt=""></span>
+          <span class="sb-figure"><img id="studyBuddyImg" src="assets/study-pin-lv1.png" alt=""><video id="studyBuddyVid" class="sb-vid" muted loop playsinline preload="none" poster="assets/study-pin-lv5.png" aria-hidden="true" hidden></video></span>
           <div class="sb-main">
             <div class="sb-top">
               <b class="sb-lv" id="studyBuddyLv">Lv.1 시작 우사기</b>
@@ -5455,12 +5454,14 @@
     '6': []
   };
 
+  /* 릴리님이 보내 준 핀터레스트 움짤(진짜 움직이는 GIF·영상) 그대로 5단계 진화
+     lv1 콧노래 · lv2 우비 · lv3 달리기 · lv4 숲길 · lv5 파워업 영상 */
   var STUDY_LEVELS = [
-    { min: 0,   name: 'Lv.1 시작 우사기',      img: 'assets/buddy-usagi-lv0.png', tip: '공부를 하나씩 누르면 우사기가 자라요!' },
-    { min: 25,  name: 'Lv.2 바람개비 우사기',  img: 'assets/buddy-usagi-lv1.png', tip: '바람개비를 들었어요!' },
-    { min: 50,  name: 'Lv.3 별요술봉 우사기',  img: 'assets/buddy-usagi-lv3.png', tip: '별요술봉을 들었어요! 반 넘게 했어요.' },
-    { min: 75,  name: 'Lv.4 자전거 우사기',    img: 'assets/buddy-usagi-lv4.png', tip: '자전거를 탔어요! 조금만 더 하면 완성!' },
-    { min: 100, name: 'Lv.5 반짝 완성!',       img: 'assets/buddy-usagi-final.png', tip: '🎉 이번 주 공부 완성! 반짝반짝 리본 우사기!' }
+    { min: 0,   name: 'Lv.1 콧노래 우사기', img: 'assets/study-pin-lv1.gif', still: 'assets/study-pin-lv1.png', tip: '공부를 하나씩 누르면 우사기가 자라요!' },
+    { min: 25,  name: 'Lv.2 우비 우사기',   img: 'assets/study-pin-lv2.gif', still: 'assets/study-pin-lv2.png', tip: '우비 입고 씩씩하게 걸었어요!' },
+    { min: 50,  name: 'Lv.3 달리는 우사기', img: 'assets/study-pin-lv3.gif', still: 'assets/study-pin-lv3.png', tip: '언덕을 신나게 달려요! 반 넘게 했어요.' },
+    { min: 75,  name: 'Lv.4 숲길 우사기',   img: 'assets/study-pin-lv4.gif', still: 'assets/study-pin-lv4.png', tip: '노을 숲길을 걸었어요! 조금만 더 하면 완성!' },
+    { min: 100, name: 'Lv.5 반짝 완성!',    img: 'assets/study-pin-lv5.png', still: 'assets/study-pin-lv5.png', video: 'assets/study-pin-lv5.mp4', tip: '🎉 이번 주 공부 완성! 반짝반짝 파워업!' }
   ];
 
   var state = {
@@ -7405,16 +7406,38 @@
   }
 
   var studySeenLevel = -1;
+  function prefersReducedMotion() {
+    return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
   function renderStudyBuddy(stats, isThisWeek) {
     var lv = studyLevelFor(stats.pct, stats.total);
     var level = STUDY_LEVELS[lv];
     var img = document.getElementById('studyBuddyImg');
+    var vid = document.getElementById('studyBuddyVid');
     var nameEl = document.getElementById('studyBuddyLv');
     var countEl = document.getElementById('studyBuddyCount');
     var fillEl = document.getElementById('studyBuddyFill');
     var tipEl = document.getElementById('studyBuddyTip');
     var box = document.getElementById('studyBuddy');
-    if (img && img.getAttribute('src') !== level.img) img.setAttribute('src', level.img);
+    /* Lv.5 만 진짜 움직이는 영상(.mp4) — 나머지는 움직이는 GIF.
+       '움직임 줄이기'에서는 첫 장면 그림으로 멈춥니다. */
+    var reduce = prefersReducedMotion();
+    var useVideo = !!level.video && !reduce;
+    if (vid) {
+      vid.hidden = !useVideo;
+      if (useVideo) {
+        if (vid.getAttribute('src') !== level.video) { vid.setAttribute('src', level.video); vid.load(); }
+        var tried = vid.play();
+        if (tried && tried.catch) tried.catch(function () {});
+      } else if (!vid.paused) {
+        vid.pause();
+      }
+    }
+    if (img) {
+      img.hidden = useVideo;
+      var wantImg = (reduce && level.still) ? level.still : (level.img || level.still);
+      if (wantImg && img.getAttribute('src') !== wantImg) img.setAttribute('src', wantImg);
+    }
     if (nameEl) nameEl.textContent = level.name;
     if (countEl) countEl.textContent = (isThisWeek ? '이번 주 ' : '이 주 ') + stats.done + ' / ' + stats.total + '개';
     if (fillEl) fillEl.style.width = (stats.total ? stats.pct : 0) + '%';
