@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#fff7e8">
 <!-- 배포할 때 publish-to-pages.sh 가 이 값을 판본 표시로 바꿔 넣습니다 (새 판본 자동 새로고침용). -->
-<meta name="board-build" content="b9aaadf277a5">
+<meta name="board-build" content="a79aca848b80">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="용우네 대시보드">
 <title>용우네 대시보드</title>
@@ -1228,6 +1228,35 @@
   .readlog-mark { flex: none; color: #4f9d6b; font-weight: 900; }
   .reads-item .icon-btn { width: 16px; height: 16px; font-size: 11px; margin-top: 1px; opacity: .62; }
   .reads-item .icon-btn:hover { opacity: 1; }
+  /* 긴 메모: 눌러서 전체 보기 (목록은 네 줄만 보이고, 누르면 껍데기 없이 끝까지) */
+  .reads-item.is-long { cursor: pointer; }
+  .reads-item.is-long .reads-main { cursor: pointer; }
+  .reads-item.is-long .reads-text {
+    -webkit-mask-image: linear-gradient(180deg, #000 68%, rgba(0, 0, 0, .28));
+    mask-image: linear-gradient(180deg, #000 68%, rgba(0, 0, 0, .28));
+  }
+  .reads-open {
+    flex: none; align-self: center; padding: 1px 5px;
+    border: 1px solid #eddcc0; border-radius: 999px; background: #fffaf0;
+    color: #a08a6c; font: inherit; font-size: 8px; font-weight: 900; line-height: 1.35;
+    white-space: nowrap; cursor: pointer;
+  }
+  .reads-open:hover { background: #fff2d4; border-color: #ffcb74; color: #c8831a; }
+  .reads-item.is-long:hover .reads-open { border-color: #ffcb74; color: #c8831a; }
+  .read-view-panel { width: min(560px, 100%); }
+  .read-view-text {
+    margin: 0; padding: 11px 13px; border: 1px solid #f4ecdd; border-radius: 14px; background: #fff;
+    white-space: pre-wrap; word-break: break-word;
+    font-size: 13.5px; font-weight: 800; line-height: 1.62; color: #4a4032;
+  }
+  .read-view-foot { display: flex; justify-content: flex-end; gap: 6px; margin-top: 10px; flex: none; }
+  .read-view-foot .btn {
+    min-height: 34px; padding: 0 18px; font-size: 12px; border-radius: 10px;
+    background: linear-gradient(180deg, #ffdb84, #f7b02f); color: #4d3305;
+    border: 1px solid #f0b23c; box-shadow: 0 4px 10px rgba(180, 130, 20, .22);
+  }
+  .read-view-foot .btn:hover { filter: brightness(1.04); }
+  .read-view-foot .btn:disabled { opacity: .55; box-shadow: none; }
   /* ── 📚 용우 공부 기록 — 이번 주(월~일) 7칸 · 칸을 눌러 빨강→파랑 · 우사기 진화 ── */
   .card.study {
     background: linear-gradient(180deg, #fffdf5 0%, #ffffff 52%, #f6fbff 100%);
@@ -1291,28 +1320,34 @@
   .study-day.is-sun .study-day-num { color: #d97d95; }
   .study-day.is-sat .study-day-num { color: #6f9fd8; }
   .study-day-items {
-    display: flex; flex-direction: column; align-items: stretch; gap: 2px;
-    flex: 1 1 auto; min-height: 0; overflow-y: auto; scrollbar-width: thin;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: start; align-items: start; gap: 3px;
+    flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; scrollbar-width: thin;
   }
   .study-day-items::-webkit-scrollbar { width: 4px; }
   .study-day-items::-webkit-scrollbar-thumb { background: rgba(120, 104, 74, .18); border-radius: 999px; }
+  /* 공부 체크 버튼: 얇은 막대가 아니라 손으로 꾹 누르는 도톰한 타일 (두 줄 배치) */
   .study-item {
-    display: block; flex: none; width: 100%; padding: 2px 4px;
-    border: 1px solid #dd5c49; border-radius: 6px; background: #ffb5a9; color: #8c1d14;
-    font: inherit; font-size: 8.5px; font-weight: 900; line-height: 1.28;
-    white-space: normal; word-break: break-all; overflow-wrap: anywhere;
-    text-align: left; cursor: pointer;
-    transition: background .17s ease, color .17s ease, border-color .17s ease, transform .12s ease;
+    display: flex; align-items: center; justify-content: center;
+    flex: none; width: 100%; min-width: 0; min-height: 32px; padding: 4px 3px;
+    border: 1.5px solid #dd5c49; border-radius: 9px; background: #ffb5a9; color: #8c1d14;
+    font: inherit; font-size: 10px; font-weight: 900; line-height: 1.16;
+    white-space: normal; word-break: keep-all; overflow-wrap: anywhere;
+    text-align: center; cursor: pointer;
+    box-shadow: 0 1.5px 0 rgba(150, 40, 26, .18);
+    transition: background .17s ease, color .17s ease, border-color .17s ease, transform .12s ease, box-shadow .12s ease;
   }
   .study-item:hover { background: #ffa294; border-color: #c94836; }
-  .study-item:active { transform: scale(.96); }
-  .study-item.is-done { border-color: #4285d6; background: #b6d7ff; color: #0a4a8c; }
+  .study-item:active { transform: scale(.94); box-shadow: 0 0 0 rgba(150, 40, 26, .18); }
+  .study-item.is-done { border-color: #4285d6; background: #b6d7ff; color: #0a4a8c; box-shadow: 0 1.5px 0 rgba(30, 80, 150, .18); }
   .study-item.is-done:hover { background: #9cc7fb; border-color: #2f6fc0; }
   .study-item.is-done .tick { margin-right: 2px; }
+  /* '공부 더하기'는 두 칸을 다 쓰는 얄팍한 줄 하나 (체크 버튼과 헷갈리지 않게) */
   .study-item-add {
-    flex: none; padding: 1px 3px; border: 1px dashed #e6dcca; border-radius: 6px;
-    background: transparent; color: #bcab92; font: inherit; font-size: 8.5px; font-weight: 900;
-    line-height: 1.3; cursor: pointer;
+    grid-column: 1 / -1; flex: none; min-height: 18px; padding: 1px 3px;
+    border: 1px dashed #e6dcca; border-radius: 7px;
+    background: transparent; color: #bcab92; font: inherit; font-size: 9px; font-weight: 900;
+    line-height: 1.2; cursor: pointer;
   }
   .study-item-add:hover { border-color: #ffcb74; color: #c8831a; background: #fff8ea; }
   .study-day-none { font-size: 8.5px; font-weight: 700; color: #c3b39b; text-align: center; margin: 2px 0 0; }
@@ -1639,7 +1674,7 @@
   @media (max-width: 719px) {
     .study-cal { gap: 6px; }
     .study-week {
-      grid-template-columns: repeat(7, minmax(64px, 1fr));
+      grid-template-columns: repeat(7, minmax(96px, 1fr));
       overflow-x: auto; overflow-y: hidden;
       scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch;
       padding-bottom: 3px;
@@ -1652,8 +1687,8 @@
     .study-day { border-radius: 9px; padding: 4px 3px 5px; }
     .study-day-head { font-size: 9.5px; }
     .study-day-num { font-size: 11px; }
-    .study-item { padding: 4px 5px; font-size: 8.5px; border-radius: 7px; word-break: keep-all; overflow-wrap: normal; }
-    .study-item-add { font-size: 9.5px; padding: 2px 4px; }
+    .study-item { padding: 5px 2px; min-height: 40px; font-size: 9.6px; border-radius: 8px; line-height: 1.16; }
+    .study-item-add { font-size: 9.5px; padding: 2px 4px; min-height: 20px; }
     .study-day-none { font-size: 9px; }
     .study-buddy { padding: 6px 10px 6px 6px; }
     .sb-figure { width: 74px; height: 66px; }
@@ -2430,15 +2465,15 @@
     .col-study { grid-area: c2; }
     .col-family { grid-area: c3; }
     /* 공부 기록은 가로로: 왼쪽 주간 칸 · 오른쪽 우사기 */
-    .card.study { padding: 7px 12px 8px; }
+    .card.study { padding: 8px 12px 9px; min-height: 232px; }
     .card.study .card-head { margin-bottom: 2px; }
-    .study-main { flex-direction: row; align-items: stretch; gap: 12px; }
+    .study-main { flex: 1 1 auto; flex-direction: row; align-items: stretch; gap: 12px; min-height: 0; }
     .study-main .study-buddy { width: 330px; align-self: center; }
 
     .col { gap: 8px; min-height: 0; }
     /* 1단: 공부 기록(맨 위) + 일기장 배너 + 용우 할 일 / 2단: 낙서장 + 일정 / 3단: 엄마 · 아빠 */
     .col-yongwoo { grid-template-rows: auto auto minmax(0, 1fr); }
-    .col-study { grid-template-rows: auto minmax(0, .92fr) minmax(0, 1.18fr); }
+    .col-study { grid-template-rows: auto minmax(0, 1fr) minmax(232px, 1.1fr); }
     .col-family { grid-template-rows: auto minmax(0, .92fr) minmax(0, .92fr) minmax(0, 1.16fr); }
     /* 3단은 카드가 셋이라 조인다 (엄마·아빠 할 일은 한두 줄 + 목록 스크롤) */
     .col-family .card { padding: 5px 8px; }
@@ -2487,9 +2522,10 @@
     }
     .col-label::before { width: 5px; height: 5px; }
     .col-head { margin: 0; height: 15px; gap: 4px; }
-    .diary-banner { padding: 15px 20px; font-size: 19px; gap: 11px; border-width: 2.5px; }
+    .diary-banner { padding: 14px 18px; min-height: 94px; font-size: 18.5px; gap: 10px; border-width: 2.5px; }
     .diary-banner .db-ebi { font-size: 34px; }
-    .diary-banner .db-go { padding: 3px 12px; font-size: 12.5px; }
+    .diary-banner .db-t { white-space: normal; word-break: keep-all; line-height: 1.12; }
+    .diary-banner .db-go { padding: 3px 11px; font-size: 12.5px; }
 
     /* ③ 카드 공통 콤팩트 */
     .card {
@@ -2702,8 +2738,9 @@
     .study-day { border-radius: 7px; padding: 2px 2px 3px; gap: 2px; }
     .study-day-head { font-size: 8.5px; gap: 2px; padding: 2px 0 1px; }
     .study-day-num { font-size: 10px; }
-    .study-item { padding: 2px 4px; font-size: 8.8px; border-radius: 5px; line-height: 1.26; letter-spacing: -.02em; }
-    .study-item-add { font-size: 8.5px; padding: 1px 3px; }
+    .study-day-items { gap: 3px; }
+    .study-item { padding: 4px 2px; min-height: 38px; font-size: 9.6px; border-radius: 8px; line-height: 1.14; letter-spacing: -.03em; }
+    .study-item-add { font-size: 8px; padding: 1px 2px; min-height: 15px; border-radius: 5px; }
     .study-day-none { font-size: 8px; }
     .study-buddy { padding: 2px 10px 2px 2px; gap: 10px; }
     .sb-figure { width: 134px; height: 160px; }
@@ -2718,17 +2755,17 @@
     .card.reads { gap: 3px; }
     .card.reads .card-head { margin: 0; }
     .card.reads .card-head h2 { font-size: 11.5px; }
-    .card.reads .reads-form { gap: 3px; margin: 0; }
+    .card.reads .add-form.reads-form { gap: 3px; margin: 0; max-height: none; flex: 0 0 auto; min-height: auto; }
     .card.reads .reads-form textarea {
-      min-height: 84px; height: auto; flex: 1 1 auto;
-      padding: 5px 7px; font-size: 10px; line-height: 1.4; border-radius: 7px;
+      min-height: 44px; height: 44px; max-height: 44px; flex: none;
+      padding: 4px 7px; font-size: 10px; line-height: 1.35; border-radius: 7px;
     }
     .card.reads .reads-form .btn { min-height: 19px; padding: 0 9px; font-size: 9.5px; border-radius: 6px; }
     .reads-form-bar { gap: 3px; }
     .reads-form-bar .mic-btn { width: 22px; height: 19px; min-height: 19px; font-size: 10px; border-radius: 6px; }
-    .card.reads .reads-list { margin-top: 1px; gap: 2px; }
+    .card.reads .reads-list { margin-top: 1px; gap: 2px; flex: 1 1 auto; max-height: none; min-height: 0; }
     .card.reads .reads-item { padding: 1px 4px; border-radius: 6px; }
-    .card.reads .reads-text { font-size: 9.5px; -webkit-line-clamp: 3; }
+    .card.reads .reads-text { font-size: 9.5px; -webkit-line-clamp: 2; }
     .card.reads .reads-title { font-size: 9.5px; }
     .card.reads .reads-note { font-size: 8px; }
     .card.reads .reads-item .icon-btn { width: 14px; height: 14px; font-size: 10px; }
@@ -2759,6 +2796,9 @@
 
   /* 아이패드 프로처럼 높은 화면: 일정 상세를 두 줄까지 */
   @media (min-width: 960px) and (min-height: 900px) {
+    .card.study { min-height: 280px; }
+    .diary-banner { min-height: 104px; font-size: 21px; }
+    .diary-banner .db-go { padding: 4px 13px; font-size: 13.5px; }
     .mcal-day { font-size: 10px; border-radius: 6px; }
     .mcal-dot { width: 4px; height: 4px; }
     .mcal-dots { min-height: 5px; }
@@ -2769,6 +2809,7 @@
 
   /* 아이패드 가로라도 높이가 낮으면(사파리 툴바 등) 더 조인다 */  @media (min-width: 960px) and (max-height: 700px) {
     .card.study, .card.reads { padding: 4px 8px 5px; }
+    .card.study { min-height: 204px; }
     .study-cal-month { font-size: 9.5px; }
     .study-cal-nav { width: 17px; height: 16px; font-size: 10px; border-radius: 5px; }
     .study-cal-week { font-size: 7px; gap: 2px; }
@@ -2776,8 +2817,9 @@
     .study-day { border-radius: 5px; padding: 1px 2px 2px; }
     .study-day-head { font-size: 7px; }
     .study-day-num { font-size: 8.5px; }
-    .study-item { padding: 0 2px; font-size: 7px; border-radius: 4px; }
-    .study-item-add { font-size: 7px; }
+    .study-day-items { gap: 2px; }
+    .study-item { padding: 3px 1px; min-height: 32px; font-size: 8.6px; border-radius: 6px; line-height: 1.12; }
+    .study-item-add { font-size: 7px; min-height: 13px; padding: 0 2px; }
     .study-day-none { font-size: 7px; }
     .sb-figure { width: 104px; height: 118px; }
     .study-main .study-buddy { width: 262px; }
@@ -2785,7 +2827,7 @@
     .sb-lv { font-size: 10px; }
     .sb-count, .sb-tip { font-size: 8px; }
     .gift-btn { font-size: 9px; padding: 1px 6px; }
-    .card.reads .reads-form textarea { min-height: 66px; font-size: 9.5px; }
+    .card.reads .reads-form textarea { min-height: 44px; height: 44px; max-height: 44px; font-size: 9.5px; }
     .card.reads .empty { display: none; }
     .card.reads .reads-list { margin-top: 1px; }
     .card.reads .reads-item { padding: 2px 4px; }
@@ -2810,12 +2852,12 @@
     .col { gap: 6px; }
     .col-label { display: none; }
     .col-head { height: 13px; }
-    .diary-banner { padding: 9px 13px; font-size: 14px; gap: 7px; border-width: 2px; }
+    .diary-banner { padding: 9px 13px; min-height: 64px; font-size: 14px; gap: 7px; border-width: 2px; }
     .diary-banner .db-ebi { font-size: 22px; }
     .diary-banner .db-go { display: none; }
     /* 1단은 라벨 · 일기장 배너 · 용우 할 일 순서 (공부 기록은 보드 맨 위로 옮겨져 첫 줄만 라벨) */
     .col-yongwoo { grid-template-rows: auto auto minmax(0, 1fr); }
-    .col-study { grid-template-rows: minmax(0, .95fr) minmax(0, 1.15fr); }
+    .col-study { grid-template-rows: auto minmax(0, .92fr) minmax(0, 1.08fr); }
     .col-family { grid-template-rows: minmax(0, .95fr) minmax(0, .95fr) minmax(0, 1.1fr); }
     .card { padding: 6px 8px; border-radius: 12px; }
     .cal-day { min-height: 0; font-size: 8px; line-height: 1.1; }
@@ -3812,6 +3854,24 @@
     </div>
     <div class="history-body" id="readLogBody"></div>
     <p class="history-empty" id="readLogEmpty" hidden>아직 쌓인 메모가 없어요. 낙서장에서 확인 표시를 해 보세요!</p>
+  </div>
+</div>
+
+<!-- ══ 📖 낙서장 메모 끝까지 읽기 (모달) ═══════════════════════ -->
+<div class="history-modal" id="readViewModal" hidden>
+  <div class="history-backdrop" id="readViewBackdrop"></div>
+  <div class="history-panel read-view-panel" role="dialog" aria-modal="true" aria-labelledby="readViewTitle">
+    <div class="history-head">
+      <h2 id="readViewTitle">📖 낙서장 메모</h2>
+      <p class="history-sub" id="readViewSub">목록에서 잘린 부분까지 여기서 끝까지 읽어요.</p>
+      <button class="history-close" id="readViewClose" type="button" aria-label="메모 닫기">×</button>
+    </div>
+    <div class="history-body">
+      <p class="read-view-text" id="readViewText"></p>
+    </div>
+    <div class="read-view-foot">
+      <button class="btn btn-primary" id="readViewDone" type="button">✅ 다 읽었어요</button>
+    </div>
   </div>
 </div>
 
@@ -8008,6 +8068,7 @@
     state.reads.forEach(function (read) {
       var li = document.createElement('li');
       li.className = 'reads-item' + (read.done ? ' is-read' : '');
+      li.setAttribute('data-read-id', String(read.id));
 
       var check = document.createElement('label');
       check.className = 'reads-check';
@@ -8031,6 +8092,15 @@
         text.setAttribute('href', String(read.text).trim());
         text.setAttribute('target', '_blank');
         text.setAttribute('rel', 'noopener noreferrer');
+      } else {
+        /* 긴 메모는 눌러서 끝까지 펼쳐 봅니다 (확인·삭제 단추는 따로 동작) */
+        main.setAttribute('role', 'button');
+        main.setAttribute('tabindex', '0');
+        main.setAttribute('title', '눌러서 메모 전체 보기');
+        main.addEventListener('click', function () { openReadView(read.id); });
+        main.addEventListener('keydown', function (ev) {
+          if (ev && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); openReadView(read.id); }
+        });
       }
       main.appendChild(text);
       li.appendChild(main);
@@ -8040,6 +8110,7 @@
       }));
       host.appendChild(li);
     });
+    markLongReads(host);
 
     var empty = document.getElementById('readsEmpty');
     if (empty) empty.hidden = state.reads.length > 0;
@@ -8049,6 +8120,71 @@
       var unread = state.reads.filter(function (read) { return !read.done; }).length;
       count.textContent = state.reads.length ? (unread ? '확인 전 ' + unread + '개' : '다 봤어요') : '0개';
     }
+  }
+
+  /* ── 목록에서 잘린 긴 메모: '더 보기' 표시 ───────────────── */
+  function markLongReads(host) {
+    if (!host) return;
+    var rows = host.querySelectorAll('.reads-item');
+    for (var i = 0; i < rows.length; i++) {
+      var row = rows[i];
+      var t = row.querySelector('.reads-text');
+      if (!t || t.classList.contains('is-link')) continue;
+      var text = String(t.textContent || '');
+      /* 네 줄(좁은 화면은 세 줄)을 넘길 만큼 긴 메모만 '더 보기' */
+      var lines = text.split('\n').length;
+      if (lines <= 3 && text.length <= 96) continue;
+      row.classList.add('is-long');
+      var more = document.createElement('button');
+      more.type = 'button';
+      more.className = 'reads-open';
+      more.textContent = '더보기';
+      more.title = '메모 전체 보기';
+      more.setAttribute('aria-label', '메모 전체 보기');
+      more.addEventListener('click', function (ev) {
+        if (ev && ev.stopPropagation) ev.stopPropagation();
+        var rid = row.getAttribute('data-read-id');
+        if (rid) openReadView(rid);
+      });
+      row.insertBefore(more, row.querySelector('.icon-btn'));
+    }
+  }
+
+  /* ── 낙서장 메모 끝까지 읽기 (모달) ──────────────────────── */
+  var readViewId = '';
+
+  function openReadView(id) {
+    var read = null;
+    for (var i = 0; i < state.reads.length; i++) {
+      if (String(state.reads[i].id) === String(id)) { read = state.reads[i]; break; }
+    }
+    if (!read) return;
+    readViewId = String(read.id);
+    var textEl = document.getElementById('readViewText');
+    var subEl = document.getElementById('readViewSub');
+    var modal = document.getElementById('readViewModal');
+    if (textEl && textEl.parentNode) textEl.parentNode.scrollTop = 0;
+    if (textEl) textEl.textContent = read.text;
+    if (subEl) {
+      var lines = String(read.text).split('\n').length;
+      subEl.textContent = lines > 3
+        ? lines + '줄 메모예요. 끝까지 천천히 읽어 보세요.'
+        : '끝까지 읽어 보세요.';
+    }
+    var doneBtn = document.getElementById('readViewDone');
+    if (doneBtn) {
+      doneBtn.disabled = read.done === true;
+      doneBtn.textContent = read.done === true ? '✓ 다 읽었어요' : '✅ 다 읽었어요';
+    }
+    if (modal) modal.hidden = false;
+    var close = document.getElementById('readViewClose');
+    if (close && typeof close.focus === 'function') close.focus();
+  }
+
+  function closeReadView() {
+    var modal = document.getElementById('readViewModal');
+    if (modal) modal.hidden = true;
+    readViewId = '';
   }
 
   /* ── 📚 메모 누적 기록 ───────────────────────────── */
@@ -8442,6 +8578,7 @@
     if (event && (event.key === 'Escape' || event.key === 'Esc')) closeGift();
     if (event && (event.key === 'Escape' || event.key === 'Esc')) closeDiary();
     if (event && (event.key === 'Escape' || event.key === 'Esc')) closeReadLog();
+    if (event && (event.key === 'Escape' || event.key === 'Esc')) closeReadView();
     if (event && (event.key === 'Escape' || event.key === 'Esc')) closeStudyDay();
     if (event && (event.key === 'Escape' || event.key === 'Esc')) closeSkin();
   });
@@ -8479,6 +8616,15 @@
   document.getElementById('readLogBtn').addEventListener('click', openReadLog);
   document.getElementById('readLogClose').addEventListener('click', closeReadLog);
   document.getElementById('readLogBackdrop').addEventListener('click', closeReadLog);
+
+  /* 📖 낙서장 메모 끝까지 읽기 */
+  document.getElementById('readViewClose').addEventListener('click', closeReadView);
+  document.getElementById('readViewBackdrop').addEventListener('click', closeReadView);
+  document.getElementById('readViewDone').addEventListener('click', function () {
+    var id = readViewId;
+    closeReadView();
+    if (id) setReadDone(id, true);
+  });
 
   /* 🗓️ 공부 기록 달력 — 주 넘기기 · 날짜 고치기 */
   document.getElementById('studyPrev').addEventListener('click', function () { shiftStudyWeek(-1); });

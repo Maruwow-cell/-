@@ -227,6 +227,7 @@
   .rwc b{font-family:var(--eng);font-size:16px;color:#5C3E9E;line-height:1}
   .rwc .d{color:#9C8FB8}
   #rwSpeak{background:#EAF4FE;border-color:#8FC7F6}
+  #rwPaste{background:linear-gradient(160deg,#FFF6DC,#FFD98A);border-color:#DDA22F;color:#5A3B00;font-weight:900}
   #rwSave{background:linear-gradient(160deg,#C8F2DD,#7FD5AE);border-color:#2E7A55;color:#0C3B26;font-weight:900}
   .rwstate{margin-left:auto;font-size:12px;font-weight:800;color:var(--ok);background:var(--ok-bg);border:1.5px solid #A9E4C4;border-radius:999px;padding:3px 9px;line-height:1.35}
   .rwstate.pending{color:#8A5A00;background:#FFF6D2;border-color:#F2D98B}
@@ -494,6 +495,7 @@
           <span class="sub"><b id="rwChars">0</b><span class="u">자</span></span>
         </div>
         <div class="rwrow">
+          <button type="button" id="rwPaste" class="pick">📋 붙여넣기</button>
           <button type="button" id="rwSpeak">🔊 듣기</button>
           <button type="button" id="rwSave">💾 다시 쓴 글 저장</button>
           <span class="rwstate gone" id="rwState">아직 저장 전</span>
@@ -522,7 +524,7 @@
       </div>
       <div class="calbar">
         <div class="track"><i id="calBarFill" style="width:0%"></i></div>
-        <div class="calgoal"><span id="calBarText">이번 달 0일</span><span id="calBarGoal">목표 20일</span></div>
+        <div class="calgoal"><span id="calBarText">이번 달 0일</span><span id="calBarGoal">목표 100일</span></div>
       </div>
       <p class="calhint">🍤 새우튀김 도장이 찍힌 날을 누르면 그날 쓴 일기를 한눈에 볼 수 있어요.</p>
     </section>
@@ -1292,6 +1294,46 @@
   $('gptBtn').addEventListener('click', openGpt);
 
   /* ══════════ ✍️ 다시 써보자 ══════════ */
+  /* 📋 붙여넣기 — ChatGPT가 고쳐 준 글을 한 번에 가져옵니다.
+     · 클립보드 글을 읽어 다시 쓰기 칸에 넣고 카운트·임시저장·저장 표시를 바로 갱신
+     · 브라우저가 막으면 칸을 눌러 달라고 안내, 클립보드가 비었으면 그것도 알려 줌 */
+  function rwFillFromText(raw) {
+    var clean = String(raw || '').replace(/\r\n/g, '\n').replace(/\r/g, '\n').trim();
+    if (!clean) {
+      toast('복사된 글이 아직 없어요!');
+      try { rewriteTa.focus(); } catch (e) {}
+      return false;
+    }
+    var filled = false;
+    try {
+      rewriteTa.focus();
+      rewriteTa.setSelectionRange(0, rewriteTa.value.length);
+      /* execCommand 로 넣으면 휴대폰의 되돌리기(↶)도 그대로 살아 있어요 */
+      filled = document.execCommand && document.execCommand('insertText', false, clean);
+    } catch (e) { filled = false; }
+    if (!filled) {
+      rewriteTa.value = clean;
+      try { rewriteTa.setSelectionRange(clean.length, clean.length); } catch (e) {}
+    }
+    refreshRewriteCount();
+    queueDraft();
+    markRwDirty();
+    toast('📋 ChatGPT 글이에요! 읽어 보고 💾 다시 쓴 글 저장을 눌러요');
+    return true;
+  }
+
+  $('rwPaste').addEventListener('click', function () {
+    function noPaste() {
+      try { rewriteTa.focus(); } catch (e) {}
+      toast('입력칸을 한 번 눌러 ‘붙여넣기’를 눌러 주세요!');
+    }
+    if (navigator.clipboard && navigator.clipboard.readText) {
+      try {
+        navigator.clipboard.readText().then(function (txt) { rwFillFromText(txt); }, noPaste);
+      } catch (e) { noPaste(); }
+    } else noPaste();
+  });
+
   $('rwSpeak').addEventListener('click', function () {
     var txt = rewriteTa.value.trim();
     if (!txt && savedId) {
@@ -1498,7 +1540,7 @@
 
   /* ══════════ 📅 달력 ══════════ */
   var CAL = { y: today.getFullYear(), m: today.getMonth(), sel: null };
-  var GOAL = 20;
+  var GOAL = 100;
 
   function stampHTML() {
     return '<span class="stamp" aria-hidden="true"><i>🍤</i></span>';
@@ -1558,10 +1600,12 @@
       (st > 1 ? '<span class="pill fire">🔥 ' + st + '일 연속 쓰는 중</span>'
               : '<span class="pill">오늘도 한 편 써 볼까? 🍤</span>');
 
-    var pct = Math.min(100, Math.round(monthDays / GOAL * 100));
+    /* 목표는 100일 — 이번 달이 아니라 '지금까지 새우튀김 도장을 찍은 날' 전체로 셉니다 */
+    var totalDays = Object.keys(map).length;
+    var pct = Math.min(100, Math.round(totalDays / GOAL * 100));
     $('calBarFill').style.width = pct + '%';
-    $('calBarText').textContent = '이번 달 ' + monthDays + '일 새우튀김 도장 🍤';
-    $('calBarGoal').textContent = monthDays >= GOAL ? '🎉 목표 20일 달성!' : '목표 20일까지 ' + (GOAL - monthDays) + '일';
+    $('calBarText').textContent = '이번 달 ' + monthDays + '일 · 누적 ' + totalDays + '일 새우튀김 도장 🍤';
+    $('calBarGoal').textContent = totalDays >= GOAL ? '🎉 목표 100일 달성!' : '목표 100일까지 ' + (GOAL - totalDays) + '일';
   }
 
   /* ── 그날 일기 보기 (모달) ── */
