@@ -194,9 +194,13 @@
   .wcrow .k{margin-right:auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:900}
   .wcrow b{font-family:var(--eng);font-size:21px;line-height:1;color:#A9710A;flex:none}
   .wcrow .u{font-style:normal;font-size:11.5px;font-weight:800;color:#6B5946;flex:none}
+  .wcrow .sep{flex:none;font-size:11px;font-weight:900;color:#C9B27C;margin:0 1px}
+  .wcrow b.sb{font-size:16px;color:#1F5590}
   .wcrow.rw{border-color:#B7A4F0;background:linear-gradient(150deg,#F8F5FF,#EEE8FF);color:#4A3579}
   .wcrow.rw b{color:#5C3E9E}
+  .wcrow.rw b.sb{color:#4A3579}
   .wcrow.rw .u{color:#6B5A96}
+  .wcrow.rw .sep{color:#B9A8DE}
 
   /* ── 다시 써보자 ── */
   #rewriteCard h2{color:#4A3579}
@@ -311,6 +315,19 @@
   .entry .body .st{font-size:12px;letter-spacing:1px}
   .entry .body .rwtag{display:inline-block;font-size:10.5px;font-weight:900;color:#4A3579;background:#EDE5FF;border:1.5px solid #CFC0F5;border-radius:999px;padding:0 6px;margin-left:5px;vertical-align:1px}
   .entry .acts{display:flex;gap:5px;flex:0 0 auto}
+  /* 저장한 일기의 워드 카운트·문장 카운트 (목록 · 그날 일기 모달) */
+  .cchips{display:flex;flex-wrap:wrap;align-items:center;gap:4px 5px;margin-top:5px;min-width:0}
+  .cgrp{display:inline-flex;align-items:center;gap:4px;flex-wrap:nowrap}
+  .cchip{display:inline-flex;align-items:baseline;gap:2px;padding:1px 8px;border:1.5px solid #8FC7F6;border-radius:999px;background:#EAF4FE;color:#22548C;font-size:11px;font-weight:800;line-height:1.55;white-space:nowrap}
+  .cchip b{font-family:var(--eng);font-size:13.5px;font-weight:900;line-height:1;color:#22548C}
+  .cchip.mint{border-color:#7FD5AE;background:#E3F9EE;color:#14704C}
+  .cchip.mint b{color:#14704C}
+  .cchip.rw{border-color:#B7A4F0;background:#F1ECFF;color:#4A3579}
+  .cchip.rw b{color:#5C3E9E}
+  .cchip .em{font-style:normal;font-size:11px;line-height:1;margin-right:1px}
+  .dcard .cchips{margin:5px 0 1px}
+  .dcard .cchip{font-size:12px;padding:2px 10px}
+  .dcard .cchip b{font-size:15px}
   .empty{font-size:14px;color:#6B5946;padding:8px 2px;line-height:1.6}
 
   /* ── 단어장 ── */
@@ -470,10 +487,10 @@
           <div class="stat lav"><b id="stChars">0</b><span>글자</span></div>
         </div>
 
-        <!-- ✏️ 쓴 일기 단어 수 ↔ ✍️ 다시 써본 글 단어 수 -->
+        <!-- ✏️ 쓴 일기 ↔ ✍️ 다시 써본 글 — 단어 수 · 문장 수 나란히 -->
         <div class="wccmp" id="wcCmp">
-          <div class="wcrow"><span class="k">✏️ 이 일기 워드 카운트</span><b id="stWordsA">0</b><span class="u">단어</span></div>
-          <div class="wcrow rw"><span class="k">📝 다시 써보기 워드 카운트</span><b id="stRwWords">0</b><span class="u">단어</span></div>
+          <div class="wcrow"><span class="k">✏️ 이 일기 워드·문장</span><b id="stWordsA">0</b><span class="u">단어</span><span class="sep">·</span><b class="sb" id="stSentsA">0</b><span class="u">문장</span></div>
+          <div class="wcrow rw"><span class="k">📝 다시 써보기 워드·문장</span><b id="stRwWords">0</b><span class="u">단어</span><span class="sep">·</span><b class="sb" id="stRwSents">0</b><span class="u">문장</span></div>
         </div>
 
         <div class="statgrid two">
@@ -888,6 +905,8 @@
     $('stChars').textContent = c.c;
     var a = $('stWordsA');
     if (a) a.textContent = c.w;
+    var sa = $('stSentsA');
+    if (sa) sa.textContent = c.s;
   }
   function refreshRewriteCount() {
     var c = defCount(rewriteTa.value);
@@ -896,6 +915,23 @@
     $('rwChars').textContent = c.c;
     var r = $('stRwWords');
     if (r) r.textContent = c.w;
+    var rs = $('stRwSents');
+    if (rs) rs.textContent = c.s;
+  }
+  /* 저장한 일기 한 편의 워드 카운트·문장 카운트 칩 (지금 세는 기준 defCount와 똑같이 세요) */
+  function countChipsInner(text, rw) {
+    var c = defCount(text);
+    if (!String(text || '').trim()) return '';
+    return '<span class="cgrp">' +
+      '<span class="cchip' + (rw ? ' rw' : '') + '" title="' + (rw ? '다시 쓴 글 ' : '') + '워드 카운트">' +
+        (rw ? '<i class="em" aria-hidden="true">✍️</i>' : '') + '<b>' + c.w + '</b>단어</span>' +
+      '<span class="cchip' + (rw ? ' rw' : ' mint') + '" title="' + (rw ? '다시 쓴 글 ' : '') + '문장 카운트"><b>' + c.s + '</b>문장</span>' +
+      '</span>';
+  }
+  function countChipsHTML(text, rw) {
+    var inner = countChipsInner(text, rw);
+    if (!inner) return '';
+    return '<div class="cchips" aria-label="' + (rw ? '다시 쓴 글 ' : '') + '워드 카운트와 문장 카운트">' + inner + '</div>';
   }
 
   /* ══════════ 음성 받아쓰기 ══════════
@@ -1621,12 +1657,15 @@
          '<span style="margin-left:auto">' + esc((en.savedAt || '').slice(11, 16)) + ' 저장</span></div>';
     h += '<div class="dlbl"><span class="dot" style="background:#E4796B"></span>내가 쓴 글</div>';
     h += '<p class="dorig">' + esc(en.text || '—') + '</p>';
+    h += countChipsHTML(en.text, false);
     if (String(en.rewrite || '').trim()) {
       h += '<div class="dlbl"><span class="dot" style="background:#8C74C4"></span>✍️ 다시 쓴 글</div>';
       h += '<p class="drw">' + esc(en.rewrite) + '</p>';
+      h += countChipsHTML(en.rewrite, true);
     } else if (en.corrected) {
       h += '<div class="dlbl"><span class="dot" style="background:#4FB273"></span>고친 문장</div>';
       h += '<p class="dfixed">' + esc(en.corrected) + '</p>';
+      h += countChipsHTML(en.corrected, false);
     }
     if ((en.vocab || []).length) {
       h += '<div class="dlbl">🍤 오늘의 단어</div><div class="dvocab">';
@@ -1759,10 +1798,14 @@
       row.className = 'entry';
       var st = '';
       for (var s = 0; s < 5; s++) st += (s < (en.stars || 0) ? '⭐' : '☆');
+      var rwText = String(en.rewrite || '').trim();
+      var chips = countChipsInner(en.text, false) + (rwText ? countChipsInner(en.rewrite, true) : '');
       row.innerHTML =
         '<div class="d"><b>' + esc(f.big) + '</b><span>' + esc(f.small) + '</span></div>' +
         '<div class="body"><div class="st">' + st + '</div><p>' + esc(en.text || en.rewrite || '') +
-          (String(en.rewrite || '').trim() ? '<span class="rwtag">✍️ 다시 씀</span>' : '') + '</p></div>' +
+          (rwText ? '<span class="rwtag">✍️ 다시 씀</span>' : '') + '</p>' +
+          (chips ? '<div class="cchips" aria-label="워드 카운트와 문장 카운트">' + chips + '</div>' : '') +
+        '</div>' +
         '<div class="acts">' +
           '<button class="sm" data-view="' + esc(en.id) + '">보기</button>' +
           '<button class="sm ghost" data-del="' + esc(en.id) + '">🗑</button>' +
