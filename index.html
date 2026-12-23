@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#fff7e8">
 <!-- 배포할 때 publish-to-pages.sh 가 이 값을 판본 표시로 바꿔 넣습니다 (새 판본 자동 새로고침용). -->
-<meta name="board-build" content="095d06f63730">
+<meta name="board-build" content="3d426f498a2c">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="용우네 대시보드">
 <title>용우네 대시보드</title>
@@ -558,6 +558,10 @@
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }
+  button.qs { font-family: inherit; line-height: 1.35; cursor: pointer; transition: background-color .16s ease, border-color .16s ease, transform .12s ease; }
+  button.qs:hover { background: #fff7e3; border-color: #ffc65c; }
+  button.qs:active { transform: translateY(1px); }
+  button.qs.is-focus, button.star-chip.is-focus { border-color: #f0bb45; box-shadow: 0 0 0 2px rgba(255, 208, 94, .35); }
 
   .hero-buddies {
     display: flex;
@@ -1484,7 +1488,7 @@
   }
 
   /* ── 별 선물 보기 ─────────────────────────────────── */
-  .gift-panel { width: min(520px, 100%); }
+  .gift-panel { width: min(520px, 100%); max-height: min(92vh, 780px); }
   .gift-progress-box {
     margin-top: 12px;
     padding: 10px 12px;
@@ -1499,15 +1503,19 @@
   .gift-bar { display: block; height: 9px; margin-top: 6px; border-radius: 999px; background: #f3e9d4; overflow: hidden; }
   .gift-fill { display: block; height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, #ffe08f, #ffbf3c); transition: width .4s ease; }
   .gift-status { margin: 7px 0 0; font-size: 12px; font-weight: 800; color: #8a6a2a; word-break: keep-all; }
+  .gift-list-head { margin: 11px 0 0; font-size: 11.5px; font-weight: 900; letter-spacing: -.01em; color: #7a5231; flex: none; }
   .gift-list {
-    margin: 12px 0 0;
-    padding: 0;
+    margin: 6px 0 0;
+    padding: 0 2px 0 0;
     list-style: none;
     display: flex;
     flex-direction: column;
     gap: 7px;
     overflow-y: auto;
-    min-height: 0;
+    min-height: 60px;
+    flex: 1 1 110px;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
   }
   .gift-list li {
     display: flex;
@@ -1538,7 +1546,45 @@
   }
   .gift-emoji { flex: none; font-size: 17px; line-height: 1; }
   .gift-name { min-width: 0; }
-  .gift-foot { margin: 12px 0 0; font-size: 10.5px; font-weight: 700; color: var(--ink-faint); text-align: center; flex: none; }
+  .gift-foot { margin: 10px 0 0; font-size: 10.5px; font-weight: 700; color: var(--ink-faint); text-align: center; flex: none; }
+
+  /* ── ⭐ 별 적립 기록 (선물 모달 안 · 날짜 최신순) ─────────────
+     총 별 수와 똑같은 계산(starLedger)을 그대로 보여 줍니다. */
+  .star-log { margin-top: 11px; display: flex; flex-direction: column; flex: 1 1 170px; min-height: 84px; }
+  .star-log-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex: none; margin-bottom: 6px; }
+  .star-log-head h3 { margin: 0; font-size: 12.5px; font-weight: 900; letter-spacing: -.01em; color: #7a5231; }
+  .star-log-sum { flex: none; padding: 2px 8px; border: 1px solid #ffe0a8; border-radius: 999px; background: #fff4d8; color: #a9721a; font-size: 10.5px; font-weight: 900; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .star-log-list { margin: 0; padding: 0 2px 0 0; list-style: none; display: flex; flex-direction: column; gap: 5px; overflow-y: auto; min-height: 0; flex: 1 1 auto; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
+  .star-log-row { flex: none; display: flex; align-items: center; gap: 6px; padding: 6px 9px; border: 1px solid #f4ecdd; border-radius: 11px; background: #fff; font-size: 11px; font-weight: 800; color: #6b4a22; }
+  .star-log-row.is-new { animation: starLogGlow 1.8s ease; }
+  @keyframes starLogGlow { 0% { background: #fff4c9; border-color: #ffcb74; } 100% { background: #fff; border-color: #f4ecdd; } }
+  .star-log-date { flex: none; font-size: 11px; font-weight: 900; color: #7a5231; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+  .star-log-badge { flex: none; padding: 1px 7px; border: 1px solid #cdebd8; border-radius: 999px; background: #eaf7ee; color: #3c8558; font-size: 9.5px; font-weight: 900; white-space: nowrap; }
+  .star-log-badge.is-quest { border-color: #ffe3ac; background: #fff2d2; color: #9a6a12; }
+  .star-log-badge.is-half { border-color: #ffd9a8; background: #fff6e0; color: #b06e10; }
+  .star-log-badge.is-typing { border-color: #cfe2ff; background: #eaf2ff; color: #3f72b5; }
+  .star-log-detail { flex: 1 1 auto; min-width: 0; font-size: 9.5px; font-weight: 700; color: var(--ink-faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .star-log-plus { flex: none; margin-left: auto; font-size: 11px; font-weight: 900; color: #c8831a; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .star-log-empty { margin: 0; padding: 12px 8px; border: 1px dashed #f0e2c8; border-radius: 12px; font-size: 11px; font-weight: 700; color: var(--ink-faint); text-align: center; word-break: keep-all; }
+  /* 선물 목록을 고치는 동안에는 기록 칸을 잠시 숨겨 고치기 칸을 넓게 씁니다 */
+  .gift-panel.is-editing .star-log,
+  .gift-panel.is-editing .gift-list-head { display: none; }
+  /* 낮은 화면(휴대폰 가로 등): 모달 전체가 스크롤되고, 기록·선물 목록은 각자 높이를 제한해 스크롤합니다 */
+  @media (max-height: 600px) {
+    .history-panel.gift-panel { max-height: 96vh; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+    .gift-panel .history-head h2 { font-size: 15px; }
+    .gift-panel .gift-progress-box { margin-top: 6px; padding: 7px 10px; }
+    .gift-panel .gift-stars { font-size: 18px; }
+    .gift-panel .gift-status { margin-top: 4px; font-size: 11px; }
+    .gift-panel .star-log { flex: none; min-height: 0; margin-top: 7px; }
+    .gift-panel .star-log-list { flex: none; max-height: 112px; }
+    .gift-panel .gift-list-head { margin-top: 7px; }
+    .gift-panel .gift-list { flex: none; max-height: 112px; min-height: 0; }
+    .gift-panel .gift-edit { flex: none; overflow-y: auto; max-height: 260px; }
+    .gift-panel .gift-foot { margin-top: 6px; }
+    .gift-panel .gift-edit-open { margin-top: 5px; }
+    .star-log-row { padding: 4px 7px; }
+  }
 
   /* ── 선물 목록 직접 고치기 ──────────────────────────────
      모달 바탕은 불투명한 크림색이라 유리 스킨에서도 입력칸이 또렷하게 보입니다.
@@ -2289,6 +2335,10 @@
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }
+  /* ⭐ 별 칩은 눌러서 별 적립 기록을 여는 버튼 (2026-12-23) */
+  button.star-chip { font-family: inherit; line-height: 1.35; cursor: pointer; transition: background-color .16s ease, border-color .16s ease, transform .12s ease; }
+  button.star-chip:hover { background: #fff2cc; border-color: #ffc65c; }
+  button.star-chip:active { transform: translateY(1px); }
 
   .todo-item .icon-btn { margin-top: 9px; opacity: .5; }
   .todo-item .icon-btn:hover { opacity: 1; }
@@ -3474,7 +3524,7 @@
 
     <div class="hero-side">
       <div class="hero-score" aria-live="polite">
-        <span class="qs" id="questStars">⭐ 별 0개</span>
+        <button class="qs" id="questStars" type="button" aria-haspopup="dialog" aria-controls="giftModal" title="눌러서 별 적립 기록 보기">⭐ 별 0개</button>
         <span class="qs" id="questCleared">🎉 0 / 4 클리어</span>
       </div>
       <div class="hero-buddies" aria-hidden="true">
@@ -3495,7 +3545,7 @@
             <span class="icon-chip"><svg aria-hidden="true"><use href="#icon-calendar"></use></svg></span>
             용우 공부 기록
           </h2>
-          <span class="star-chip" id="studyStars">⭐ 0</span>
+          <button class="star-chip" id="studyStars" type="button" aria-haspopup="dialog" aria-controls="giftModal" title="눌러서 별 적립 기록 보기">⭐ 0</button>
           <span class="count" id="studyCount" aria-live="polite">이번 주 0 / 0개</span>
           <button class="gift-btn" id="giftBtn" type="button" title="별 50개를 모으면 선물이 기다리고 있어요" aria-label="별 50개 모으면 선물">
             <span aria-hidden="true">🎁</span> <span class="gift-label">별 50개 모으면 선물!</span>
@@ -3861,7 +3911,7 @@
   <div class="history-panel gift-panel" role="dialog" aria-modal="true" aria-labelledby="giftTitle">
     <div class="history-head">
       <h2 id="giftTitle">🎁 별 50개 모으면 선물!</h2>
-      <p class="history-sub" id="giftSub">50개를 모은 날, 아래 목록에서 하나를 골라요.</p>
+      <p class="history-sub" id="giftSub">50개를 모은 날, 아래 목록에서 하나를 골라요. 모은 별 기록도 함께 볼 수 있어요.</p>
       <button class="history-close" id="giftClose" type="button" aria-label="선물 보기 닫기">×</button>
     </div>
 
@@ -3871,6 +3921,16 @@
       <p class="gift-status" id="giftStatus"></p>
     </div>
 
+    <!-- ⭐ 별 적립 기록 — 날짜 최신순, 행마다 +1 ⭐ (합계 = 위 총 별 수) -->
+    <section class="star-log" id="starLog" aria-labelledby="starLogTitle">
+      <div class="star-log-head">
+        <h3 id="starLogTitle">⭐ 별 적립 기록</h3>
+        <span class="star-log-sum" id="starLogSum">합계 +0 ⭐</span>
+      </div>
+      <ol class="star-log-list" id="starLogList"></ol>
+    </section>
+
+    <p class="gift-list-head">🎁 고를 수 있는 선물</p>
     <ol class="gift-list" id="giftList"></ol>
 
     <!-- 선물 목록 직접 고치기 (저장하면 다른 기기에도 함께 보입니다) -->
@@ -3885,7 +3945,7 @@
       <p class="gift-edit-note" id="giftEditNote" hidden></p>
     </div>
 
-    <p class="gift-foot">⭐ 타자연습 한 번 = 별 1개 · 용우 할 일 하루 완성 = 별 1개</p>
+    <p class="gift-foot">⭐ 하루 공부 다 완성 = 별 1개 · 반 이상 = 별 0.5개 · 타자연습 = 별 1개</p>
     <button class="gift-edit-open" id="giftEditOpen" type="button">✏️ 선물 목록 고치기</button>
   </div>
 </div>
@@ -7224,13 +7284,27 @@
   }
 
   /* ── 별 모으기 ───────────────────────────────────────────
-     · 타자연습을 한 번 해낼 때마다 별 1개
-     · 용우 할 일을 그날 다 해냈을 때마다 별 1개 (날짜당 한 번)
-     따로 쌓지 않고 기록(questLog · questDays)에서 세므로, 체크를 잡았다 풀었다 해도
-     두 번 지급되지 않고 기기가 달라도 같은 수가 나옵니다. */
+     · 타자연습을 한 번 해낼 때마다 별 1개 (옛 용우 미션 기록)
+     · 용우 공부 기록(studyPlan.days) 하루 점수 — 날짜당 최대 1개
+         전부 완료(items.length > 0 && done === total)  → 별 1개   (공부 완성)
+         반 이상 완료(done * 2 >= total)                 → 별 0.5개 (반 이상 완료)
+         그 밖(50% 미만 · 빈 목록)                       → 0
+       — 2026-12-12 개편 전 '용우 할 일 하루 완성'(questDays.yongwoo) 기록은 별 1개로
+         같은 날짜에 합쳐(날짜별 최대값) 세므로, 겹치는 날은 별이 두 개가 되지 않습니다.
+     따로 쌓지 않고 기록(questLog · questDays · studyPlan.days)에서 세므로,
+     체크를 잡았다 풀었다 해도 두 번 지급되지 않고 기기가 달라도 같은 수가 나옵니다.
+     반 개 단위는 정수 '반칸'(별 1개 = 2칸)으로 더해 부동소수점 오차가 없고,
+     별 적립 기록(starLedger)도 같은 반칸을 그대로 늘어놓아 합계가 totalStars()와 같습니다. */
   var TYPING_WORD = '타자연습';
   var STAR_FOR_TYPING = 1;
-  var STAR_FOR_YONGWOO_DAY = 1;
+  var STAR_UNIT_FULL = 2;       /* 별 1개 = 2칸 */
+  var STAR_UNIT_HALF = 1;       /* 별 반 개 = 1칸 */
+
+  /* 별 수 표시: 정수면 '19', 반 개가 있으면 '20.5' (.0 없이) */
+  function formatStars(n) {
+    var v = Math.round(Number(n || 0) * 2) / 2;
+    return v % 1 === 0 ? String(v) : v.toFixed(1);
+  }
 
   function isTypingTitle(text) {
     return String(text || '').indexOf(TYPING_WORD) >= 0;
@@ -7249,13 +7323,123 @@
     return days * STAR_FOR_TYPING;
   }
 
-  /* 용우 할 일을 하루 다 해낸 날 수 (별 개수) */
+  /* 그날 공부 기록(studyPlan.days)의 완료 수/전체 수 — 비어 있으면 null */
+  function studyDayProgress(key) {
+    var rec = state.studyPlan && state.studyPlan.days ? state.studyPlan.days[key] : null;
+    if (!rec || !Array.isArray(rec.items) || !rec.items.length) return null;
+    var total = rec.items.length;
+    var done = 0;
+    rec.items.forEach(function (it) { if (it && it.done) done++; });
+    return { total: total, done: done };
+  }
+
+  /* 그날 공부 기록만으로 받는 별(반칸) — 전부 완료 2칸, 반 이상 1칸, 그 외 0칸 */
+  function studyDayStarUnits(key) {
+    var p = studyDayProgress(key);
+    if (!p) return 0;
+    if (p.done === p.total) return STAR_UNIT_FULL;
+    if (p.done * 2 >= p.total) return STAR_UNIT_HALF;
+    return 0;
+  }
+
+  /* 날짜별 용우 별(반칸) — 옛 questDays.yongwoo(별 1개)와 공부 기록 날짜별 점수 중 큰 쪽 (중복 금지) */
+  function yongwooStarDayUnits() {
+    var units = {};
+    questDaysOf('yongwoo').forEach(function (d) {
+      var key = String(d || '');
+      if (isDateKey(key)) units[key] = STAR_UNIT_FULL;
+    });
+    var days = (state.studyPlan && state.studyPlan.days) || {};
+    Object.keys(days).forEach(function (key) {
+      var u = studyDayStarUnits(key);
+      if (u > (units[key] || 0)) units[key] = u;
+    });
+    return units;
+  }
+
+  /* 용우 할 일·공부 기록으로 받은 별 개수 (날짜별 반칸 합 ÷ 2) */
   function yongwooDayStarCount() {
-    return questDaysOf('yongwoo').length * STAR_FOR_YONGWOO_DAY;
+    var units = yongwooStarDayUnits();
+    var sum = 0;
+    Object.keys(units).forEach(function (key) { sum += units[key]; });
+    return sum / 2;
+  }
+
+  function totalStarUnits() {
+    return Math.round(typingStarCount() * 2) + Math.round(yongwooDayStarCount() * 2);
   }
 
   function totalStars() {
-    return typingStarCount() + yongwooDayStarCount();
+    return totalStarUnits() / 2;   /* 반칸 정수 합 ÷ 2 → 0.5 단위가 정확히 떨어짐 */
+  }
+
+  /* ⭐ 별 적립 기록 — totalStars() 가 세는 별을 날짜 최신순으로 한 줄씩.
+     같은 날 용우 할 일과 공부가 겹치면 한 줄(별 1개)로만 셉니다. */
+  function starLedger() {
+    var rows = [];
+    var yongwooUnits = yongwooStarDayUnits();
+    var legacyDays = questDaysOf('yongwoo');
+    Object.keys(yongwooUnits).forEach(function (date) {
+      var u = yongwooUnits[date];
+      var p = studyDayProgress(date);
+      var wasQuestDay = legacyDays.indexOf(date) >= 0;
+      var fullStudy = !!p && p.done === p.total;
+      var badge = '';
+      var badgeClass = '';
+      if (u === STAR_UNIT_FULL) {
+        if (fullStudy && wasQuestDay) { badge = '공부 완성·할 일'; badgeClass = ''; }
+        else if (fullStudy) { badge = '공부 완성'; badgeClass = ''; }
+        else { badge = '용우 할 일'; badgeClass = 'is-quest'; }
+      } else {
+        badge = '반 이상 완료'; badgeClass = 'is-half';
+      }
+      var detail = '';
+      var itemTexts = [];
+      if (p) {
+        itemTexts = state.studyPlan.days[date].items.map(function (it) { return String(it.text || ''); });
+        detail = p.done + '/' + p.total + '개 완료';
+      } else {
+        var dayLog = state.questLog ? state.questLog[date] : null;
+        var titles = dayLog && Array.isArray(dayLog.yongwoo) ? dayLog.yongwoo : [];
+        itemTexts = titles.slice();
+        detail = titles.length ? titles.length + '개 완료' : '하루 완성';
+      }
+      rows.push({
+        date: date,
+        kind: 'yongwoo',
+        units: u,
+        badge: badge,
+        badgeClass: badgeClass,
+        detail: detail,
+        title: itemTexts.join(', '),
+        stars: u / 2
+      });
+    });
+    questLogDates(state.questLog).forEach(function (date) {
+      var day = state.questLog[date] || {};
+      var titles = Array.isArray(day.mission) ? day.mission : [];
+      for (var i = 0; i < titles.length; i++) {
+        if (isTypingTitle(titles[i])) {
+          rows.push({
+            date: date,
+            kind: 'typing',
+            units: Math.round(STAR_FOR_TYPING * 2),
+            badge: '타자연습',
+            badgeClass: 'is-typing',
+            detail: '타자연습 완료',
+            title: String(titles[i]),
+            stars: STAR_FOR_TYPING
+          });
+          return;
+        }
+      }
+    });
+    rows.sort(function (a, b) {
+      if (a.date !== b.date) return a.date < b.date ? 1 : -1;   /* 최신 날짜가 위로 */
+      if (a.kind === b.kind) return 0;
+      return a.kind === 'yongwoo' ? -1 : 1;
+    });
+    return rows;
   }
 
   /* 저장된 모양(문자열·객체 섞여도)을 { id, emoji, text } 목록으로 다듬습니다. */
@@ -7593,6 +7777,9 @@
     pruneStudyPlan(state.studyPlan);
     saveStudyPlan();
     renderStudyWeek();
+    renderQuestSummary();
+    var giftModal = document.getElementById('giftModal');
+    if (giftModal && !giftModal.hidden && !giftEditing()) renderGiftModal();
     var modal = document.getElementById('studyDayModal');
     if (modal && !modal.hidden) renderStudyDay();
   }
@@ -7793,9 +7980,9 @@
 
     var stars = totalStars();
     var starsEl = document.getElementById('studyStars');
-    if (starsEl) starsEl.textContent = '⭐ ' + stars + '개';
+    if (starsEl) starsEl.textContent = '⭐ ' + formatStars(stars) + '개';
     var progEl = document.getElementById('giftProgress');
-    if (progEl) progEl.textContent = Math.min(stars, GIFT_GOAL) + '/' + GIFT_GOAL;
+    if (progEl) progEl.textContent = formatStars(Math.min(stars, GIFT_GOAL)) + '/' + GIFT_GOAL;
     var giftBtn = document.getElementById('giftBtn');
     if (giftBtn) {
       if (stars >= GIFT_GOAL) giftBtn.classList.add('is-ready');
@@ -8157,16 +8344,66 @@
   function renderGiftModal() {
     var stars = totalStars();
     var nowEl = document.getElementById('giftStarNow');
-    if (nowEl) nowEl.textContent = String(stars);
+    if (nowEl) nowEl.textContent = formatStars(stars);
     var fill = document.getElementById('giftFill');
     if (fill) fill.style.width = Math.min(100, Math.round(stars / GIFT_GOAL * 100)) + '%';
     var status = document.getElementById('giftStatus');
     if (status) {
       status.textContent = stars >= GIFT_GOAL
         ? '🎉 ' + GIFT_GOAL + '개 달성! 엄마·아빠한테 선물 받으러 가자!'
-        : '앞으로 ' + (GIFT_GOAL - stars) + '개 더 모으면 선물을 받을 수 있어요!';
+        : '앞으로 ' + formatStars(GIFT_GOAL - stars) + '개 더 모으면 선물을 받을 수 있어요!';
     }
     renderGiftList();
+    renderStarLog(true);
+  }
+
+  /* 별 적립 기록 그리기 — 행마다 +1 ⭐ / +0.5 ⭐, 합계는 totalStars()와 같은 계산 */
+  var starLogSeenKey = '';
+  function renderStarLog(flashNew) {
+    var host = document.getElementById('starLogList');
+    var sumEl = document.getElementById('starLogSum');
+    if (!host) return;
+    var rows = starLedger();
+    var totalUnits = 0;
+    rows.forEach(function (row) { totalUnits += row.units; });
+    if (sumEl) sumEl.textContent = '합계 +' + formatStars(totalUnits / 2) + ' ⭐';
+    var rowKey = rows.map(function (r) { return r.date + ':' + r.kind + ':' + r.units; }).join('|');
+    var changed = !!flashNew && starLogSeenKey !== '' && starLogSeenKey !== rowKey;
+    starLogSeenKey = rowKey;
+    host.textContent = '';
+    if (!rows.length) {
+      var empty = document.createElement('li');
+      empty.className = 'star-log-empty';
+      empty.textContent = '아직 모은 별이 없어요. 공부를 반 이상 하면 ⭐ 0.5개, 하루를 다 채우면 ⭐ 1개가 올라가요!';
+      host.appendChild(empty);
+      return;
+    }
+    rows.forEach(function (row) {
+      var li = document.createElement('li');
+      li.className = 'star-log-row' + (row.kind ? ' is-' + row.kind : '');
+      li.setAttribute('data-date', row.date);
+      li.setAttribute('data-kind', row.kind);
+      li.setAttribute('data-units', String(row.units));
+      if (row.title) li.title = row.date + ' · ' + row.badge + ' · ' + row.title;
+      var date = document.createElement('span');
+      date.className = 'star-log-date';
+      date.textContent = row.date;
+      var badge = document.createElement('span');
+      badge.className = 'star-log-badge' + (row.badgeClass ? ' ' + row.badgeClass : '');
+      badge.textContent = row.badge;
+      var detail = document.createElement('span');
+      detail.className = 'star-log-detail';
+      detail.textContent = row.detail || '';
+      var plus = document.createElement('span');
+      plus.className = 'star-log-plus';
+      plus.textContent = '+' + formatStars(row.stars) + ' ⭐';
+      li.appendChild(date);
+      li.appendChild(badge);
+      li.appendChild(detail);
+      li.appendChild(plus);
+      host.appendChild(li);
+    });
+    if (changed && host.firstChild) host.firstChild.classList.add('is-new');
   }
 
   function openGift() {
@@ -8177,6 +8414,21 @@
     modal.hidden = false;
     var close = document.getElementById('giftClose');
     if (close && typeof close.focus === 'function') close.focus();
+  }
+
+  /* ⭐ 별 칩(공부 기록 카드·헤더)을 누르면 선물 모달을 열고 별 적립 기록부터 보여 줍니다 */
+  function openStarLog(fromEl) {
+    openGift();
+    var list = document.getElementById('starLogList');
+    if (list) list.scrollTop = 0;
+    var log = document.getElementById('starLog');
+    if (log && typeof log.scrollIntoView === 'function') {
+      try { log.scrollIntoView({ block: 'nearest' }); } catch (err) { /* 무시 */ }
+    }
+    if (fromEl && fromEl.classList) {
+      fromEl.classList.add('is-focus');
+      setTimeout(function () { fromEl.classList.remove('is-focus'); }, 1400);
+    }
   }
 
   function closeGift() {
@@ -8639,7 +8891,7 @@
 
     var starsEl = document.getElementById('questStars');
     var clearedEl = document.getElementById('questCleared');
-    if (starsEl) starsEl.textContent = '⭐ 별 ' + stars + '개';
+    if (starsEl) starsEl.textContent = '⭐ 별 ' + formatStars(stars) + '개';
     if (clearedEl) clearedEl.textContent = '🎉 ' + cleared + ' / ' + SUMMARY_PREFIXES.length + ' 클리어';
   }
 
@@ -8768,6 +9020,11 @@
   /* 🎁 별 선물 보기 */
   var giftBtnEl = document.getElementById('giftBtn');
   if (giftBtnEl) giftBtnEl.addEventListener('click', openGift);
+  /* ⭐ 별 칩을 누르면 별 적립 기록을 바로 보여 줍니다 */
+  var studyStarsEl = document.getElementById('studyStars');
+  if (studyStarsEl) studyStarsEl.addEventListener('click', function () { openStarLog(studyStarsEl); });
+  var questStarsEl = document.getElementById('questStars');
+  if (questStarsEl) questStarsEl.addEventListener('click', function () { openStarLog(questStarsEl); });
   var giftCloseEl = document.getElementById('giftClose');
   if (giftCloseEl) giftCloseEl.addEventListener('click', closeGift);
   var giftBackdropEl = document.getElementById('giftBackdrop');
