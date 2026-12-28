@@ -379,8 +379,8 @@
   /* ── ✍️ 다시 쓴 글 : 보라색 영어 4선 공책 ──────────────────────────────
      · Andika(초등 영어 학습용 글꼴, SIL OFL)를 HTML 안에 넣어 두어 아이패드·PC·오프라인
        모두 똑같은 글자 모양, 똑같은 기준선 위치로 보여요. (fallback: Chalkboard SE)
-     · 한 줄 높이(--rw-lh)마다 4선 타일이 반복돼요:
-         상선(ascender) ─ 가운데 점선(x-height) ─ 기준선(baseline, 진한 보라) ─ 하선(descender)
+     · 한 줄 높이(--rw-lh)마다 검정 4선 타일이 반복돼요:
+         상선(ascender, #333) ─ 가운데 점선(x-height, #222) ─ 기준선(baseline, 검정 #000) ─ 하선(descender, #444)
      · 글자 바닥이 기준선에 딱 앉도록 기준선 위치를 글꼴 수치로 계산합니다:
          baseline = (줄높이 - 글꼴내용높이)/2 + ascent   (글꼴 내용높이 = ascent + descent)
        Andika(2048 units): ascent 2500, descent 800, x-height 1040,
@@ -407,15 +407,15 @@
     background-color:#FAF8FF;
     background-image:repeating-linear-gradient(to bottom,
       transparent 0,
-      transparent calc(var(--rw-top) - 0.75px),
-      #C9B7F0 calc(var(--rw-top) - 0.75px), #C9B7F0 calc(var(--rw-top) + 0.75px),
-      transparent calc(var(--rw-top) + 0.75px),
+      transparent calc(var(--rw-top) - 0.55px),
+      #333333 calc(var(--rw-top) - 0.55px), #333333 calc(var(--rw-top) + 0.55px),
+      transparent calc(var(--rw-top) + 0.55px),
       transparent calc(var(--rw-base) - 1px),
-      #8B6BD3 calc(var(--rw-base) - 1px), #8B6BD3 calc(var(--rw-base) + 1px),
+      #000000 calc(var(--rw-base) - 1px), #000000 calc(var(--rw-base) + 1px),
       transparent calc(var(--rw-base) + 1px),
-      transparent calc(var(--rw-bot) - 0.75px),
-      #D6C7F6 calc(var(--rw-bot) - 0.75px), #D6C7F6 calc(var(--rw-bot) + 0.75px),
-      transparent calc(var(--rw-bot) + 0.75px),
+      transparent calc(var(--rw-bot) - 0.6px),
+      #444444 calc(var(--rw-bot) - 0.6px), #444444 calc(var(--rw-bot) + 0.6px),
+      transparent calc(var(--rw-bot) + 0.6px),
       transparent var(--rw-lh));
     background-size:100% var(--rw-lh);
     background-origin:content-box;
@@ -437,9 +437,9 @@
     pointer-events:none;z-index:-1;
     background-image:repeating-linear-gradient(to bottom,
       transparent 0,
-      transparent calc(var(--rw-mid) - 1px),
-      #A385E0 calc(var(--rw-mid) - 1px), #A385E0 calc(var(--rw-mid) + 1px),
-      transparent calc(var(--rw-mid) + 1px),
+      transparent calc(var(--rw-mid) - 0.9px),
+      #222222 calc(var(--rw-mid) - 0.9px), #222222 calc(var(--rw-mid) + 0.9px),
+      transparent calc(var(--rw-mid) + 0.9px),
       transparent var(--rw-lh));
     background-size:100% var(--rw-lh);background-repeat:repeat;
     -webkit-mask-image:repeating-linear-gradient(90deg,#000 0 9px,transparent 9px 15px);
