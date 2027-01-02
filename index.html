@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#fff7e8">
 <!-- 배포할 때 publish-to-pages.sh 가 이 값을 판본 표시로 바꿔 넣습니다 (새 판본 자동 새로고침용). -->
-<meta name="board-build" content="b3d8e5d22d38">
+<meta name="board-build" content="6a0d18e7791f">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="용우네 대시보드">
 <title>용우네 대시보드</title>
@@ -3945,7 +3945,7 @@
       <p class="gift-edit-note" id="giftEditNote" hidden></p>
     </div>
 
-    <p class="gift-foot">⭐ 하루 공부 다 완성 = 별 1개 · 반 이상 = 별 0.5개 · 타자연습 = 별 1개</p>
+    <p class="gift-foot">⭐ 하루 공부 다 완성 = 별 1개 · 반 이상 = 별 0.5개 · 타자연습 = 별 1개 · 보너스 별</p>
     <button class="gift-edit-open" id="giftEditOpen" type="button">✏️ 선물 목록 고치기</button>
   </div>
 </div>
@@ -4157,11 +4157,14 @@
     momAuto: 'familyBoard.momAuto.v1',
     typingAuto: 'familyBoard.typingAuto.v1',
     gifts: 'familyBoard.gifts.v1',
+    bonusStars: 'familyBoard.bonusStars.v1',
     studyPlan: 'familyBoard.studyPlan.v1'
   };
 
   /* ── 선물 목록 (엄마·아빠가 직접 고치고, 고친 목록은 기기끼리 함께 봅니다) ── */  var GIFT_GOAL = 50;              /* 별 50개를 모으면 선물 */
   var GIFT_MAX = 8;                /* 선물 목록은 여덟 개까지 */
+  var BONUS_REASON_DEFAULT = '엄마 보너스';   /* 보너스 별 메모가 비었을 때 */
+  var BONUS_REASON_MAX = 40;
   var GIFT_EMOJI_FALLBACK = '🎁';
   var DEFAULT_GIFTS = [
     { id: 'gf-toy', emoji: '🧸', text: '갖고 싶은 장난감 · 치이카와·포켓몬 굿즈 1개' },
@@ -4280,7 +4283,7 @@
   var SYNC_DB = SYNC_BASE + '.json';
   var SYNC_TODO_UNITS = ['todos/yongwoo', 'todos/mom', 'todos/dad'];
   var SYNC_QUEST_UNITS = ['questDays/mission', 'questDays/yongwoo', 'questDays/mom', 'questDays/dad'];
-  var SYNC_LIST_UNITS = ['missions', 'offDays', 'events', 'reads', 'readLog', 'gifts'];
+  var SYNC_LIST_UNITS = ['missions', 'offDays', 'events', 'reads', 'readLog', 'gifts', 'bonusStars'];
   var SYNC_UNITS = SYNC_TODO_UNITS.concat(SYNC_LIST_UNITS).concat(SYNC_QUEST_UNITS)
     .concat(['questLog', 'momAuto', 'typingAuto', 'studyPlan']);
   var SYNC_STORE_UNITS = {};
@@ -4295,6 +4298,7 @@
   SYNC_STORE_UNITS[STORE_KEYS.momAuto] = ['momAuto'];
   SYNC_STORE_UNITS[STORE_KEYS.typingAuto] = ['typingAuto'];
   SYNC_STORE_UNITS[STORE_KEYS.gifts] = ['gifts'];
+  SYNC_STORE_UNITS[STORE_KEYS.bonusStars] = ['bonusStars'];
   SYNC_STORE_UNITS[STORE_KEYS.studyPlan] = ['studyPlan'];
 
   /* 파일(file://)로 열어 본 미리보기나 아주 옛날 브라우저에서는 켜지 않습니다. */
@@ -4425,6 +4429,7 @@
     if (unit === 'reads') return listPayload(state.reads);
     if (unit === 'readLog') return listPayload(state.readLog);
     if (unit === 'gifts') return listPayload(state.gifts);
+    if (unit === 'bonusStars') return listPayload(state.bonusStars);
     if (unit === 'dadStatus') return { value: state.dadStatus.value, at: state.dadStatus.at };
     if (unit === 'momAuto') return { value: state.momAuto.month, at: state.momAuto.at };
     if (unit === 'typingAuto') return { value: state.typingAuto.skipDate, at: state.typingAuto.at };
@@ -4447,6 +4452,7 @@
     if (unit === 'reads') return JSON.stringify(state.reads);
     if (unit === 'readLog') return JSON.stringify(state.readLog);
     if (unit === 'gifts') return JSON.stringify(state.gifts);
+    if (unit === 'bonusStars') return JSON.stringify(state.bonusStars);
     if (unit === 'dadStatus') return JSON.stringify([state.dadStatus.value, state.dadStatus.at]);
     if (unit === 'momAuto') return JSON.stringify([state.momAuto.month, state.momAuto.at]);
     if (unit === 'typingAuto') return JSON.stringify([state.typingAuto.skipDate, state.typingAuto.at]);
@@ -4812,6 +4818,13 @@
       if (sameJSON(state.gifts, gifts)) return false;
       state.gifts = gifts;
       writeJSON(STORE_KEYS.gifts, state.gifts);
+      return true;
+    }
+    if (unit === 'bonusStars') {
+      var bonusStars = normalizeBonusStars(listItems(payload));
+      if (sameJSON(state.bonusStars, bonusStars)) return false;
+      state.bonusStars = bonusStars;
+      writeJSON(STORE_KEYS.bonusStars, state.bonusStars);
       return true;
     }
     if (unit === 'readLog') {
@@ -5762,6 +5775,7 @@
     momAuto: loadMomAuto(),
     typingAuto: loadTypingAuto(),
     gifts: loadGifts(),
+    bonusStars: loadBonusStars(),
     studyPlan: loadStudyPlan(),
     offDays: loadOffDays(),
     calYear: new Date().getFullYear(),
@@ -7290,6 +7304,7 @@
 
   /* ── 별 모으기 ───────────────────────────────────────────
      · 타자연습을 한 번 해낼 때마다 별 1개 (옛 용우 미션 기록)
+     · 엄마가 준 보너스 별(state.bonusStars) — 항목마다 stars(0.5 단위)만큼 그대로 더함
      · 용우 공부 기록(studyPlan.days) 하루 점수 — 날짜당 최대 1개
          전부 완료(items.length > 0 && done === total)  → 별 1개   (공부 완성)
          반 이상 완료(done * 2 >= total)                 → 별 0.5개 (반 이상 완료)
@@ -7370,8 +7385,19 @@
     return sum / 2;
   }
 
+  /* 엄마가 준 보너스 별(반칸 합) — state.bonusStars 각 항목의 stars 를 반칸 정수로 더함 */
+  function bonusStarUnits() {
+    var sum = 0;
+    var list = state.bonusStars || [];
+    for (var i = 0; i < list.length; i++) {
+      var units = Math.round(Number(list[i] && list[i].stars || 0) * 2);
+      if (units > 0) sum += units;
+    }
+    return sum;
+  }
+
   function totalStarUnits() {
-    return Math.round(typingStarCount() * 2) + Math.round(yongwooDayStarCount() * 2);
+    return Math.round(typingStarCount() * 2) + Math.round(yongwooDayStarCount() * 2) + bonusStarUnits();
   }
 
   function totalStars() {
@@ -7439,10 +7465,28 @@
         }
       }
     });
+    /* 엄마가 준 보너스 별 — 항목마다 한 줄 (반칸 합이 bonusStarUnits() 와 같음) */
+    (state.bonusStars || []).forEach(function (item) {
+      var units = Math.round(Number(item && item.stars || 0) * 2);
+      if (units <= 0) return;
+      var reason = String((item && item.reason) || '엄마 보너스');
+      rows.push({
+        date: String(item && item.date || ''),
+        kind: 'bonus',
+        units: units,
+        badge: '보너스 별',
+        badgeClass: 'is-quest',
+        detail: reason,
+        title: reason,
+        stars: units / 2
+      });
+    });
+    var kindRank = { yongwoo: 0, typing: 1, bonus: 2 };
     rows.sort(function (a, b) {
       if (a.date !== b.date) return a.date < b.date ? 1 : -1;   /* 최신 날짜가 위로 */
-      if (a.kind === b.kind) return 0;
-      return a.kind === 'yongwoo' ? -1 : 1;
+      var ra = kindRank[a.kind] === undefined ? 9 : kindRank[a.kind];
+      var rb = kindRank[b.kind] === undefined ? 9 : kindRank[b.kind];
+      return ra - rb;
     });
     return rows;
   }
@@ -7481,6 +7525,34 @@
 
   function saveGifts() {
     writeJSON(STORE_KEYS.gifts, state.gifts);
+  }
+
+  /* ── 엄마가 준 보너스 별 — { id, date, stars, reason } 목록 ──
+     stars 는 0.5 단위 숫자(0보다 큰 값만 유효), reason 은 짧은 메모(없으면 '엄마 보너스'). */
+  function normalizeBonusStars(list) {
+    if (!Array.isArray(list)) return [];
+    var out = [];
+    var used = {};
+    for (var i = 0; i < list.length; i++) {
+      var item = list[i];
+      if (!item || typeof item !== 'object') continue;
+      var units = Math.round(Number(item.stars || 0) * 2);   /* 별 0.5개 = 1칸으로 반올림 */
+      if (!(units > 0)) continue;                            /* 0 이하·숫자 아님은 버림 */
+      var date = String(item.date || '');
+      if (!isDateKey(date)) continue;
+      var parsedDate = parseLocal(date);
+      if (!parsedDate || dateKey(parsedDate) !== date) continue;   /* 2027-13-99 같은 없는 날짜는 버림 */
+      var reason = String(item.reason || '').trim().slice(0, BONUS_REASON_MAX) || BONUS_REASON_DEFAULT;
+      var id = String(item.id || '');
+      if (!id || used[id]) id = newId('bs');
+      used[id] = true;
+      out.push({ id: id, date: date, stars: units / 2, reason: reason });
+    }
+    return out;
+  }
+
+  function loadBonusStars() {
+    return normalizeBonusStars(readJSON(STORE_KEYS.bonusStars, []));
   }
 
   /* 화면에 보일 목록 — 저장된 것이 없으면 기본 다섯 가지 */
