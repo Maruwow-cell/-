@@ -704,6 +704,7 @@
   var VSTORE = 'yongwoo-diary-vocab-v1';
   var DSTORE = 'yongwoo-diary-draft-v1';
   var DELSTORE = 'yongwoo-diary-del-v1';
+  var SYNCSTORE = 'yongwoo-diary-sync-v1';   /* 마지막으로 서버와 상태를 맞춘 시각(ms) */
 
   /* ══════════ 여러 기기 실시간 동기화 (Firebase Realtime Database) ══════════
      https://yongwoo-board-default-rtdb.firebaseio.com/yongwoo-diary-v1.json
@@ -743,6 +744,9 @@
     } catch (e) { return {}; }
   }
   function saveDeleted(d) { try { localStorage.setItem(DELSTORE, JSON.stringify(d)); } catch (e) {} }
+  /* 서버에서 사라진 삭제 표시가 '되살림'인지 '아직 못 올린 내 삭제'인지 가르는 데 써요 */
+  function loadLastSync() { try { return +localStorage.getItem(SYNCSTORE) || 0; } catch (e) { return 0; } }
+  function saveLastSync(t) { try { localStorage.setItem(SYNCSTORE, String(t)); } catch (e) {} }
   function markDeleted(id) {
     if (!id) return;
     var d = loadDeleted();
@@ -807,13 +811,22 @@
     return JSON.stringify({ e: entries || [], b: book || {}, d: del || {} });
   }
 
-  function applyRemote(remote) {    var rE = (remote && Array.isArray(remote.entries)) ? remote.entries : [];
+  function applyRemote(remote, prevSync) {    var rE = (remote && Array.isArray(remote.entries)) ? remote.entries : [];
     var rB = (remote && remote.book && typeof remote.book === 'object') ? remote.book : {};
     var rD = (remote && remote.deleted && typeof remote.deleted === 'object') ? remote.deleted : {};
 
     var del = loadDeleted(), delChanged = false;
     Object.keys(rD).forEach(function (k) {
       if (!del[k] || String(rD[k]) > String(del[k])) { del[k] = rD[k]; delChanged = true; }
+    });
+    /* 서버에 더 이상 없는 삭제 표시는 이 기기에 남은 것도 풀어요 (서버에서 되살린 일기).
+       단, 마지막 동기화보다 나중에 이 기기에서 지운 것(=아직 못 올린 삭제)은 그대로 둬요. */
+    var rU = Date.parse((remote && remote.updatedAt) || '') || 0;
+    var syncPoint = prevSync || rU;
+    Object.keys(del).forEach(function (k) {
+      if (rD[k]) return;
+      var t = Date.parse(del[k]) || 0;
+      if (!t || !syncPoint || t <= syncPoint) { delete del[k]; delChanged = true; }
     });
     if (delChanged) saveDeleted(del);
 
@@ -834,6 +847,8 @@
     var remoteFp = fingerprint(rE, rB, rD);
     var mergedFp = fingerprint(mergedE, mergedB, del);
     if (remoteFp !== mergedFp) queuePush(500);
+    /* 아직 서버에 없는 내 삭제 표시가 남아 있으면 true (이번 끌어오기를 '맞춘 시각'으로 치지 않아요) */
+    return Object.keys(del).some(function (k) { return !rD[k]; });
   }
 
   /* 다른 기기에서 받아 온 오늘 일기가 있는데 화면이 비어 있으면, 이번에 한 번만 그 일기를 열어요 */
@@ -866,7 +881,8 @@
       })
       .then(function (remote) {
         syncPulled = true;
-        applyRemote(remote);
+        var pendingDel = applyRemote(remote, loadLastSync());
+        if (!pendingDel) saveLastSync(Date.now());
         lastPullAt = Date.now();
         setSyncBadge('', '☁️ 동기화됨');
         maybeAdoptToday();
@@ -919,6 +935,7 @@
         if (!r.ok) throw new Error('HTTP ' + r.status);
         lastFp = fp;
         pushBackoff = 2500;
+        saveLastSync(Date.now());
         setSyncBadge('', '☁️ 동기화됨');
         pushing = false;
         if (pushQueued) { pushQueued = false; queuePush(900); }
@@ -954,6 +971,8 @@
   var currentStars = 3;
   var editingId = null;      // 지금 화면의 글이 붙어 있는 일기 id
   var savedId = null;        // 화면 내용이 저장된 일기 id
+  var loadedDate = null;     // 화면 내용이 붙어 있는 날짜 — 저장은 언제나 이 날짜로만 해요
+  var dirty = false;         // 사용자가 직접 고친 뒤 아직 저장하지 않은 내용이 있는지
 
   var DAYS = ['일', '월', '화', '수', '목', '금', '토'];
   var today = new Date();
@@ -977,6 +996,7 @@
   $('todayTxt').textContent = (today.getMonth() + 1) + '월 ' + today.getDate() + '일';
   $('todayDay').textContent = DAYS[today.getDay()] + '요일';
   dayInput.value = ymd(today);
+  loadedDate = dayInput.value;
 
   function toast(msg) {
     var el = $('toast');
@@ -1140,6 +1160,8 @@
       }
       interimText = interim;
       ta.value = (baseText + (interim ? ' ' + interim : '')).replace(/^\s+/, '');
+      dirty = true;
+      if (!loadedDate) loadedDate = dayInput.value || ymd(new Date());
       refreshCount();
       queueDraft();
       setStatus('🎙️ 듣는 중… ' + (interim ? '「' + interim + '」' : '말해 보세요'), 'live');
@@ -1266,15 +1288,20 @@
     rwStateEl.textContent = text;
   }
   function savedLabel(date) { return '✅ ' + mdLabel(date) + ' 저장됨'; }
+  /* 원문 비교용: 공백·줄바꿈을 하나로 줄이고 소문자로 (복사본 중복을 알아채요) */
+  function normText(s) { return String(s || '').replace(/\s+/g, ' ').trim().toLowerCase(); }
 
-  /* 화면의 글을 지금 날짜(dayInput)의 일기로 저장.
+  /* 화면의 글을 일기로 저장.
      같은 날 이미 붙어 있는 일기(editingId/savedId)면 그 일기를 고쳐 씀.
-     opt.rewrite 를 주면 '다시 쓴 글'도 함께 저장해요. */
+     opt.rewrite 를 주면 '다시 쓴 글'도 함께 저장해요.
+     opt.auto = true 는 조용한 자동 저장 — 다른 날짜에 같은 원문이 이미 있으면 새 일기를 만들지 않아요. */
   function saveEntry(opt) {
     opt = opt || {};
-    var date = dayInput.value || ymd(new Date());
+    var date = opt.date || loadedDate || dayInput.value || ymd(new Date());
     var list = loadAll();
     var entry = null, i, j;
+    var newText = ta.value.trim();
+    var newNorm = normText(newText);
     var cand = [savedId, editingId];
     for (i = 0; i < cand.length && !entry; i++) {
       if (!cand[i]) continue;
@@ -1284,9 +1311,15 @@
     }
     /* 같은 날 같은 글이 이미 있으면 새로 만들지 않고 그 일기를 고쳐 써요 */
     if (!entry) {
-      var newText0 = ta.value.trim();
       for (j = 0; j < list.length; j++) {
-        if (list[j].date === date && String(list[j].text || '').trim() === newText0) { entry = list[j]; break; }
+        if (list[j].date === date && normText(list[j].text) === newNorm) { entry = list[j]; break; }
+      }
+    }
+    /* 자동 저장 방어: 같은 원문이 이미 다른 날짜에 있는데 빈 rewrite 로 새로 만들면
+       복사본 중복이 돼요 → 자동 저장으로는 새 일기를 만들지 않아요. */
+    if (!entry && opt.auto) {
+      for (j = 0; j < list.length; j++) {
+        if (list[j].date !== date && normText(list[j].text) === newNorm) return null;
       }
     }
     var nowIso = new Date().toISOString();
@@ -1294,15 +1327,18 @@
       entry = { id: 'd' + Date.now() + Math.floor(Math.random() * 1000), date: date, savedAt: nowIso };
       list.push(entry);
     }
-    var newText = ta.value.trim();
     if (entry.text !== newText) {
       /* 글이 바뀌면 예전에 받아 둔 첨삭 기록은 지워요 (지금 글과 맞지 않으니까) */
       delete entry.corrected; delete entry.tips; delete entry.comment;
       delete entry.changes; delete entry.upgrades; delete entry.engine; delete entry.vocab;
     }
     entry.text = newText;
-    if (opt.rewrite !== undefined) entry.rewrite = String(opt.rewrite || '').trim();
-    else if (entry.rewrite === undefined) entry.rewrite = '';
+    if (opt.rewrite !== undefined) {
+      var rwNew = String(opt.rewrite || '').trim();
+      /* 다시 쓴 글이 이미 들어 있는데 빈 글로 덮어쓰지 않아요 (명시적 빈 저장만 허용) */
+      if (rwNew || opt.explicit) entry.rewrite = rwNew;
+      else if (entry.rewrite === undefined) entry.rewrite = '';
+    } else if (entry.rewrite === undefined) entry.rewrite = '';
     entry.stars = currentStars;
     entry.savedAt = nowIso;
     entry.auto = true;
@@ -1314,6 +1350,7 @@
 
     editingId = entry.id;
     savedId = entry.id;
+    loadedDate = date;
     return entry;
   }
 
@@ -1358,6 +1395,8 @@
   }
 
   ta.addEventListener('input', function () {
+    dirty = true;
+    if (!loadedDate) loadedDate = dayInput.value || ymd(new Date());
     refreshCount();
     if (wantListen || recState === 'listening') baseText = ta.value;
     queueDraft();
@@ -1366,6 +1405,8 @@
   });
   ta.addEventListener('blur', function () { if (autoTimer) autoSaveNow(); });
   rewriteTa.addEventListener('input', function () {
+    dirty = true;
+    if (!loadedDate) loadedDate = dayInput.value || ymd(new Date());
     refreshRewriteCount();
     queueDraft();
     markRwDirty();
@@ -1422,6 +1463,7 @@
 
     var date = dayInput.value || ymd(new Date());
     saveEntry();               /* 먼저 저장 → 달력·카운트 갱신 */
+    dirty = false;
     saveDraft();               /* 다시 쓴 글도 이 기기에 임시 저장 */
     setSaveState('', savedLabel(date));
     setStatus('✅ ' + longLabel(date) + ' 일기장에 저장했어요! ChatGPT가 열리면 붙여넣기만 하면 돼요 🤖🍤', '');
@@ -1461,6 +1503,7 @@
       rewriteTa.value = clean;
       try { rewriteTa.setSelectionRange(clean.length, clean.length); } catch (e) {}
     }
+    dirty = true;
     refreshRewriteCount();
     queueDraft();
     markRwDirty();
@@ -1502,6 +1545,7 @@
       return;
     }
     saveEntry({ rewrite: rw });
+    dirty = false;
     saveDraft();
     setRwState('', '✅ 다시 쓴 글 저장됨');
     setSaveState('', savedLabel(date));
@@ -1536,6 +1580,8 @@
     editingId = null; savedId = null;
     renderStars(3);
     dayInput.value = ymd(new Date());
+    loadedDate = dayInput.value;
+    dirty = false;
     setSaveState('gone', '아직 저장 전');
     setRwState('gone', '아직 저장 전');
     setStatus(msg || '🔄 새 일기 준비 완료! 오늘 있었던 일을 영어로 말해 봐 🍤', '');
@@ -1566,16 +1612,25 @@
   }
   function autoSaveNow() {
     if (autoTimer) { clearTimeout(autoTimer); autoTimer = null; }
+    if (!dirty) return;                       /* 사용자가 고친 내용이 있을 때만 자동 저장해요 */
     var raw = ta.value.trim();
     if (!raw) return;
-    if (!dayInput.value) dayInput.value = ymd(new Date());
-    var date = dayInput.value;
+    if (!loadedDate) loadedDate = dayInput.value || ymd(new Date());
+    var date = loadedDate;                    /* 날짜 칸이 아니라, 글이 붙어 있던 날짜로만 저장 */
     var en = savedId ? findEntry(savedId) : null;
     if (en && en.date === date && String(en.text || '').trim() === raw) {
+      dirty = false;
       setSaveState('', savedLabel(date));
       return;
     }
-    saveEntry();
+    var saved = saveEntry({ auto: true, date: date });
+    if (!saved) {                             /* 같은 원문이 다른 날짜에 이미 있어 새 복사본을 안 만들어요 */
+      dirty = false;
+      if (dayInput.value !== date) dayInput.value = date;
+      setStatus('같은 일기가 다른 날짜에 이미 있어 새로 담지 않았어요.', 'warn');
+      return;
+    }
+    dirty = false;
     saveDraft();
     setSaveState('', savedLabel(date));
     if (!(wantListen || recState === 'listening')) {
@@ -2125,32 +2180,57 @@
     renderCalendar(); renderEntryList(); openDayModal(CAL.sel);
   });
 
-  /* 날짜를 바꿨을 때: 화면이 비어 있으면 그날 일기를 불러와요 */
-  dayInput.addEventListener('change', function () {
-    var ds = dayInput.value;
-    if (!ds) return;
-    if (autoTimer) { clearTimeout(autoTimer); autoTimer = null; }   // 날짜를 바꾸는 중에는 자동 저장을 잠깐 멈춞요
-    if (!ta.value.trim() && !rewriteTa.value.trim()) {
-      var list = loadAll().filter(function (e) { return e.date === ds; });
-      if (list.length === 1) { openEntry(list[0].id, true); return; }
-      savedId = null; editingId = null;
+  /* 날짜를 바꿨을 때(날짜 칸 · 달력의 '이 날 일기 쓰기'): 화면 글을 새 날짜에 맞게 다시 준비해요.
+     · 아직 저장하지 않은 고친 내용은 원래 붙어 있던 날짜(loadedDate)에 먼저 담고
+     · 화면을 비운 뒤, 새 날짜 일기가 1편이면 불러와요
+     → 다른 날짜 글을 새 날짜로 복사(중복 저장)하지 않아요. 반환값: 그날 일기를 열었으면 true */
+  function switchToDate(ds, quietOpen) {
+    if (!ds) return false;
+    if (wantListen || recState !== 'idle') { try { stopRec(); } catch (e) {} }
+    if (autoTimer) { clearTimeout(autoTimer); autoTimer = null; }
+    var curDate = loadedDate || dayInput.value;
+    if (dirty && curDate !== ds) autoSaveNow();      /* 고친 내용은 원래 날짜로만 저장 */
+    if ((loadedDate || dayInput.value) !== ds) {
+      ta.value = ''; rewriteTa.value = '';
+      baseText = ''; interimText = '';
+      refreshCount(); refreshRewriteCount();
+      editingId = null; savedId = null;
+      dirty = false;
+      loadedDate = ds;
+      dayInput.value = ds;
+      clearDraft();
       setSaveState('gone', '아직 저장 전');
       setRwState('gone', '아직 저장 전');
+    } else {
+      dayInput.value = ds;
     }
+    var list = loadAll().filter(function (e) { return e.date === ds; });
+    if (list.length === 1) {
+      if (quietOpen) setStatus('📖 ' + longLabel(ds) + ' 일기를 불러왔어요. 고쳐서 저장하면 이 일기에 담겨요.');
+      openEntry(list[0].id, quietOpen);
+      refreshStats();
+      return true;
+    }
+    dirty = false;
+    refreshStats();
     markDirty();
     markRwDirty();
-    refreshStats();
+    return false;
+  }
+
+  dayInput.addEventListener('change', function () {
+    switchToDate(dayInput.value, true);
   });
 
   function writeForDate(ds) {
-    if (wantListen || recState !== 'idle') stopRec();
-    if (autoTimer) { clearTimeout(autoTimer); autoTimer = null; }
-    dayInput.value = ds;
+    var opened = switchToDate(ds, false);
     showView('write');
     queueDraft();
-    setStatus(ds === ymd(new Date())
-      ? '✏️ 오늘 일기를 써 봐요! 말하거나 쓰고 저장하면 자동으로 담겨요.'
-      : '✏️ ' + longLabel(ds) + ' 일기를 써 봐요. 저장하면 이 날짜로 담겨요.');
+    if (!opened) {
+      setStatus(ds === ymd(new Date())
+        ? '✏️ 오늘 일기를 써 봐요! 말하거나 쓰고 저장하면 자동으로 담겨요.'
+        : '✏️ ' + longLabel(ds) + ' 일기를 써 봐요. 저장하면 이 날짜로 담겨요.');
+    }
     ta.focus();
   }
 
@@ -2158,6 +2238,7 @@
     var en = findEntry(id);
     if (!en) return;
     if (wantListen || recState !== 'idle') stopRec();
+    if (autoTimer) { clearTimeout(autoTimer); autoTimer = null; }
     showView('write');
     ta.value = en.text || '';
     rewriteTa.value = en.rewrite || '';
@@ -2165,6 +2246,8 @@
     refreshCount(); refreshRewriteCount();
     editingId = en.id;
     savedId = en.id;
+    loadedDate = en.date || ymd(new Date());
+    dirty = false;
     renderStars(en.stars || 3);
     setSaveState('', savedLabel(en.date));
     if (String(en.rewrite || '').trim()) setRwState('', '✅ 다시 쓴 글 저장됨');
@@ -2181,6 +2264,11 @@
     bootSync();                 /* ☁️ 다른 기기 기록 받아서 합치기 */
 
     var d = loadDraft();
+    /* 예전 중복 저장 버그 때 남은, 날짜와 글이 서로 안 맞는 임시 초안은 버려요 */
+    if (d && d.savedId) {
+      var dEn = findEntry(d.savedId);
+      if (dEn && d.date && dEn.date !== d.date) { clearDraft(); d = null; }
+    }
     if (d && (String(d.text || '').trim() || String(d.rewrite || '').trim())) {
       ta.value = d.text || '';
       rewriteTa.value = d.rewrite || '';
@@ -2188,6 +2276,8 @@
       if (d.editingId) editingId = d.editingId;
       if (d.savedId) savedId = d.savedId;
       if (d.stars) renderStars(d.stars);
+      loadedDate = dayInput.value;
+      dirty = true;               /* 쓰다 만 글 — 화면을 닫아도 잃지 않게 자동 저장해요 */
       refreshCount(); refreshRewriteCount();
       markDirty(); markRwDirty();
       setStatus('💾 쓰던 글을 그대로 불러왔어요 (자동 임시 저장). 이어서 말하거나 써도 돼요!');
